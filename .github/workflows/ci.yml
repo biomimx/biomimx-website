@@ -21,7 +21,23 @@ jobs:
       - run: npm run build
       # The form handler, against a local stand-in for Microsoft: nothing leaves the runner.
       - run: npm run test:forms
-      - name: Build with the forms connected
-        run: npm run build -- --outDir /tmp/dist-forms
+      - name: Build as for the Apache hosting, with the forms connected
+        run: npm run build -- --outDir /tmp/dist-apache
         env:
           FORMS_BACKEND: php
+          WEB_SERVER: apache
+          SITE_URL: https://www.example.com
+          BASE_PATH: /folder/
+      - name: Check the files added for the Apache hosting
+        run: |
+          cd /tmp/dist-apache
+          test -f .htaccess && test -f biomimx-private/.htaccess && test -f api/form.php
+          grep -q 'RewriteRule ^uheart/?\$ /folder/models/uheart/ \[R=301,NE,L\]' .htaccess
+          grep -q 'X-Robots-Tag "noindex, nofollow"' .htaccess
+          # Real redirects replace the forwarding pages, and nothing secret is in the build.
+          test ! -e uheart && test ! -e biomimx-private/form-config.php && test ! -e robots.txt
+      # The publication script, against two SSH servers started on the runner: nothing leaves it.
+      - name: Test the publication script
+        run: |
+          command -v sshd >/dev/null || [ -x /usr/sbin/sshd ] || { sudo apt-get update -q && sudo apt-get install -y -q openssh-server; }
+          npm run test:deploy

@@ -2,8 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
-import { cp } from 'node:fs/promises';
+import { cp, writeFile } from 'node:fs/promises';
 import redirects from './src/data/redirects.json' with { type: 'json' };
+import queryRedirects from './src/data/redirects-query.json' with { type: 'json' };
+import { assetsHtaccess, buildHtaccess, buildRobots } from './scripts/lib/apache.mjs';
 import forms from './src/data/forms.json' with { type: 'json' };
 
 // On GitHub Pages the site lives under /<repository>/; on a real domain BASE_PATH stays "/".
@@ -41,10 +43,36 @@ const formHandler = {
   },
 };
 
+// WEB_SERVER=apache is set only in the build for the Apache hosting (Aruba). It adds .htaccess with real 301
+// redirects, so the small forwarding pages of the trial are not built (see src/pages/[...redirect].astro).
+const apache = process.env.WEB_SERVER === 'apache';
+const allowIndexing = process.env.ALLOW_INDEXING === 'true';
+
+/** Adds the files that only an Apache server reads. */
+const apacheFiles = {
+  name: 'apache-files',
+  hooks: {
+    /** @param {{ dir: URL }} options */
+    'astro:build:done': async ({ dir }) => {
+      if (!apache) return;
+      await writeFile(new URL('./.htaccess', dir), buildHtaccess({ basePrefix, redirects, queryRedirects, allowIndexing }));
+      await writeFile(new URL('./_astro/.htaccess', dir), assetsHtaccess);
+      // robots.txt counts only at the root of a domain, and only a launched site should invite search engines.
+      if (allowIndexing && basePrefix === '') await writeFile(new URL('./robots.txt', dir), buildRobots(site));
+    },
+  },
+};
+
+// The Cloudflare Web Analytics token is public (it is in every page), but a wrong value must not pass unnoticed.
+const analyticsToken = process.env.CLOUDFLARE_ANALYTICS_TOKEN?.trim();
+if (analyticsToken && !/^[A-Za-z0-9_-]{20,64}$/.test(analyticsToken)) {
+  throw new Error('CLOUDFLARE_ANALYTICS_TOKEN does not look like a Cloudflare Web Analytics token (only the token, not the whole snippet).');
+}
+
 export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
   markdown: { processor: satteri({ mdastPlugins: [baseLinks] }) },
-  integrations: [sitemap({ filter: (page) => !unlisted.has(new URL(page).pathname) }), formHandler],
+  integrations: [sitemap({ filter: (page) => !unlisted.has(new URL(page).pathname) }), formHandler, apacheFiles],
 });

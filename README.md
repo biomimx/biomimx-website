@@ -132,6 +132,7 @@ src/content/legal/          cookie policy
 src/data/publications.yaml  pubblicazioni
 src/data/pipeline.yaml      pipeline dei modelli
 src/data/redirects.json     vecchi indirizzi e pagina nuova a cui portano
+src/data/redirects-query.json  vecchi indirizzi del tipo /?page_id=..., solo per Aruba
 src/data/forms.json         campi dei due moduli di contatto
 src/content.config.ts       schema dei contenuti: campi ammessi e obbligatori
 src/lib/site.ts             dati aziendali, menu, piè di pagina
@@ -145,8 +146,13 @@ server/biomimx-private/     cartella chiusa al web: modello del file di configur
 .pages.yml                  moduli del pannello di modifica
 scripts/check-cms.mjs       controllo che moduli e contenuti siano allineati
 scripts/test-forms.mjs      prove del programma che spedisce i moduli
+scripts/lib/apache.mjs      regole del file .htaccess per Aruba (reindirizzamenti 301)
+scripts/deploy-ssh.sh       copia del sito su Aruba via SSH, usata dal flusso manuale
+scripts/test-deploy.sh      prove della copia, con server SSH locali
+scripts/check-site.mjs      controllo di una copia pubblicata del sito
 docs/guida-editor.md        guida per chi aggiorna il sito dal pannello
 docs/moduli-microsoft-365.md  come collegare i moduli alla posta e rinnovare il segreto
+docs/pubblicazione-aruba.md   come pubblicare su Aruba: chiave SSH, segreti, prova in sottocartella
 ```
 
 ## Lavorare in locale
@@ -161,6 +167,8 @@ npm run check:cms # controllo che i moduli del pannello e i contenuti siano alli
 npm run build     # genera il sito in dist/
 npm run preview   # anteprima del sito generato
 npm run test:forms # prove del programma dei moduli; serve PHP con cURL
+npm run test:deploy # prove della copia su Aruba; servono sshd, sftp e rsync
+npm run check:site -- <indirizzo> # controllo di una copia pubblicata del sito
 ```
 
 ## Moduli di contatto
@@ -184,7 +192,13 @@ Da fare una volta sola nel repository: **Settings → Pages → Build and deploy
 
 L'indirizzo della prova è `https://ringo977.github.io/biomimx-website/`. Chi ha il link può vederla.
 
-Per il sito definitivo su un dominio proprio si impostano tre variabili nella pubblicazione: `SITE_URL` (per esempio `https://www.biomimx.com`), `BASE_PATH=/` e `ALLOW_INDEXING=true`, che toglie il blocco per i motori di ricerca.
+## Pubblicazione su Aruba
+
+Il sito definitivo andrà sullo spazio web di Aruba. Nel repository è pronto il flusso **"Publish to Aruba (manual)"** (`.github/workflows/deploy-aruba.yml`), che oggi è **spento**: parte solo a mano, e finché non vengono creati la chiave SSH e i segreti si ferma al primo passo senza pubblicare nulla. Non è ancora stato copiato niente su Aruba.
+
+La versione per Aruba si costruisce con `FORMS_BACKEND=php` e `WEB_SERVER=apache`. Rispetto al sito di prova ha i moduli collegati e un file `.htaccess` con i reindirizzamenti 301 dei vecchi indirizzi. Resta fuori dai motori di ricerca, con la fascia "Trial version", finché non viene costruita con `ALLOW_INDEXING=true`. La riga di Cloudflare Web Analytics viene aggiunta solo se è impostato `CLOUDFLARE_ANALYTICS_TOKEN`.
+
+Passi, protezioni e limiti sono in [docs/pubblicazione-aruba.md](docs/pubblicazione-aruba.md).
 
 ## Da dove vengono i contenuti
 
@@ -209,4 +223,5 @@ Testi, immagini, video e PDF sono stati copiati dal sito attuale il 24 dicembre 
 - Nessuno **strumento di analisi del traffico** e nessun **banner cookie**: il sito non usa cookie né servizi esterni, quindi oggi il banner non serve. Servirà se si aggiunge qualcosa che salva o legge dati sul dispositivo di chi visita senza essere indispensabile: statistiche con cookie, video di YouTube incorporati, mappe incorporate, pulsanti dei social.
 - La **cookie policy** (`src/content/legal/cookie-policy.md`) ha quattro passaggi evidenziati in giallo, da completare quando si scelgono l'hosting definitivo, lo strumento di statistiche e il servizio dei moduli, e quando la privacy policy ospitata da iubenda viene aggiornata a questo sito. Ogni passaggio è un elemento `<mark>` nel file: si sostituisce con il testo definitivo senza toccare il resto. Chi aggiunge al sito un servizio esterno deve aggiornare quella pagina nella stessa modifica.
 - Il **pannello di modifica** è configurato ma va attivato da chi possiede il repository (vedi [Pannello di modifica](#pannello-di-modifica)). Non ha un passaggio di approvazione: ogni salvataggio sul ramo `main` viene pubblicato.
-- I vecchi indirizzi portano alla pagina nuova con una pagina di passaggio. Sul sito definitivo conviene sostituirle con reindirizzamenti 301 del server, a partire da `src/data/redirects.json`. L'indirizzo `/?page_id=3657` non si può reindirizzare su un sito statico.
+- Sul sito di prova i vecchi indirizzi portano alla pagina nuova con una pagina di passaggio, e `/?page_id=3657` non si può reindirizzare. Nella versione per Aruba sono tutti reindirizzamenti 301 del server.
+- La **pubblicazione su Aruba** è pronta ma non attivata né provata sullo spazio reale: vedi [Pubblicazione su Aruba](#pubblicazione-su-aruba).

@@ -21,7 +21,7 @@ Questa guida spiega come collegare i due moduli del sito ("Talk to a scientist" 
 | Exchange Online: un permesso nuovo, limitato a webmaster@ | Le caselle di posta, i loro contenuti, le regole |
 | Sullo spazio Aruba: un file nella cartella `biomimx-private` del nuovo sito | WordPress, il DNS, le caselle PEC e ogni altra impostazione del piano Aruba |
 
-I passi 1, 2 e 3 si possono fare in qualsiasi momento: non cambiano il comportamento del sito attuale. Il passo 4 si può fare solo dopo che il nuovo sito è stato copiato sullo spazio Aruba (vedi la guida alla pubblicazione su Aruba).
+I passi 1, 2 e 3 si possono fare in qualsiasi momento: non cambiano il comportamento del sito attuale. Il passo 4 si può fare solo dopo che il nuovo sito è stato copiato sullo spazio Aruba (vedi [pubblicazione-aruba.md](pubblicazione-aruba.md)).
 
 ## Che cosa serve
 
