@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:cms": "node scripts/check-cms.mjs"
+    "check:cms": "node scripts/check-cms.mjs",
+    "test:forms": "node scripts/test-forms.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",

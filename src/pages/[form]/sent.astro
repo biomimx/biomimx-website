@@ -1,0 +1,65 @@
+---
+// Confirmation pages, one per form: /contact/sent/ and /request-a-quote/sent/.
+// The visitor arrives here after a form has been sent, so visits to these pages count the submissions.
+// They exist only when the forms are connected; the trial, where nothing is sent, does not have them.
+import Base from '../../layouts/Base.astro';
+import { href } from '../../lib/paths';
+import { site } from '../../lib/site';
+import { forms, formsEnabled, type FormKey } from '../../lib/forms';
+
+const pages: Record<FormKey, { title: string; lead: string }> = {
+  contact: {
+    title: 'Thank you, your message has been sent',
+    lead: 'We have received your message and will reply to the email address you gave us as soon as possible.',
+  },
+  quote: {
+    title: 'Thank you, your quote request has been sent',
+    lead: 'We have received your request and will send the quote to the email address you gave us as soon as possible.',
+  },
+};
+
+export function getStaticPaths() {
+  if (!formsEnabled) return [];
+  return (Object.keys(forms) as FormKey[]).map((key) => ({
+    params: { form: forms[key].confirmation.replace(/^\/|\/sent\/$/g, '') },
+    props: { formKey: key },
+  }));
+}
+
+interface Props {
+  formKey: FormKey;
+}
+
+const { formKey: key } = Astro.props;
+const { title, lead } = pages[key];
+---
+
+<Base title={key === 'contact' ? 'Message sent' : 'Quote request sent'} noindex>
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">{forms[key].name}</span>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <p class="note">
+        This page is your confirmation: we do not send an automatic email. If you do not hear from us within a few
+        working days, write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href={href('/')}>Go to the homepage</a>
+        <a class="btn btn--ghost" href={href('/models/')}>Models</a>
+        <a class="btn btn--ghost" href={href('/publications/')}>Publications</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead {
+    margin-bottom: 1rem;
+  }
+
+  .note {
+    max-width: 44rem;
+    margin-bottom: 1.75rem;
+  }
+</style>

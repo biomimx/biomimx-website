@@ -1,41 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import RequestForm, { type Field } from '../components/RequestForm.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { href } from '../lib/paths';
 import { site } from '../lib/site';
 import { breadcrumbLd } from '../lib/seo';
 
 const crumbs = [{ label: 'Products', url: '/products/' }];
-
-const fields: Field[] = [
-  {
-    name: 'package',
-    label: 'I am interested in',
-    type: 'select',
-    required: true,
-    options: [
-      { value: 'starting', label: 'Starting package (3 uBeat® Platform kits and uBoX controller)' },
-      { value: 'additional', label: 'Additional kit' },
-      { value: 'other', label: 'Another kit format' },
-    ],
-  },
-  {
-    name: 'kit',
-    label: 'uBeat® Platform kit',
-    type: 'select',
-    options: [
-      { value: 'unsure', label: 'Not sure yet' },
-      { value: 'stretch-10', label: 'uBeat® Stretch 10% kit' },
-      { value: 'compress-10', label: 'uBeat® Compress 10% kit' },
-      { value: 'compress-30', label: 'uBeat® Compress 30% kit' },
-    ],
-  },
-  { name: 'name', label: 'Full name', autocomplete: 'name', required: true, half: true },
-  { name: 'affiliation', label: 'Company or institution', autocomplete: 'organization', required: true, half: true },
-  { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email', required: true },
-  { name: 'message', label: 'Your message', type: 'textarea', hint: 'For example the tissue you work with and the number of kits you need.' },
-];
 ---
 
 <Base
@@ -53,7 +24,7 @@ const fields: Field[] = [
   <section class="section">
     <div class="wrap layout">
       <div>
-        <RequestForm id="quote-form" fields={fields} submitLabel="Request a quote" />
+        <RequestForm form="quote" />
       </div>
 
       <aside>

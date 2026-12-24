@@ -1,25 +1,14 @@
 ---
 import { site } from '../lib/site';
-
-export interface Field {
-  name: string;
-  label: string;
-  type?: 'text' | 'email' | 'number' | 'select' | 'textarea';
-  options?: (string | { value: string; label: string })[];
-  required?: boolean;
-  autocomplete?: string;
-  /** Two consecutive "half" fields share a row on wide screens. */
-  half?: boolean;
-  hint?: string;
-}
+import { href } from '../lib/paths';
+import { forms, formsEnabled, formEndpoint, type Field, type FormKey } from '../lib/forms';
 
 interface Props {
-  id: string;
-  fields: Field[];
-  submitLabel: string;
+  form: FormKey;
 }
 
-const { id, fields, submitLabel } = Astro.props;
+const { form } = Astro.props;
+const { id, fields, submitLabel, confirmation } = forms[form];
 
 const rows: Field[][] = [];
 for (const field of fields) {
@@ -28,9 +17,15 @@ for (const field of fields) {
   else rows.push([field]);
 }
 const option = (o: string | { value: string; label: string }) => (typeof o === 'string' ? { value: o, label: o } : o);
+
+// Attributes and fields that exist only when the forms are connected, so the trial's pages stay as they were.
+const sending = formsEnabled
+  ? { action: formEndpoint, method: 'post', 'data-endpoint': formEndpoint, 'data-success': href(confirmation), 'data-email': site.email }
+  : {};
+const maxlength = (f: Field) => (formsEnabled ? f.maxLength : undefined);
 ---
 
-<form id={id} class="request-form" novalidate>
+<form id={id} class="request-form" novalidate {...sending}>
   {
     rows.map((row) => (
       <div class:list={{ two: row.length > 1 }}>
@@ -47,7 +42,7 @@ const option = (o: string | { value: string; label: string }) => (typeof o === '
                 ))}
               </select>
             ) : f.type === 'textarea' ? (
-              <textarea id={`${id}-${f.name}`} name={f.name} rows="5" required={f.required} />
+              <textarea id={`${id}-${f.name}`} name={f.name} rows="5" required={f.required} maxlength={maxlength(f)} />
             ) : (
               <input
                 id={`${id}-${f.name}`}
@@ -56,6 +51,7 @@ const option = (o: string | { value: string; label: string }) => (typeof o === '
                 min={f.type === 'number' ? 1 : undefined}
                 autocomplete={f.autocomplete}
                 required={f.required}
+                maxlength={maxlength(f)}
               />
             )}
             {f.hint && <p class="hint">{f.hint}</p>}
@@ -63,6 +59,18 @@ const option = (o: string | { value: string; label: string }) => (typeof o === '
         ))}
       </div>
     ))
+  }
+  {
+    formsEnabled && (
+      <>
+        <input type="hidden" name="form" value={form} />
+        {/* Honeypot: people never see or reach this field; a script that fills it is not a person. */}
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label for={`${id}-homepage`}>Leave this field empty</label>
+          <input id={`${id}-homepage`} name="homepage" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+      </>
+    )
   }
   <label class="consent">
     <input type="checkbox" name="consent" required />
@@ -72,8 +80,116 @@ const option = (o: string | { value: string; label: string }) => (typeof o === '
   </label>
   <button class="btn" type="submit">{submitLabel}</button>
   <p class="status" role="status" aria-live="polite" hidden></p>
+  {
+    formsEnabled && (
+      <noscript>
+        <p class="status">
+          This form needs JavaScript. You can also write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </noscript>
+    )
+  }
 </form>
 
+{formsEnabled && (
+<script>
+  // The handler refuses a form sent less than 3 seconds after it was opened.
+  const MIN_WAIT = 3500;
+  const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.request-form')) {
+    const status = form.querySelector<HTMLElement>('.status');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const { endpoint, success, email } = form.dataset;
+    // Pre-selects a field from the address, for example /contact/?topic=uheart
+    for (const [name, value] of new URLSearchParams(location.search)) {
+      const select = form.elements.namedItem(name);
+      if (select instanceof HTMLSelectElement && [...select.options].some((o) => o.value === value)) select.value = value;
+    }
+    if (!status || !endpoint || !success || !email) continue;
+
+    const say = (text: string, withEmail = false) => {
+      status.hidden = false;
+      status.textContent = text;
+      if (withEmail) {
+        const link = document.createElement('a');
+        link.href = `mailto:${email}`;
+        link.textContent = email;
+        status.append(' ', link, '.');
+      }
+    };
+    const failed = () => say('Your message could not be sent. Please write to', true);
+
+    // A signed timestamp from the handler, asked for when the visitor starts filling in the form.
+    let token: Promise<{ value: string; at: number } | null> | undefined;
+    const getToken = () =>
+      (token ??= fetch(`${endpoint}?token=1`, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => (typeof data?.token === 'string' ? { value: data.token as string, at: Date.now() } : null))
+        .catch(() => null));
+    form.addEventListener('focusin', () => void getToken(), { once: true });
+
+    const send = async (retry: boolean): Promise<void> => {
+      const current = await getToken();
+      if (!current) return failed();
+      const wait = MIN_WAIT - (Date.now() - current.at);
+      if (wait > 0) await delay(wait);
+
+      const body = new URLSearchParams();
+      for (const [name, value] of new FormData(form)) if (typeof value === 'string') body.append(name, value);
+      body.set('token', current.value);
+
+      let response: Response;
+      try {
+        response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      } catch {
+        return failed();
+      }
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.ok === true) {
+        location.assign(success);
+        return;
+      }
+      if (retry && (result?.error === 'token' || result?.error === 'too-fast')) {
+        // The page stayed open too long, or the clocks disagree: ask for a new timestamp and try once more.
+        token = undefined;
+        return send(false);
+      }
+      if (result?.error === 'validation' && Array.isArray(result.fields)) {
+        const fields = (result.fields as string[]).map((name) => form.elements.namedItem(name));
+        const labels = fields.map((field) =>
+          field instanceof HTMLElement && field.id ? form.querySelector(`label[for="${field.id}"]`)?.firstChild?.textContent?.trim() : null,
+        );
+        say(`Please check: ${labels.filter(Boolean).join(', ') || 'the required fields and the privacy policy'}.`);
+        const first = fields.find((field) => field instanceof HTMLElement);
+        if (first instanceof HTMLElement) first.focus();
+        return;
+      }
+      failed();
+    };
+
+    let sending = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        say('Please fill in all the required fields and accept the privacy policy.');
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      if (sending) return;
+      sending = true;
+      if (button) button.disabled = true;
+      say('Sending…');
+      await send(true);
+      sending = false;
+      if (button) button.disabled = false;
+    });
+  }
+</script>
+)}
+
+{!formsEnabled && (
 <script>
   for (const form of document.querySelectorAll<HTMLFormElement>('.request-form')) {
     const status = form.querySelector<HTMLElement>('.status');
@@ -97,6 +213,7 @@ const option = (o: string | { value: string; label: string }) => (typeof o === '
     });
   }
 </script>
+)}
 
 <style>
   form {

@@ -1,45 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import RequestForm, { type Field } from '../components/RequestForm.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { href } from '../lib/paths';
 import { site } from '../lib/site';
 import { breadcrumbLd } from '../lib/seo';
-
-const fields: Field[] = [
-  {
-    name: 'interest',
-    label: 'I am interested in',
-    type: 'select',
-    required: true,
-    options: [
-      { value: 'study', label: 'Running a study with BiomimX (services)' },
-      { value: 'partnership', label: 'A collaboration or partnership' },
-      { value: 'other', label: 'Something else' },
-    ],
-  },
-  {
-    name: 'topic',
-    label: 'Model or application',
-    type: 'select',
-    options: [
-      { value: 'unsure', label: 'Not sure yet' },
-      { value: 'uheart', label: 'uHeart (cardiac safety)' },
-      { value: 'uknee', label: 'uKnee (osteoarthritis)' },
-      { value: 'ugut', label: 'uGut (gut, microbiome)' },
-      { value: 'uscar', label: 'uScar (cardiac fibrosis)' },
-      { value: 'safety-toxicology', label: 'Safety and toxicology' },
-      { value: 'efficacy-in-diseases', label: 'Efficacy in diseases' },
-      { value: 'advanced-therapies', label: 'Advanced therapies' },
-      { value: 'microbiome', label: 'Microbiome' },
-      { value: 'custom', label: 'A custom model' },
-    ],
-  },
-  { name: 'name', label: 'Full name', autocomplete: 'name', required: true, half: true },
-  { name: 'affiliation', label: 'Company or institution', autocomplete: 'organization', required: true, half: true },
-  { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email', required: true },
-  { name: 'message', label: 'Your message', type: 'textarea', required: true },
-];
 
 const jsonLd = [
   breadcrumbLd(Astro.site, [], { label: 'Talk to a scientist', url: '/contact/' }),
@@ -72,7 +37,7 @@ const jsonLd = [
   <section class="section">
     <div class="wrap layout">
       <div>
-        <RequestForm id="contact-form" fields={fields} submitLabel="Send message" />
+        <RequestForm form="contact" />
       </div>
 
       <aside>

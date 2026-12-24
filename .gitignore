@@ -22,3 +22,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# configuration of the forms (holds a secret) and what the form handler writes
+form-config.php
+server/biomimx-private/data/
