@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { href } from '../lib/paths';
+import { breadcrumbLd } from '../lib/seo';
+import platform from '../assets/technology/ubeat-platform.png';
+import ubox from '../assets/technology/ubox-pro.png';
+import videoPoster from '../assets/technology/video-poster.jpg';
+import layerCompression from '../assets/technology/layer-compression.png';
+import layerStretching from '../assets/technology/layer-stretching.png';
+import layerChannels from '../assets/technology/layer-multiple-channels.png';
+import biologicalModels from '../assets/technology/biological-models.png';
+
+const traits = [
+  { title: 'Reliable', text: 'The stroke distance only depends on the pillars’ gap.' },
+  { title: 'Tunable', text: 'The pillars gap modulates the stimulation intensity.' },
+  { title: 'Versatile', text: 'The type of stimulation is defined by the pillars’ shape.' },
+];
+
+const layers = [
+  { image: layerCompression, alt: 'Top view of the cell culture layer in the compression configuration' },
+  { image: layerStretching, alt: 'Top view of the cell culture layer in the stretching configuration' },
+  { image: layerChannels, alt: 'Top view of the cell culture layer with multiple channels' },
+];
+
+const assays = ['Live/Dead assays', 'Immunofluorescence', 'PCR', 'ELISA', 'Dextran Permeability', 'Proteomics', 'Mass Spectrometry'];
+const videoId = 'hGUM2Z1sjvg';
+---
+
+<Base
+  title="uBeat Technology: mechanical stimulation of 3D microtissues"
+  description="How the patented uBeat Technology works: three independent 3D microtissues per device, hanging pillars that define the mechanical stimulation, and the uBoX Pro actuator."
+  jsonLd={breadcrumbLd(Astro.site, [], { label: 'Technology', url: '/technology/' })}
+>
+  <PageHead
+    eyebrow="Technology"
+    title="The uBeat® Technology"
+    lead="A controlled mechanical stimulation, transferred to 3D human microtissues, to mature physiological tissues and to develop mechanically-related pathologies on chip."
+  />
+
+  <section class="section">
+    <div class="wrap duo">
+      <article>
+        <Image src={platform} alt="The uBeat Platform seen at 45 degrees" widths={[360, 720]} sizes="(min-width: 860px) 360px, 70vw" />
+        <h2>uBeat® Platform</h2>
+        <p>
+          The uBeat® Platform supports the culture of 3 biologically independent 3D microtissues within a single device.
+          In each culture chamber microfluidic channels are separated by rows of hanging pillars. Geometry of these
+          features dictates the mechanical stimulation received in the cell construct.
+        </p>
+      </article>
+      <article>
+        <Image src={ubox} alt="The uBoX Pro actuator" widths={[360, 720]} sizes="(min-width: 860px) 360px, 70vw" />
+        <h2>uBoX Pro</h2>
+        <p>
+          The uBoX Pro actuator pressurizes the actuation layer underneath the cell culture layer to transfer a
+          controlled mechanical stimulation to the cell constructs by means of the patented uBeat® Technology.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Geometry ⇄ Mechanical stimuli</span>
+          <h2>The geometry of the pillars defines the mechanical stimuli</h2>
+          <ul class="traits">
+            {
+              traits.map((t) => (
+                <li>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="video">
+          <a class="yt ext" href={`https://www.youtube.com/watch?v=${videoId}`} rel="noopener">
+            <Image src={videoPoster} alt="" widths={[480, 960]} sizes="(min-width: 860px) 520px, 100vw" />
+            <span>Watch the mechanical stimuli video on YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">uBeat® Platform</span>
+        <h2>Cell culture layer: top view</h2>
+      </div>
+      <div class="layers">
+        {layers.map((l) => <Image src={l.image} alt={l.alt} widths={[280, 560]} sizes="(min-width: 760px) 280px, 60vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">High data content</span>
+        <h2>Miniaturized and compatible with your assays</h2>
+      </div>
+      <div class="grid grid--2">
+        <article class="card">
+          <div class="card-body">
+            <h3>Miniaturized</h3>
+            <p>3D microtissue: small volumes vs high cell density.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Compatible</h3>
+            <p>With standard biological assays and protocols:</p>
+            <p class="tags">{assays.map((a) => <span class="tag tag--grey">{a}</span>)}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="statement">
+          The uBeat® Technology can be adopted both to maturate and differentiate physiological{' '}
+          <strong>human tissues</strong> <em>in vitro</em> and to develop mechanically-related{' '}
+          <strong>pathologies</strong> on chip.
+        </h2>
+        <div class="btn-row">
+          <a class="btn" href={href('/models/')}>See the models</a>
+          <a class="btn btn--ghost" href={href('/products/')}>See the products</a>
+        </div>
+      </div>
+      <Image class="models-img" src={biologicalModels} alt="Biological models developed with the uBeat Technology" widths={[420, 840]} sizes="(min-width: 860px) 420px, 80vw" />
+    </div>
+  </section>
+
+  <ContactBand path="both" title="Use the uBeat® Technology in your research" text="Run a study with our team, or bring the platform to your lab." />
+</Base>
+
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2.5rem 4rem;
+  }
+
+  .duo img {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .duo p,
+  .traits p {
+    color: var(--grey);
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: center;
+  }
+
+  .traits {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .traits li {
+    padding-left: 1rem;
+    border-left: 4px solid var(--red);
+  }
+
+  .traits h3 {
+    margin-bottom: 0.15rem;
+  }
+
+  .traits p {
+    margin: 0;
+  }
+
+  .yt {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-dark);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .yt img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .yt span {
+    display: inline-block;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 280px));
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .layers img {
+    width: 100%;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .statement {
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 1.75rem;
+  }
+
+  .models-img {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+  }
+
+  @media (max-width: 860px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,226 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { breadcrumbLd } from '../../lib/seo';
+import { site } from '../../lib/site';
+
+const crumbs = [{ label: 'Company', url: '/company/' }];
+const all = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const people = await Promise.all(all.map(async (entry) => ({ entry, hasBio: Boolean(entry.body?.trim()), Content: (await render(entry)).Content })));
+const inGroup = (group: string) => people.filter((p) => p.entry.data.group === group);
+
+const main = [
+  { id: 'team', title: 'Meet the team', heading: false },
+  { id: 'advisors', title: 'Advisors', heading: true },
+  { id: 'collaborators', title: 'Collaborators', heading: true },
+];
+const past = [
+  { id: 'alumni', title: 'Alumni' },
+  { id: 'interns', title: 'Past internship students' },
+];
+
+const jsonLd = [
+  breadcrumbLd(Astro.site, crumbs, { label: 'Team', url: '/company/team/' }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legalName,
+    employee: inGroup('team').map(({ entry }) => ({
+      '@type': 'Person',
+      name: entry.data.name,
+      jobTitle: entry.data.role,
+      ...(entry.data.linkedin ? { sameAs: entry.data.linkedin } : {}),
+    })),
+  },
+];
+---
+
+<Base
+  title="Team: the people of BiomimX"
+  description="Meet the BiomimX team: founders, scientists and engineers, with our advisors, collaborators and alumni."
+  jsonLd={jsonLd}
+>
+  <PageHead crumbs={crumbs} eyebrow="Company" title="Meet the team" />
+
+  {
+    main.map((group, i) => (
+      <section class:list={['section', { 'section--soft': i % 2 === 1 }]}>
+        <div class="wrap">
+          <h2 class:list={[group.heading ? 'group-title' : 'visually-hidden']}>{group.heading ? group.title : 'BiomimX team'}</h2>
+          <div class="people">
+            {inGroup(group.id).map(({ entry, hasBio, Content }) => (
+              <article class="person">
+                <Image class="photo" src={entry.data.photo} alt="" width={180} height={180} densities={[1, 2]} />
+                <h3>{entry.data.name}</h3>
+                {entry.data.role && <p class="role">{entry.data.role}</p>}
+                {entry.data.blurb && <p class="blurb">{entry.data.blurb}</p>}
+                {hasBio && (
+                  <details>
+                    <summary>
+                      More info<span class="visually-hidden"> about {entry.data.name}</span>
+                    </summary>
+                    <div class="bio">
+                      <Content />
+                    </div>
+                  </details>
+                )}
+                {entry.data.linkedin && (
+                  <p class="li">
+                    <a class="ext" href={entry.data.linkedin} rel="noopener">
+                      LinkedIn<span class="visually-hidden"> profile of {entry.data.name}</span>
+                    </a>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section--soft">
+    <div class="wrap">
+      {
+        past.map((group) => (
+          <div class="past">
+            <h2 class="group-title">{group.title}</h2>
+            <ul>
+              {inGroup(group.id).map(({ entry }) => (
+                <li>
+                  <Image src={entry.data.photo} alt="" width={72} height={72} densities={[1, 2]} />
+                  <div>
+                    <h3>{entry.data.name}</h3>
+                    {entry.data.blurb && <p>{entry.data.blurb}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .group-title {
+    font-size: 1.6rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .person {
+    text-align: center;
+  }
+
+  .photo {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--bg-soft);
+  }
+
+  .person h3 {
+    margin-bottom: 0.2rem;
+  }
+
+  .role {
+    margin-bottom: 0.6rem;
+    color: var(--red-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .blurb {
+    color: var(--grey);
+    font-size: 0.95rem;
+  }
+
+  .li {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  details {
+    margin-bottom: 0.5rem;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--red);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .bio {
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    color: var(--grey);
+    font-size: 0.93rem;
+    text-align: left;
+  }
+
+  .bio :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .past + .past {
+    margin-top: 3rem;
+  }
+
+  .past ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .past li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .past img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .past h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .past p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.95rem;
+  }
+</style>

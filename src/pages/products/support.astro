@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { site } from '../../lib/site';
+import { breadcrumbLd } from '../../lib/seo';
+
+const crumbs = [{ label: 'Products', url: '/products/' }];
+
+const groups = [
+  {
+    title: 'uBeat® Platform instructions',
+    items: [
+      { name: 'uBeat® Platform User Guide', language: 'English', action: 'Download', format: 'PDF, 2.3 MB', url: '/files/ubeat-platform-user-guide.pdf' },
+      { name: 'uBeat® Platform Video Demonstration', language: 'English', action: 'Watch', format: 'YouTube', url: 'https://www.youtube.com/watch?v=gnHUGi0DrK8' },
+    ],
+  },
+  {
+    title: 'uBoX instructions',
+    items: [{ name: 'uBoX Manual', language: 'English', action: 'Download', format: 'PDF, 0.3 MB', url: '/files/ubox-manual.pdf' }],
+  },
+];
+---
+
+<Base
+  title="Manuals and support for the uBeat Platform and uBoX"
+  description="Download the uBeat Platform user guide and the uBoX manual, and watch the video demonstration of the uBeat Platform."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Manuals and support', url: '/products/support/' })}
+>
+  <PageHead
+    crumbs={crumbs}
+    eyebrow="Products · Support"
+    title="Manuals and support"
+    lead="Instructions for the uBeat® Platform and the uBoX controller."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        groups.map((g) => (
+          <section class="group">
+            <h2>{g.title}</h2>
+            <ul>
+              {g.items.map((item) => (
+                <li>
+                  <div>
+                    <h3>{item.name}</h3>
+                    <p>
+                      {item.language} · {item.format}
+                    </p>
+                  </div>
+                  <a class:list={['btn', 'btn--ghost', { ext: item.url.startsWith('http') }]} href={href(item.url)} aria-label={`${item.action}: ${item.name}`}>
+                    {item.action}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="help">
+        Need help with your setup? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </section>
+
+  <ContactBand path="products" title="Need more kits?" text="Request a quote for additional uBeat® Platform kits." />
+</Base>
+
+<style>
+  .group {
+    max-width: 52rem;
+    margin-bottom: 3rem;
+  }
+
+  .group h2 {
+    font-size: 1.6rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  h3 {
+    margin-bottom: 0.2rem;
+  }
+
+  li p {
+    margin: 0;
+    color: var(--grey-light);
+    font-size: 0.95rem;
+  }
+
+  .help {
+    margin: 0;
+  }
+</style>

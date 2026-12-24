@@ -1,0 +1,158 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { breadcrumbLd } from '../../lib/seo';
+import image from '../../assets/services/custom-models.jpg';
+
+const crumbs = [{ label: 'Services', url: '/services/' }];
+
+const questions = [
+  { lead: 'Do you need to model', options: ['Brain', 'Lung', 'Bone', 'Liver', 'Gut', 'Kidney', 'Bladder', 'Eye', 'Tooth', 'Skin', 'Tendon', 'Muscle'] },
+  { lead: 'Do you want to test the effect of', options: ['small molecules', 'miRNA', 'cell therapies', 'gene therapies', 'medical devices'] },
+  { lead: 'Do you need to model', options: ['a female', 'a male', 'a young', 'an old', 'a healthy', 'a diseased patient'] },
+];
+
+const topics = [
+  {
+    title: 'New human microtissues and complex diseases',
+    html: 'explore our uBeat® technology and exploit our team’s know-how to build up a wide spectrum of new biological models. We develop the most suitable <em>in-vitro</em> human microtissues and assays to improve your understanding of human complex pathophysiology to unlock solutions tailored for your applications.',
+  },
+  {
+    title: 'Beyond small molecules, towards the future of advanced therapies',
+    html: 'fully exploit BiomimX®’s solutions towards the development of drugs with innovative functionality. Our versatile uBeat-powered human models offer unique set-up to screen a variety of products, from small molecules to advanced biologics. Stand ready with us for the new era of therapeutics.',
+  },
+  {
+    title: 'In vitro twins',
+    html: 'get the opportunity to develop patient-specific organ models. Don’t limit your vision and explore with BiomimX®’s team the best solution to stratify your patients and design suitable treatment towards the concept of “clinical trials on chip”. Be ready with us for the near personalized medicine future.',
+  },
+  {
+    title: 'Blue-sky projects',
+    html: 'we strongly believe in a collaborative approach to maximize the impact that science and technology can have in solving the challenges of tomorrow. Beating organs-on-chip are already impacting drug development. Integration with other exciting cutting-edge technologies (such as artificial intelligence, omics, augmented reality…) will further project their impact towards a broader future. Do you want to know more about our futuristic vision? Contact us!',
+  },
+];
+---
+
+<Base
+  title="Custom models: fit-to-purpose organ-on-chip models"
+  description="Explore with the BiomimX team a fit-to-purpose biological model: new human microtissues and diseases, advanced therapies, patient-specific in vitro twins."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Custom models', url: '/services/custom-models/' })}
+>
+  <PageHead
+    crumbs={crumbs}
+    eyebrow="Services · Explore"
+    title="Explore the horizons of your research"
+    lead="We can look for common ground and collaborate in new exciting projects. Explore with BiomimX® team the best solution to create a fit to purpose biological model capable to answer your questions."
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div>
+        <ul class="questions">
+          {
+            questions.map((q) => (
+              <li>
+                <h2>{q.lead}</h2>
+                <p>
+                  {q.options.map((o) => (
+                    <span class="tag tag--grey">{o}?</span>
+                  ))}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Image class="round" src={image} alt="A biologist at work in the laboratory" width={320} height={320} densities={[1, 2]} />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="grid grid--2">
+        {
+          topics.map((t) => (
+            <article class="card">
+              <div class="card-body">
+                <h2>{t.title}</h2>
+                <p set:html={t.html} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="more"><a class="text-link" href={href('/models/') + '#pipeline'}>See the models in our pipeline</a></p>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Tell us about the model you need"
+    text="Which tissue or disease, which kind of therapeutic, which patient population: we will explore the best solution with you."
+    topic="custom"
+  />
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 2.5rem 4rem;
+    align-items: center;
+  }
+
+  .questions {
+    display: grid;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .questions h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .questions p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+  }
+
+  .questions .tag {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .round {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 50%;
+    justify-self: center;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+  }
+
+  .card p::first-letter {
+    text-transform: uppercase;
+  }
+
+  .more {
+    margin: 2rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .round {
+      max-width: 220px;
+    }
+  }
+</style>

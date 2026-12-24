@@ -1,0 +1,568 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { site } from '../../lib/site';
+import videoPosterSrc from '../../assets/home/uheart-video-poster.jpg';
+import { breadcrumbLd, organizationRef } from '../../lib/seo';
+import profileImg from '../../assets/services/profile.png';
+import partnershipsImg from '../../assets/services/partnerships.jpg';
+import customImg from '../../assets/services/custom-models.jpg';
+import stepPlan from '../../assets/services/step-plan.png';
+import stepModel from '../../assets/services/step-model.png';
+import stepScreening from '../../assets/services/step-screening.png';
+import stepReport from '../../assets/services/step-report.png';
+import caseCartilage from '../../assets/services/case-cartilage.png';
+import caseDevice from '../../assets/services/case-medical-device.png';
+
+const applications = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
+const models = (await getCollection('models')).sort((a, b) => a.data.order - b.data.order);
+const clients = (await getCollection('partners', (p) => p.data.group === 'clients')).sort((a, b) => a.data.order - b.data.order);
+
+const paths = [
+  {
+    title: 'Profile',
+    label: 'Contract research',
+    url: '#profile',
+    image: profileImg,
+    alt: 'Fluorescence image of a cardiac microtissue',
+    html: 'Get human relevant data early in your drug discovery and development programs. <strong>Profile</strong> compounds in our advanced Beating human microtissue and complex diseases models to progress your most promising candidates.',
+  },
+  {
+    title: 'Expand',
+    label: 'Partnerships',
+    url: '/services/partnerships/',
+    image: partnershipsImg,
+    alt: 'Fluorescence image of a 3D microtissue',
+    html: 'Partner with us in your discovery phase to <strong>expand</strong> from the beginning the horizon of your pipeline. With BiomimX®, be at the forefront in the discovery of the therapies of tomorrow, starting from human relevant data today.',
+  },
+  {
+    title: 'Explore',
+    label: 'Custom models',
+    url: '/services/custom-models/',
+    image: customImg,
+    alt: 'A biologist at work in the laboratory',
+    html: '<strong>Explore</strong> with BiomimX® team the best solution to create a fit to purpose biological model capable to answer your questions.',
+  },
+];
+
+const stages = [
+  {
+    title: 'Discovery',
+    html: 'Exploit our know-how and technology to model human complex diseases enabling the identification and validation of your drug targets and the unravelling of unknown <strong>mode of action of therapeutics</strong>.',
+  },
+  {
+    title: 'Lead optimization',
+    html: 'Exploit our <em>in vitro</em> models and our packages of clinically relevant biomarkers to prove the <strong>efficacy</strong> of new therapeutics and optimize your lead candidates.',
+  },
+  {
+    title: 'Pre-clinical safety and absorption',
+    html: 'Mitigate risks in your pipeline by prioritizing the advancement of the most promising molecules, backed by precise and reliable data on <strong>safety and absorption</strong> from our uBeat®-powered models.',
+  },
+  {
+    title: 'Preclinical-to-clinical trials translation',
+    html: 'Select the most promising preclinical candidates for clinical trials by leveraging the <strong>human tissue-like</strong> accuracy of our models, especially when animal tests yield uncertain or inconclusive results.',
+  },
+  {
+    title: 'Drug follow-up and repurposing',
+    html: '<strong>Identify</strong> mechanism behind unexpected <strong>clinical safety issue</strong>, uncertain modes-of-action and new uses for approved or investigational drugs by taking advantage of our uBeat®-powered models.',
+  },
+];
+
+const steps = [
+  { image: stepPlan, title: 'Plan the study', html: 'Our Team will design the study with you to define the <strong>experimental conditions and readouts</strong>.' },
+  { image: stepModel, title: '3D dynamic model', html: 'Using our uBeat® Platform we generate 3D microtissues. The application of a <strong>relevant mechanical stimulation</strong> will drive the model development.' },
+  { image: stepScreening, title: 'Screening', html: 'We assess the effects of your <strong>small molecules, medical devices, or advanced therapeutics</strong> on our functional models.' },
+  { image: stepReport, title: 'Report', html: 'We will generate a complete <strong>report</strong> about the performed tests and obtained results.' },
+];
+
+const jsonLd = [
+  breadcrumbLd(Astro.site, [], { label: 'Services', url: '/services/' }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'BiomimX contract research service',
+    serviceType: 'Preclinical contract research on organ-on-chip models',
+    description:
+      'Screening of small molecules, medical devices and advanced therapeutics on 3D beating organ-on-chip models of human physiology and complex diseases.',
+    provider: organizationRef,
+    url: new URL(href('/services/'), Astro.site).href,
+  },
+];
+
+// The only video on the site is the beating uHeart microtissue; this is its first frame.
+const videoPoster = await getImage({ src: videoPosterSrc, width: 720, format: 'webp' });
+---
+
+<Base
+  title="Services: contract research on human beating organs-on-chip"
+  description="BiomimX contract research: profile compounds, medical devices and advanced therapeutics on 3D human beating organ-on-chip models, from discovery to repurposing."
+  jsonLd={jsonLd}
+>
+  <PageHead
+    eyebrow="Services · 4 Pharma"
+    title="Reshape your drug discovery"
+    lead="Work with us to increase the impact of your therapies and get a deeper insight on human biology. Profile, expand and explore innovative approaches with our high-content, controlled and reliable Beating Organs-on-Chip solutions."
+  >
+    <div class="btn-row head-cta">
+      <a class="btn" href={href('/contact/')}>Talk to a scientist</a>
+      <a class="btn btn--ghost" href="#case-studies">See the case studies</a>
+    </div>
+  </PageHead>
+
+  <section class="proof-band" aria-label="Proof">
+    <div class="wrap proof-grid">
+      <dl>
+        <div><dt>83.3%</dt><dd>sensitivity</dd></div>
+        <div><dt>100%</dt><dd>specificity</dd></div>
+        <div><dt>91.6%</dt><dd>accuracy</dd></div>
+      </dl>
+      <p>
+        uHeart in detecting drug cardiotoxicity on 12 reference compounds, validated in collaboration with Accelera Srl.{' '}
+        <a href={href('/models/uheart/')}>See the uHeart data</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {
+          paths.map((p) => (
+            <article class="card path">
+              <Image class="round" src={p.image} alt={p.alt} width={132} height={132} densities={[1, 2]} />
+              <div class="card-body">
+                <p class="meta">{p.label}</p>
+                <h2>
+                  <a class="card-link" href={p.url.startsWith('#') ? p.url : href(p.url)}>
+                    {p.title}
+                  </a>
+                </h2>
+                <p set:html={p.html} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="profile">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Profile · Contract research service</span>
+        <h2>Boost every step of your pipeline with human-relevant data</h2>
+        <p>
+          BiomimX Contract Research Service allows you to boost the advancement of your therapeutic by screening the
+          effects of your product in our 3D models of human physiology and complex diseases.
+        </p>
+      </div>
+      <ol class="stages">
+        {
+          stages.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p set:html={s.html} />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How a study works</span>
+        <h2>From the study design to the report</h2>
+        <p>
+          Leverage on <strong>BiomimX®’s expertise</strong> and strong scientific know-how, proprietary uBeat®-powered
+          human models and reliable assays to get your product profiled.
+        </p>
+      </div>
+      <ol class="steps grid grid--4">
+        {
+          steps.map((s, i) => (
+            <li>
+              <Image src={s.image} alt="" width={120} height={120} densities={[1, 2]} />
+              <h3>
+                <span class="n">{i + 1}.</span> {s.title}
+              </h3>
+              <p set:html={s.html} />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="case-studies">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Case studies</span>
+        <h2>What a study with BiomimX looks like</h2>
+      </div>
+      <div class="rows">
+        <article class="row">
+          <div>
+            <h3>Cardiac safety</h3>
+            <p>
+              <a href={href('/models/uheart/')}><strong>uHeart</strong></a>, a 3D model of physiological human
+              myocardium, is the ideal tool to screen drug cardiotoxicity as early as possible in the drug discovery
+              pipeline. Validated in collaboration with Accelera Srl by testing 12 reference compounds, uHeart
+              demonstrated a sensitivity of 83.3%, a specificity of 100% and an accuracy of 91.6% in detecting drug
+              cardiotoxicity. BiomimX® offers services for screening biomolecules’ cardiotoxicity on uHeart model.
+            </p>
+            <p>
+              Check out our{' '}
+              <a class="ext" href="https://academic.oup.com/toxsci/article/191/1/47/6760132">publication</a>.
+            </p>
+          </div>
+          <video src={href('/media/uheart-beating.mp4')} poster={videoPoster.src} controls muted loop playsinline preload="none" aria-label="Video of a beating uHeart cardiac microtissue"></video>
+        </article>
+        <article class="row">
+          <div>
+            <h3>Cartilage drug efficacy</h3>
+            <p>
+              <a href={href('/models/uknee/')}><strong>uKnee</strong></a> is a pioneering tool helping to speed up the
+              discovery for anti-OA drugs and medical devices. BiomimX® offers screening services to assess the efficacy
+              of biomolecules / medical devices (e.g., visco-supplements) to reduce joint pain or OA-derived
+              inflammation processes. The screening service is led on our validated uKnee model.
+            </p>
+            <p>
+              Check out our <a class="ext" href="https://pubmed.ncbi.nlm.nih.gov/31160722/">publication</a>.
+            </p>
+          </div>
+          <Image src={caseCartilage} alt="Fluorescence image of human cartilage microtissue in uKnee" widths={[400, 598]} sizes="(min-width: 860px) 420px, 100vw" />
+        </article>
+        <article class="row">
+          <div>
+            <h3>Medical device assessment</h3>
+            <p>
+              BiomimX® beating organs on chip are the ideal platforms to assess in vitro the efficacy of new medical
+              device (MD) before undergoing long and expensive clinical trials, in line with the new EU Medical Device
+              Regulation (MDR (EU) 2017/745).
+            </p>
+            <p>
+              BiomimX® offers services for testing MD efficacy inside its clinically relevant in vitro models built ad
+              hoc within uBeat® Platform.
+            </p>
+          </div>
+          <Image src={caseDevice} alt="Illustration of a medical device tested on an organ-on-chip model" widths={[420, 840]} sizes="(min-width: 860px) 420px, 100vw" />
+        </article>
+      </div>
+      <p class="more"><a class="btn" href={href('/contact/')}>Contact us for a quotation</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Applications</span>
+        <h2>Take inspiration from some of our applications</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          applications.map(({ id, data }) => (
+            <article class="card">
+              <div class="card-body">
+                <Image class="app-icon" src={data.icon} alt="" width={72} height={72} densities={[1, 2]} />
+                <h3>
+                  <a class="card-link" href={href(`/applications/${id}/`)}>
+                    {data.title}
+                  </a>
+                </h3>
+                <p>{data.summary}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Models</span>
+        <h2>Get inspired by our uBeat®-powered models</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          models.map(({ id, data: m }) => (
+            <article class="card">
+              <Image class="card-media" src={m.cover} alt={m.coverAlt} widths={[300, 600]} sizes="(min-width: 760px) 280px, 100vw" />
+              <div class="card-body">
+                <h3>
+                  <a class="card-link" href={href(`/models/${id}/`)}>
+                    {m.name}
+                  </a>
+                </h3>
+                <p>{m.summary}</p>
+                {m.proof && <p class="proof">{m.proof}</p>}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap trust">
+      <div>
+        <h2>Clients</h2>
+        <ul class="logos">
+          {
+            clients.map(({ data }) => (
+              <li>
+                <Image src={data.logo} alt={data.name} height={44} densities={[1, 2]} />
+              </li>
+            ))
+          }
+        </ul>
+        <p><a class="text-link" href={href('/company/partners/')}>All partners and clients</a></p>
+      </div>
+      <div>
+        <h2>Find our services on</h2>
+        <ul class="markets">
+          {
+            site.marketplaces.map((m) => (
+              <li>
+                <a class="ext" href={m.url} rel="noopener">
+                  {m.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand path="both" title="Two ways to work with BiomimX" text="Run a study with our team, or bring the uBeat® platform to your lab." />
+</Base>
+
+<style>
+  .head-cta {
+    margin-top: 1.75rem;
+  }
+
+  .proof-band {
+    background: var(--bg-dark);
+    color: #fff;
+    padding-block: 2rem;
+  }
+
+  .proof-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 3.5rem;
+  }
+
+  .proof-band dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.75rem;
+    margin: 0;
+  }
+
+  .proof-band dt {
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .proof-band dd {
+    margin: 0.35rem 0 0;
+    color: #ffb3b6;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .proof-band p {
+    flex: 1 1 280px;
+    max-width: 30rem;
+    margin: 0;
+    color: #d6d6d9;
+  }
+
+  .proof-band a {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .path {
+    padding-top: 1.5rem;
+  }
+
+  .round {
+    width: 132px;
+    height: 132px;
+    margin-left: 1.4rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .path h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .path .meta {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: stage;
+  }
+
+  .stages li {
+    padding: 1.25rem 1.25rem 1.35rem;
+    border-top: 4px solid var(--red);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: #fff;
+    counter-increment: stage;
+  }
+
+  .stages h3 {
+    font-size: 1.1rem;
+  }
+
+  .stages h3::before {
+    content: counter(stage) '. ';
+    color: var(--red);
+  }
+
+  .stages p,
+  .steps p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.98rem;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 0.9rem;
+  }
+
+  .steps .n {
+    color: var(--red);
+  }
+
+  .rows {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 2rem 3.5rem;
+    align-items: center;
+  }
+
+  .row h3 {
+    font-size: 1.5rem;
+  }
+
+  .row p {
+    color: var(--grey);
+  }
+
+  .row img,
+  .row video {
+    width: 100%;
+    border-radius: var(--radius);
+    background: #1d1d1f;
+  }
+
+  .row video {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .more {
+    margin: 2.5rem 0 0;
+  }
+
+  .app-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+  }
+
+  .trust {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+  }
+
+  .trust h2 {
+    font-size: 1.35rem;
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .logos img {
+    width: auto;
+    height: 44px;
+    max-width: 150px;
+    object-fit: contain;
+  }
+
+  .markets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .markets li {
+    padding-block: 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .row,
+    .trust {
+      grid-template-columns: 1fr;
+    }
+
+    .row img,
+    .row video {
+      max-width: 420px;
+    }
+  }
+</style>

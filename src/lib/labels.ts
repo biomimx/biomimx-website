@@ -13,3 +13,11 @@ export const modelLabels: Record<string, string> = {
   uscar: 'uScar',
   livheart: 'LivHeart',
 };
+
+export const posterModelLabels: Record<string, string> = {
+  uknee: 'uKnee',
+  uheart: 'uHeart',
+  ugut: 'uGut',
+  ulung: 'uLung',
+  'uheart-liver': 'uHeart+Liver',
+};

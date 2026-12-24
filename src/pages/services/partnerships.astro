@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { breadcrumbLd } from '../../lib/seo';
+import image from '../../assets/services/partnerships.jpg';
+
+const crumbs = [{ label: 'Services', url: '/services/' }];
+---
+
+<Base
+  title="Partnerships: expand your drug discovery pipeline"
+  description="Partner with BiomimX in your discovery phase: mechanically active 3D human microtissues to dissect complex diseases and identify new therapies."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Partnerships', url: '/services/partnerships/' })}
+>
+  <PageHead
+    crumbs={crumbs}
+    eyebrow="Services · Expand"
+    title="Partner with us to expand your vision and reshape your drug discovery"
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose">
+        <p>
+          We’ll stand side by side to fully dissect the mechanism of complex diseases with the common vision to identify
+          new therapies with innovative functionality.
+        </p>
+        <p>
+          BiomimX® is the ideal partner to bring innovation, cutting edge technologies and high-quality science directly
+          on your pipeline.
+        </p>
+        <p>
+          Since mechanical alterations are relevant in many organs and diseases, apply our solutions and bring the
+          relevant mechanical stimulations to 3D microtissues. Unlock with us the discovery of otherwise unreachable
+          targets and expand the impact of your therapies.
+        </p>
+        <p>
+          At BiomimX® we already demonstrated that mechanical stimulation is the key for developing advanced human
+          physiological and pathological models.
+        </p>
+        <p>
+          Check out our <a href={href('/publications/')}>publications</a> and discover the uBeat® technology
+          applications.
+        </p>
+        <p class="cta"><a class="btn" href={href('/contact/') + '?interest=partnership'}>Contact us</a></p>
+      </div>
+      <Image class="round" src={image} alt="Fluorescence image of a 3D microtissue" width={320} height={320} densities={[1, 1.2]} />
+    </div>
+  </section>
+
+  <ContactBand
+    title="Looking for a defined study instead?"
+    text="Our contract research service profiles your compounds on validated human models."
+  />
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .round {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 50%;
+    justify-self: center;
+  }
+
+  .cta {
+    margin-top: 2rem;
+  }
+
+  .cta a {
+    color: #fff;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .round {
+      max-width: 220px;
+      grid-row: 1;
+    }
+  }
+</style>

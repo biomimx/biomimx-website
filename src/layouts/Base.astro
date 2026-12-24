@@ -10,7 +10,7 @@ interface Props {
   description?: string;
   image?: string;
   type?: 'website' | 'article';
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const { title, description = site.description, image, type = 'website', jsonLd } = Astro.props;
@@ -45,7 +45,7 @@ const noindex = process.env.ALLOW_INDEXING !== 'true';
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <p class="trial">
-      <strong>Trial version</strong> of the new BiomimX website. Links marked with ↗ open the current site.
+      <strong>Trial version</strong> of the new BiomimX website. Links marked with ↗ open other websites.
     </p>
     <Header />
     <main id="main">

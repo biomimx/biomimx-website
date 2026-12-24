@@ -3,16 +3,23 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { categoryLabels } from '../../lib/labels';
-import { LIVE } from '../../lib/site';
+import { breadcrumbLd } from '../../lib/seo';
 
 const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const years = [...new Set(news.map((n) => n.data.date.getUTCFullYear()))];
 const categories = Object.keys(categoryLabels).filter((c) => news.some((n) => n.data.category === c));
+
+const interviews = [
+  { title: 'BiomimX @ MIND!', url: 'https://www.youtube.com/watch?v=C0yNDG2e-zg' },
+  { title: 'Paola Occhetta at Open Innovation MIND 2023', url: 'https://www.youtube.com/watch?v=bCn5SrDirtE' },
+  { title: 'BiomimX interview at STARTUPPER', url: 'https://www.youtube.com/watch?v=s_aw_EWJF4A' },
+];
 ---
 
 <Base
   title="News and events"
-  description="Press releases, publications, events and regulatory news from BiomimX, the beating organs-on-chip company."
+  description={`Press releases, publications, events and regulatory news from BiomimX, the beating organs-on-chip company, from ${years.at(-1)} to today.`}
+  jsonLd={breadcrumbLd(Astro.site, [{ label: 'Company', url: '/company/' }], { label: 'News', url: '/news/' })}
 >
   <header class="page-head">
     <div class="wrap">
@@ -35,6 +42,10 @@ const categories = Object.keys(categoryLabels).filter((c) => news.some((n) => n.
         }
       </div>
 
+      <nav class="years" aria-label="Jump to a year">
+        {years.map((year) => <a href={`#y${year}`}>{year}</a>)}
+      </nav>
+
       {
         years.map((year) => (
           <section class="year" aria-labelledby={`y${year}`}>
@@ -52,10 +63,27 @@ const categories = Object.keys(categoryLabels).filter((c) => news.some((n) => n.
         ))
       }
 
-      <p class="archive">
-        This trial includes the news from 2024 onwards. Older items are on the
-        <a class="ext" href={`${LIVE}/news/`}>current news page</a>.
-      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Video</span>
+        <h2>BiomimX interviews</h2>
+      </div>
+      <ul class="interviews">
+        {
+          interviews.map((v) => (
+            <li>
+              <a class="ext" href={v.url} rel="noopener">
+                {v.title}
+              </a>
+              <span>YouTube</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </Base>
@@ -80,8 +108,55 @@ const categories = Object.keys(categoryLabels).filter((c) => news.some((n) => n.
     margin-top: 2.75rem;
   }
 
-  .archive {
-    margin: 3rem 0 0;
-    color: var(--grey);
+  .years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin: 1.25rem 0 2.5rem;
+    font-weight: 700;
+  }
+
+  .years a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.6rem;
+    text-decoration: none;
+  }
+
+  .years a:hover {
+    text-decoration: underline;
+  }
+
+  .year {
+    scroll-margin-top: 6rem;
+  }
+
+  .interviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .interviews li {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+
+  .interviews a {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .interviews span {
+    color: var(--grey-light);
+    font-size: 0.9rem;
   }
 </style>

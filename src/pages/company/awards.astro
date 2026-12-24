@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { isoDate } from '../../lib/dates';
+import { breadcrumbLd } from '../../lib/seo';
+
+const crumbs = [{ label: 'Company', url: '/company/' }];
+const all = (await getCollection('awards')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const awards = await Promise.all(all.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+---
+
+<Base
+  title="Awards and recognitions"
+  description="Awards, grants and recognitions received by BiomimX since 2016, from StartCup Lombardia to the Berkeley SkyDeck Europe programme."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Awards', url: '/company/awards/' })}
+>
+  <PageHead crumbs={crumbs} eyebrow="Company" title="Awards" />
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="awards">
+        {
+          awards.map(({ entry, Content }) => (
+            <li>
+              <div class="media">
+                {entry.data.image && <Image src={entry.data.image} alt="" widths={[220, 440]} sizes="220px" />}
+              </div>
+              <div>
+                <time datetime={isoDate(entry.data.date).slice(0, 7)}>{entry.data.dateLabel}</time>
+                <h2>{entry.data.title}</h2>
+                <div class="text">
+                  <Content />
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .awards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 58rem;
+  }
+
+  .awards li {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    align-items: center;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .awards li:first-child {
+    padding-top: 0;
+  }
+
+  .media img {
+    width: 100%;
+    max-height: 170px;
+    object-fit: contain;
+  }
+
+  time {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--red-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .text {
+    color: var(--grey);
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+  }
+
+  .text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .awards li {
+      grid-template-columns: 1fr;
+    }
+
+    .media img {
+      max-width: 200px;
+      max-height: 130px;
+      object-position: left;
+    }
+  }
+</style>

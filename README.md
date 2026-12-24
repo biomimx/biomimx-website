@@ -4,18 +4,27 @@ Prova del rifacimento di [biomimx.com](https://www.biomimx.com) come sito static
 
 **È una prova, non il sito definitivo.** Il sito attuale su biomimx.com non viene toccato. Tutte le pagine della prova chiedono ai motori di ricerca di non indicizzarle.
 
-## Cosa c'è nella prova
+## Cosa c'è nel sito
 
-| Pagina | Indirizzo | Cosa mostra |
+Tutte le pagine pubbliche del sito attuale sono state portate qui, con i testi e le immagini reali. Nessuna voce di menu porta più al vecchio sito.
+
+| Sezione | Indirizzi | Contenuto |
 |---|---|---|
-| Home | `/` | Nuova struttura: cosa fa BiomimX, loghi clienti, due percorsi (servizi e prodotti), numeri, modelli, applicazioni, pubblicazioni, contesto normativo, ultime notizie |
-| Modelli | `/models/` | I quattro modelli nel menu, con un dato di prova ciascuno |
-| uHeart | `/models/uheart/` | Pagina modello completa con i testi e le figure attuali, i dati di validazione in evidenza e le pubblicazioni collegate |
-| News | `/news/` | 33 notizie dal 2024 al 2026, ognuna con la sua pagina, filtro per tipo |
-| Pubblicazioni | `/publications/` | 12 pubblicazioni, filtro per modello |
-| Contatti | `/contact/` | Modulo "Talk to a scientist" (**non collegato**: non invia nulla) |
+| Home | `/` | Cosa fa BiomimX, loghi clienti, due percorsi con pari peso (servizi e prodotti), numeri, modelli, applicazioni, pubblicazioni, contesto normativo, ultime notizie |
+| Services | `/services/`, `/services/partnerships/`, `/services/custom-models/` | Le tre pagine "4 Pharma" (Profile, Expand, Explore) e i casi di studio |
+| Products | `/products/`, `/products/support/`, `/request-a-quote/` | uBeat® Platform, uBoX Pro, offerta, manuali, modulo per il preventivo |
+| Models | `/models/`, `/models/uheart/`, `/models/uknee/`, `/models/ugut/`, `/models/uscar/` | I quattro modelli e la pipeline dei modelli in sviluppo |
+| Applications | `/applications/` e quattro pagine | Safety and toxicology, Efficacy in diseases, Advanced therapies, Microbiome |
+| Technology | `/technology/` | La tecnologia uBeat® |
+| Resources | `/resources/`, `/publications/`, `/posters/` | 12 pubblicazioni, 22 poster in PDF, manuali |
+| Company | `/company/`, `/company/team/`, `/company/partners/`, `/company/funding/`, `/company/awards/` | Storia, team, partner e clienti, progetti finanziati, premi |
+| News | `/news/` | 111 notizie dal 2016 al 2026, ognuna con la sua pagina |
+| Contatti | `/contact/` | Modulo "Talk to a scientist" per i servizi |
+| Note legali | `/cookie-policy/` | Cookie policy del sito attuale, da rivedere (vedi sotto) |
 
-Le voci di menu con la freccia ↗ aprono le pagine del sito attuale, perché non fanno parte della prova.
+I due moduli (`/contact/` e `/request-a-quote/`) **non sono collegati**: non inviano nulla e lo dicono a chi li compila.
+
+I vecchi indirizzi (per esempio `/uknee/`, `/profile/`, `/team/`) portano alla pagina nuova: l'elenco è in `src/data/redirects.json`. Non sono state portate l'area di login e registrazione, la pagina di reimpostazione della password e il vecchio questionario.
 
 ## Come si aggiorna il contenuto
 
@@ -57,21 +66,51 @@ Aggiungere una voce in `src/data/publications.yaml`:
 
 Compare nell'elenco, nel conteggio in home e nella pagina del modello collegato.
 
+### Team, partner, premi, poster, progetti finanziati
+
+Ogni elemento è un file a sé in una cartella di `src/content/`. Per aggiungerne uno si copia un file esistente della stessa cartella e si cambiano i campi.
+
+| Cosa | Cartella | Campi principali |
+|---|---|---|
+| Persona del team | `src/content/team/` (`.md`) | `name`, `role`, `group` (`team`, `advisors`, `collaborators`, `alumni`, `interns`), `order`, `photo`, `linkedin`, `blurb`; il testo sotto l'intestazione è la biografia lunga |
+| Partner o cliente | `src/content/partners/` (`.yaml`) | `name`, `group` (`scientific`, `commercial`, `clients`, `affiliations`), `order`, `logo`, `url` |
+| Premio | `src/content/awards/` (`.md`) | `title`, `date`, `dateLabel` (la data come va mostrata), `image` |
+| Poster | `src/content/posters/` (`.yaml`) | `code`, `title`, `model`, `pdf` (il file va in `public/files/posters/`), `thumbnail`, `event`, `year` |
+| Progetto finanziato | `src/content/funding/` (`.md`) | `title`, `subtitle`, `status` (`active` o `past`), `order`, `agency`, `scheme`, `url`, `logos` |
+
+Le immagini vanno nella cartella con lo stesso nome dentro `src/assets/` (per esempio `src/assets/team/`). I clienti (`group: clients`) sono anche i loghi mostrati in home, in Services e in Products.
+
+### Modelli, applicazioni, pipeline
+
+- `src/content/models/`: un file per modello. uKnee, uGut e uScar sono composti per intero dai campi del file (`overview`, `advantages`, `sections`); uHeart ha una pagina scritta a mano in `src/pages/models/uheart.astro` e dal file prende solo nome, riassunto e immagini.
+- `src/content/applications/`: un file per applicazione (`challenge`, `solution`, `cases`, `advantages`).
+- `src/data/pipeline.yaml`: i modelli in sviluppo e il loro avanzamento da 0 a 100.
+
+Nei campi di testo si può usare il Markdown. I link interni si scrivono a partire da `/`, per esempio `[uHeart](/models/uheart/)`.
+
 Se un campo obbligatorio manca o è scritto male, la pubblicazione del sito si ferma con un messaggio che indica il file e il campo, e resta online la versione precedente.
 
 ## Dove sta cosa
 
 ```
-src/content/news/        notizie, un file Markdown ciascuna
+src/content/news/           notizie, un file Markdown ciascuna
+src/content/team/           persone
+src/content/partners/       partner, clienti, affiliazioni
+src/content/awards/         premi
+src/content/posters/        poster
+src/content/funding/        progetti finanziati
+src/content/models/         modelli
+src/content/applications/   applicazioni
+src/content/legal/          cookie policy
 src/data/publications.yaml  pubblicazioni
-src/data/models.ts       i quattro modelli (nome, descrizione, dato di prova)
-src/data/clients.ts      loghi clienti in home
-src/lib/site.ts          dati aziendali, menu, piè di pagina
-src/pages/               le pagine
-src/components/          intestazione, piè di pagina, schede
-src/styles/global.css    colori, caratteri, stili comuni
-src/assets/              immagini (ottimizzate in automatico alla pubblicazione)
-public/                  file serviti così come sono (video, PDF)
+src/data/pipeline.yaml      pipeline dei modelli
+src/data/redirects.json     vecchi indirizzi e pagina nuova a cui portano
+src/lib/site.ts             dati aziendali, menu, piè di pagina
+src/pages/                  le pagine
+src/components/             intestazione, piè di pagina, schede, moduli
+src/styles/global.css       colori, caratteri, stili comuni
+src/assets/                 immagini (ottimizzate in automatico alla pubblicazione)
+public/                     file serviti così come sono (video, PDF)
 ```
 
 ## Lavorare in locale
@@ -92,25 +131,30 @@ Il file `.github/workflows/deploy.yml` pubblica il sito a ogni modifica del ramo
 
 Da fare una volta sola nel repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-L'indirizzo della prova sarà `https://ringo977.github.io/biomimx-website/`. Chi ha il link può vederla.
+L'indirizzo della prova è `https://ringo977.github.io/biomimx-website/`. Chi ha il link può vederla.
 
 Per il sito definitivo su un dominio proprio si impostano tre variabili nella pubblicazione: `SITE_URL` (per esempio `https://www.biomimx.com`), `BASE_PATH=/` e `ALLOW_INDEXING=true`, che toglie il blocco per i motori di ricerca.
 
 ## Da dove vengono i contenuti
 
-Testi, immagini e video sono stati copiati dal sito attuale il 24 dicembre 2026. Differenze rispetto all'originale, da rivedere:
+Testi, immagini, video e PDF sono stati copiati dal sito attuale il 24 dicembre 2026. Non è stato inventato contenuto. Differenze rispetto all'originale e punti da rivedere:
 
-- **Titoli e testi della home** sono nuovi, scritti seguendo la proposta di rifacimento. I numeri citati vengono dal sito attuale (pagine uHeart, Products, Technology).
-- **Loghi clienti in home:** sono gli otto elencati come "Clients" nella pagina Partners. Va confermato che si possano mostrare in home.
-- **Date delle notizie:** cinque notizie non avevano una data completa sul sito. Mostrano solo mese o anno, e la data usata per ordinarle è stimata: `season-greetings-2025`, `ugut-nature-biomedical-engineering`, `queen-mary-ubeat-facility`, `junior-product-specialist-position`, `ema-multistakeholder-workshop`.
-- **Titoli delle notizie:** alcuni sono stati ritoccati per distinguerle (le due notizie "Eurotox" del 2024) o perché mancava un titolo (uGut su Nature Biomedical Engineering).
+- **Titoli e testi della home**, titoli di pagina e descrizioni per i motori di ricerca sono nuovi, scritti seguendo la proposta di rifacimento. I numeri citati vengono dal sito attuale.
+- **Loghi clienti:** sono gli otto elencati come "Clients" nella pagina Partners; compaiono in home, in Services e in Products. Va confermato che si possano mostrare.
+- **Partner senza link:** AMA (nome ricavato dal logo) e MabDesign. I 13 loghi nascosti nel codice della vecchia pagina non sono stati portati.
+- **Date delle notizie:** molte notizie del sito attuale non hanno una data completa. Mostrano solo mese o anno (campo `dateLabel`) e la data usata per ordinarle è stimata.
+- **Titoli delle notizie:** le notizie dal 2020 al 2023 non avevano titolo; ne è stato scritto uno a partire dal testo.
 - **Pubblicazioni:** aggiunto l'articolo su *Advanced Science* del 2025, annunciato nelle news ma assente dalla lista; autori presi da Crossref. Corretti i due DOI sbagliati nel testo della lista attuale.
-- **Notizia Queen Mary:** l'indirizzo citato nel testo (`cpm.qmul.ac.uk/facilities/biomimx/`) oggi dà errore 404.
-- **Notizie precedenti al 2024:** non migrate in questa prova.
+- **Link esterni non più attivi:** tolto il link al sito di EUROTOX 2024 e la frase con l'indirizzo `cpm.qmul.ac.uk/facilities/biomimx/` nella notizia Queen Mary.
+- **Poster:** il P014 non esiste sul sito attuale. Evento e anno sono ricavati dal nome del file PDF.
+- **Pipeline:** l'avanzamento dei modelli è letto dal grafico della pagina attuale.
+- **Cookie policy:** è il testo del sito attuale, del 2020. Parla di Google Analytics e Google Optimize, che questo sito non usa, e riporta il vecchio indirizzo della sede. Va riscritta prima del lancio; la pagina lo segnala con un avviso.
+- **Testi in italiano:** le note di Design Momentum e Brevetti+ nella pagina Funding sono in italiano come sul sito attuale.
+- **Errori di battitura:** corretti quelli evidenti; lasciati come sono "3rd price" e "Contratulations" nei testi di premi e notizie.
 
 ## Cosa manca rispetto al sito definitivo
 
-- Il **modulo di contatto** non è collegato a nessun servizio di invio.
-- Nessuno **strumento di analisi del traffico** e nessun **banner cookie** (la prova non usa cookie né servizi esterni).
-- Nessun **pannello di modifica** per chi non usa GitHub: si può aggiungere dopo.
-- Le altre pagine (Services, Products, Technology, uKnee, uGut, uScar, Applications, Company, Posters) e i **reindirizzamenti** dai vecchi indirizzi.
+- I **moduli** non sono collegati a nessun servizio di invio.
+- Nessuno **strumento di analisi del traffico** e nessun **banner cookie** (il sito non usa cookie né servizi esterni).
+- Nessun **pannello di modifica** per chi non usa GitHub: è il passo successivo.
+- I vecchi indirizzi portano alla pagina nuova con una pagina di passaggio. Sul sito definitivo conviene sostituirle con reindirizzamenti 301 del server, a partire da `src/data/redirects.json`. L'indirizzo `/?page_id=3657` non si può reindirizzare su un sito statico.

@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { breadcrumbLd } from '../../lib/seo';
+
+const crumbs = [{ label: 'Company', url: '/company/' }];
+const all = (await getCollection('funding')).sort((a, b) => a.data.order - b.data.order);
+const projects = await Promise.all(all.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+const groups = [
+  { id: 'active', title: 'Active funding' },
+  { id: 'past', title: 'Past funding' },
+];
+---
+
+<Base
+  title="Funding: research projects and supporters"
+  description="The European and national research projects that fund BiomimX: AI-RITMIA, BATTITO, PHOENIX, MIRACLE, IMPLANTEU and the past projects."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Funding', url: '/company/funding/' })}
+>
+  <PageHead crumbs={crumbs} eyebrow="Company" title="Funding" lead="The research projects and programmes that support BiomimX." />
+
+  {
+    groups.map((group, i) => (
+      <section class:list={['section', { 'section--soft': i % 2 === 1 }]}>
+        <div class="wrap">
+          <h2 class="group-title">{group.title}</h2>
+          <div class="projects">
+            {projects
+              .filter((p) => p.entry.data.status === group.id)
+              .map(({ entry, Content }) => (
+                <article class="project" id={entry.id}>
+                  <header>
+                    <h3>
+                      {entry.data.url ? (
+                        <a class="ext" href={entry.data.url} rel="noopener">
+                          {entry.data.title}
+                        </a>
+                      ) : (
+                        entry.data.title
+                      )}
+                    </h3>
+                    {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+                    {(entry.data.agency || entry.data.scheme) && (
+                      <dl>
+                        {entry.data.agency && (
+                          <div>
+                            <dt>Funding agency</dt>
+                            <dd>{entry.data.agency}</dd>
+                          </div>
+                        )}
+                        {entry.data.scheme && (
+                          <div>
+                            <dt>Funding scheme</dt>
+                            <dd>{entry.data.scheme}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    )}
+                    {entry.data.logos.length > 0 && (
+                      <div class="logos">
+                        {entry.data.logos.map((logo) => (
+                          <Image src={logo} alt="" height={56} densities={[1, 2]} />
+                        ))}
+                      </div>
+                    )}
+                  </header>
+                  <div class="prose">
+                    <Content />
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .group-title {
+    margin-bottom: 2rem;
+  }
+
+  .projects {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 1.5rem 3rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  .project h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    color: var(--grey);
+    font-weight: 600;
+  }
+
+  dl {
+    margin: 0 0 1.25rem;
+  }
+
+  dt {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+  }
+
+  dd {
+    margin: 0.1rem 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .logos img {
+    width: auto;
+    height: 56px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .prose {
+    font-size: 0.98rem;
+    color: var(--grey);
+  }
+
+  .prose :global(p:last-child),
+  .prose :global(ul:last-child),
+  .prose :global(ol:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

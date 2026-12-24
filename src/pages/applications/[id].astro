@@ -1,0 +1,225 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { md } from '../../lib/markdown';
+import videoPosterSrc from '../../assets/home/uheart-video-poster.jpg';
+import { breadcrumbLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const applications = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
+  return applications.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, others: applications.filter((a) => a.id !== entry.id) },
+  }));
+}
+
+const { entry, others } = Astro.props;
+const { id, data } = entry;
+const crumbs = [{ label: 'Applications', url: '/applications/' }];
+
+// The only video on the site is the beating uHeart microtissue; this is its first frame.
+const videoPoster = await getImage({ src: videoPosterSrc, width: 720, format: 'webp' });
+---
+
+<Base
+  title={`${data.title}: organ-on-chip applications`}
+  description={`${data.summary} Case studies with BiomimX beating organ-on-chip models.`}
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: data.title, url: `/applications/${id}/` })}
+>
+  <PageHead crumbs={crumbs} eyebrow={`Applications · ${data.title}`} title={data.tagline} />
+
+  <section class="section">
+    <div class="wrap duo">
+      <article class="panel">
+        <span class="eyebrow">The challenge</span>
+        <h2>{data.challenge.lead}</h2>
+        <Fragment set:html={md(data.challenge.text)} />
+      </article>
+      <article class="panel panel--solution">
+        <span class="eyebrow">BiomimX’s solution</span>
+        <h2>{data.solution.lead}</h2>
+        <Fragment set:html={md(data.solution.text)} />
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap rows">
+      {
+        data.cases.map((c) => (
+          <article class="row">
+            <div>
+              <h2>{c.title}</h2>
+              {c.lead && <p class="case-lead">{c.lead}</p>}
+              <Fragment set:html={md(c.text)} />
+            </div>
+            {c.image && <Image src={c.image} alt={c.imageAlt ?? ''} widths={[360, 665]} sizes="(min-width: 860px) 360px, 80vw" />}
+            {c.video && (
+              <video src={href(c.video)} poster={videoPoster.src} controls muted loop playsinline preload="none" aria-label={`Video: ${c.title}`} />
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    data.advantages.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Take advantage from our uBeat®-based solution</h2>
+          </div>
+          <ul class="checks">
+            {data.advantages.map((a) => (
+              <li>{a}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <ContactBand />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Continue to discover how to reshape your discovery and development pipeline</h2>
+      </div>
+      <div class="grid grid--3">
+        {
+          others.map((o) => (
+            <article class="card">
+              <div class="card-body">
+                <h3>
+                  <a class="card-link" href={href(`/applications/${o.id}/`)}>
+                    {o.data.title}
+                  </a>
+                </h3>
+                <p>{o.data.summary}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="more"><a class="text-link" href={href('/services/')}>Explore our services</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 1.5rem;
+  }
+
+  .panel {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .panel--solution {
+    background: var(--red-soft);
+    border-color: #f1d3d4;
+  }
+
+  .panel h2 {
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+  }
+
+  .panel :global(p) {
+    color: var(--grey);
+  }
+
+  .panel :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .rows {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 2rem 3.5rem;
+    align-items: center;
+  }
+
+  .row h2 {
+    font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  }
+
+  .row :global(p) {
+    color: var(--grey);
+  }
+
+  .row .case-lead {
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .row img,
+  .row video {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .row video {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #1d1d1f;
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 52rem;
+  }
+
+  .checks li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 1.9rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 1.35rem;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-left: 3px solid var(--red);
+    border-bottom: 3px solid var(--red);
+    transform: rotate(-45deg);
+  }
+
+  .more {
+    margin: 1.75rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .row img,
+    .row video {
+      max-width: 360px;
+    }
+  }
+</style>

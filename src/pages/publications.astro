@@ -4,13 +4,16 @@ import Base from '../layouts/Base.astro';
 import PublicationItem from '../components/PublicationItem.astro';
 import ContactBand from '../components/ContactBand.astro';
 import { modelLabels } from '../lib/labels';
-import { LIVE } from '../lib/site';
+import { href } from '../lib/paths';
+import { breadcrumbLd } from '../lib/seo';
 
 const publications = (await getCollection('publications')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 const years = [...new Set(publications.map((p) => p.data.date.slice(0, 4)))];
 const usedModels = Object.keys(modelLabels).filter((m) => publications.some((p) => p.data.models.includes(m as never)));
 
-const jsonLd = {
+const crumbs = [{ label: 'Resources', url: '/resources/' }];
+
+const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   itemListElement: publications.map((p, i) => ({
@@ -25,6 +28,7 @@ const jsonLd = {
     },
   })),
 };
+const jsonLd = [breadcrumbLd(Astro.site, crumbs, { label: 'Publications', url: '/publications/' }), itemList];
 ---
 
 <Base
@@ -71,8 +75,7 @@ const jsonLd = {
       }
 
       <p class="more">
-        Looking for conference posters? They are on the
-        <a class="ext" href={`${LIVE}/posters/`}>posters page</a>.
+        Looking for conference posters? They are on the <a href={href('/posters/')}>posters page</a>.
       </p>
     </div>
   </section>

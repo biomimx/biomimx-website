@@ -1,0 +1,71 @@
+---
+import { href } from '../lib/paths';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string;
+  /** Parent pages, from the top level down; the current page is not included. */
+  crumbs?: { label: string; url: string }[];
+}
+
+const { title, eyebrow, lead, crumbs = [] } = Astro.props;
+---
+
+<header class="page-head">
+  <div class="wrap">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c) => (
+              <li>
+                <a href={href(c.url)}>{c.label}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 set:html={title} />
+    {lead && <p class="lead" set:html={lead} />}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    list-style: none;
+    align-items: center;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .crumbs li::after {
+    content: '/';
+    margin-left: 0.5rem;
+    color: var(--grey-light);
+  }
+
+  .crumbs a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--grey);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--red);
+    text-decoration: underline;
+  }
+
+  .eyebrow {
+    display: block;
+  }
+</style>

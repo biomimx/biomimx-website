@@ -1,0 +1,187 @@
+---
+import { site } from '../lib/site';
+
+export interface Field {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'number' | 'select' | 'textarea';
+  options?: (string | { value: string; label: string })[];
+  required?: boolean;
+  autocomplete?: string;
+  /** Two consecutive "half" fields share a row on wide screens. */
+  half?: boolean;
+  hint?: string;
+}
+
+interface Props {
+  id: string;
+  fields: Field[];
+  submitLabel: string;
+}
+
+const { id, fields, submitLabel } = Astro.props;
+
+const rows: Field[][] = [];
+for (const field of fields) {
+  const last = rows.at(-1);
+  if (field.half && last?.length === 1 && last[0].half) last.push(field);
+  else rows.push([field]);
+}
+const option = (o: string | { value: string; label: string }) => (typeof o === 'string' ? { value: o, label: o } : o);
+---
+
+<form id={id} class="request-form" novalidate>
+  {
+    rows.map((row) => (
+      <div class:list={{ two: row.length > 1 }}>
+        {row.map((f) => (
+          <div class="field">
+            <label for={`${id}-${f.name}`}>
+              {f.label}
+              {!f.required && <span class="optional">(optional)</span>}
+            </label>
+            {f.type === 'select' ? (
+              <select id={`${id}-${f.name}`} name={f.name} required={f.required}>
+                {f.options?.map(option).map((o) => (
+                  <option value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            ) : f.type === 'textarea' ? (
+              <textarea id={`${id}-${f.name}`} name={f.name} rows="5" required={f.required} />
+            ) : (
+              <input
+                id={`${id}-${f.name}`}
+                name={f.name}
+                type={f.type ?? 'text'}
+                min={f.type === 'number' ? 1 : undefined}
+                autocomplete={f.autocomplete}
+                required={f.required}
+              />
+            )}
+            {f.hint && <p class="hint">{f.hint}</p>}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>
+      I agree to the treatment of my personal data according to the <a href={site.privacyUrl}>Privacy Policy</a>
+    </span>
+  </label>
+  <button class="btn" type="submit">{submitLabel}</button>
+  <p class="status" role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.request-form')) {
+    const status = form.querySelector<HTMLElement>('.status');
+    // Pre-selects a field from the address, for example /contact/?topic=uheart
+    for (const [name, value] of new URLSearchParams(location.search)) {
+      const select = form.elements.namedItem(name);
+      if (select instanceof HTMLSelectElement && [...select.options].some((o) => o.value === value)) select.value = value;
+    }
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!status) return;
+      status.hidden = false;
+      if (!form.checkValidity()) {
+        status.textContent = 'Please fill in all the required fields and accept the privacy policy.';
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      // Trial only: no form service is connected yet, so say so instead of pretending to send.
+      status.textContent =
+        'This is a trial version: the form is not connected yet and nothing was sent. To reach BiomimX, write to info@biomimx.com.';
+    });
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.15rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  label {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .optional {
+    margin-left: 0.3rem;
+    font-weight: 500;
+    color: var(--grey-light);
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--grey-light);
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid #bdbbb8;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 1px;
+    border-color: var(--red);
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-weight: 500;
+  }
+
+  .consent input {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.2rem;
+    accent-color: var(--red);
+    flex-shrink: 0;
+  }
+
+  .btn {
+    justify-self: start;
+  }
+
+  .status {
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--red-soft);
+    color: var(--red-dark);
+    font-weight: 600;
+  }
+</style>

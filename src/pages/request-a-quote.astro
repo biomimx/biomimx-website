@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import RequestForm, { type Field } from '../components/RequestForm.astro';
+import { href } from '../lib/paths';
+import { site } from '../lib/site';
+import { breadcrumbLd } from '../lib/seo';
+
+const crumbs = [{ label: 'Products', url: '/products/' }];
+
+const fields: Field[] = [
+  {
+    name: 'package',
+    label: 'I am interested in',
+    type: 'select',
+    required: true,
+    options: [
+      { value: 'starting', label: 'Starting package (3 uBeat® Platform kits and uBoX controller)' },
+      { value: 'additional', label: 'Additional kit' },
+      { value: 'other', label: 'Another kit format' },
+    ],
+  },
+  {
+    name: 'kit',
+    label: 'uBeat® Platform kit',
+    type: 'select',
+    options: [
+      { value: 'unsure', label: 'Not sure yet' },
+      { value: 'stretch-10', label: 'uBeat® Stretch 10% kit' },
+      { value: 'compress-10', label: 'uBeat® Compress 10% kit' },
+      { value: 'compress-30', label: 'uBeat® Compress 30% kit' },
+    ],
+  },
+  { name: 'name', label: 'Full name', autocomplete: 'name', required: true, half: true },
+  { name: 'affiliation', label: 'Company or institution', autocomplete: 'organization', required: true, half: true },
+  { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email', required: true },
+  { name: 'message', label: 'Your message', type: 'textarea', hint: 'For example the tissue you work with and the number of kits you need.' },
+];
+---
+
+<Base
+  title="Request a quote for the uBeat Platform"
+  description="Request a quote for the uBeat Platform starting package, with three kits and the uBoX controller, or for additional uBeat Stretch and Compress kits."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Request a quote', url: '/request-a-quote/' })}
+>
+  <PageHead
+    crumbs={crumbs}
+    eyebrow="Products · Quote"
+    title="Request a quote"
+    lead="Tell us which uBeat® Platform package you need. We’ll be happy to reply as soon as possible."
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div>
+        <RequestForm id="quote-form" fields={fields} submitLabel="Request a quote" />
+      </div>
+
+      <aside>
+        <div class="box">
+          <h2>What is in the packages</h2>
+          <dl>
+            <dt>Starting package</dt>
+            <dd>
+              3 uBeat® Platform kits and uBoX controller, with User Guide, Video Training and Customer Support. Suitable
+              for 9 mid-throughput experiments with n=12 biological replicates.
+            </dd>
+            <dt>Additional kit</dt>
+            <dd>Suitable for 3 mid-throughput experiments with n=12 biological replicates.</dd>
+          </dl>
+          <p><a class="text-link" href={href('/products/') + '#offer'}>See our offer</a></p>
+        </div>
+        <div class="box box--line">
+          <h2>Prefer a study run by our team?</h2>
+          <p>Services have their own form, read by our scientists.</p>
+          <a class="btn btn--ghost" href={href('/contact/')}>Talk to a scientist</a>
+        </div>
+        <p class="direct">
+          Or write to <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  aside {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .box {
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .box--line {
+    border: 2px solid var(--line);
+    background: none;
+  }
+
+  .box h2 {
+    font-size: 1.25rem;
+  }
+
+  .box p {
+    color: var(--grey);
+  }
+
+  .box p:last-child {
+    margin: 0;
+  }
+
+  dl {
+    margin: 0 0 1.25rem;
+  }
+
+  dt {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    color: var(--grey);
+    font-size: 0.98rem;
+  }
+
+  .direct {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
