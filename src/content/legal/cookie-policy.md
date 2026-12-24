@@ -1,175 +1,94 @@
 ---
 title: Cookie Policy
-description: "Cookie policy of the BiomimX website: which trackers are used, how to manage preferences, and the owner and data controller."
-notice: "This text is the cookie policy of the current www.biomimx.com, migrated as it is. It describes Google Analytics and Google Optimize, which this new website does not use: this trial version sets no cookies and loads no trackers. The policy must be revised before launch."
+description: "What the BiomimX website stores on your device, which other services it contacts, and what information reaches BiomimX when you use it."
+notice: "Draft, pending review by BiomimX. This text describes what this trial website does today. It has not yet been approved by the company or its privacy consultant, and it must be approved before the website is launched. Highlighted passages are still to be completed."
 ---
 
-This document informs Users about the technologies that help this Website to achieve the purposes described below. Such technologies allow the Owner to access and store information (for example by using a Cookie) or use resources (for example by running a script) on a User’s device as they interact with this Website.
+This page explains what this website stores on your device, which other services it contacts, and what information reaches BiomimX when you use it.
 
-For simplicity, all such technologies are defined as “Trackers” within this document – unless there is a reason to differentiate.
+*Last updated: 24 December 2026. Based on a check of every page of this website on that date.*
 
-For example, while Cookies can be used on both web and mobile browsers, it would be inaccurate to talk about Cookies in the context of mobile apps as they are a browser-based Tracker. For this reason, within this document, the term Cookies is only used where it is specifically meant to indicate that particular type of Tracker.
+## In short
 
-Some of the purposes for which Trackers are used may also require the User’s consent. Whenever consent is given, it can be freely withdrawn at any time following the instructions provided in this document.
+- This website sets **no cookies** and stores nothing else on your device.
+- It has **no traffic analytics**, no advertising and no tracking of any kind.
+- It loads **nothing from other companies**: fonts, images and video all come from this website.
+- Its two forms are **not connected yet**: they send nothing and keep nothing.
+- For these reasons there is **no cookie banner**: there is nothing to ask your consent for.
 
-This Website uses Trackers managed directly by the Owner (so-called “first-party” Trackers) and Trackers that enable services provided by a third-party (so-called “third-party” Trackers). Unless otherwise specified within this document, third-party providers may access the Trackers managed by them.
+## Cookies and similar technologies
 
-The validity and expiration periods of Cookies and other similar Trackers may vary depending on the lifetime set by the Owner or the relevant provider. Some of them expire upon termination of the User’s browsing session.
+Cookies are small files that a website saves in your browser. Websites can also keep information in the browser in other ways, known as local storage and session storage. The law treats all of them in the same way: a website needs your consent before it stores or reads anything on your device, unless that is strictly necessary to give you the service you asked for.
 
-In addition to what’s specified in the descriptions within each of the categories below, Users may find more precise and updated information regarding lifetime specification as well as any other relevant information – such as the presence of other Trackers – in the linked privacy policies of the respective third-party providers or by contacting the Owner.
+This website does none of this. It does not set cookies, it does not use local storage or session storage, and it does not try to recognise your browser or your device.
 
-## Activities strictly necessary for the operation of this Website and delivery of the Service
+That is why you do not see a cookie banner here. If this changes, this page will be updated first. Where the law requires your consent, you will be asked for it before anything is stored.
 
-This Website uses so-called “technical” Cookies and other similar Trackers to carry out activities that are strictly necessary for the operation or delivery of the Service.
+## Content from other companies
 
-## Other activities involving the use of Trackers
+When you open a page of this website, your browser contacts only the server that hosts this website (see [What the web server receives](#what-the-web-server-receives)). Nothing is loaded from anywhere else.
 
-### Measurement
+- **Fonts** are served by this website. Google Fonts is not used.
+- **Videos** are files on this website, shown with your browser's own player. There is no YouTube player or other embedded player.
+- **Maps** are not embedded. The contact page has a link that opens Google Maps.
+- **Social networks** appear only as links. There are no "like" or "share" buttons and no embedded posts.
+- **No scripts** from other companies are loaded: no tag manager, no advertising pixel, no chat widget.
 
-This Website uses Trackers to measure traffic and analyze User behavior with the goal of improving the Service.
+This website links to other websites, for example LinkedIn, YouTube, X, Facebook, Google Maps, scientific journals and our partners. These are ordinary links: nothing is sent to those websites until you click. Once you are there, their own cookie and privacy policies apply.
 
-### Analytics
+Email addresses and phone numbers on this website open your own email or phone application.
 
-The services contained in this section enable the Owner to monitor and analyze web traffic and can be used to keep track of User behavior.
+## What the web server receives
 
-#### Google Analytics (Google Ireland Limited)
+To show you a page, the server that hosts this website has to receive some technical information from your browser: your IP address, the page you asked for, the date and time, and the type of browser and device. This is true of every website.
 
-Google Analytics is a web analysis service provided by Google Ireland Limited (“Google”). Google utilizes the Data collected to track and examine the use of this Website, to prepare reports on its activities and share them with other Google services.
+This trial version is hosted on GitHub Pages, a service of GitHub, Inc. (United States). GitHub [states](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) that it logs and stores the IP address of visitors for security purposes. BiomimX has no access to these logs. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-Google may use the Data collected to contextualize and personalize the ads of its own advertising network.
+<mark>To be completed before launch: the hosting provider of the final website has not been chosen. This section will name the provider, say where its servers are and how long it keeps its logs.</mark>
 
-Personal Data processed: Cookies and Usage Data.
+## Traffic analytics
 
-Place of processing: Ireland – [Privacy Policy](https://policies.google.com/privacy) – [Opt Out](https://tools.google.com/dlpage/gaoptout?hl=en). Privacy Shield participant.
+**Today:** no traffic analytics tool is installed. BiomimX does not count visits to this website and does not know which pages you read.
 
-### Content performance and features testing (A/B testing)
+<mark>To be completed before launch: the analytics tool has not been chosen. Once it is, this section will name the tool and its provider, and say what it records, whether it uses cookies, where the data is processed, how long it is kept and how you can refuse. If the tool needs your consent, a cookie banner will be added and the tool will not run until you accept.</mark>
 
-The services contained in this section allow the Owner to track and analyze the User response concerning web traffic or behavior regarding changes to the structure, text or any other component of this Website.
+## Contact and quote forms
 
-#### Google Optimize (Google Ireland Limited)
+This website has two forms: "Talk to a scientist" on the [contact page](/contact/) and "Request a quote" on the [quote page](/request-a-quote/).
 
-Google Optimize is an A/B testing service provided by Google Ireland Limited (“Google”).
+**Today:** the forms are not connected to any service. When you press the button nothing is sent, to BiomimX or to anyone else, and nothing is saved. The page tells you so. What you typed stays in your browser and disappears when you leave the page. To reach BiomimX, write to [info@biomimx.com](mailto:info@biomimx.com).
 
-Google may use Personal Data to contextualize and personalize the ads of its own advertising network.
+Once they are connected, the forms will send BiomimX what you enter in them:
 
-Personal Data processed: Cookies and Usage Data.
+- your full name;
+- your company or institution;
+- your work email address;
+- your message;
+- what you are interested in: a service, a collaboration, a model or an application on the contact form; a package or a kit on the quote form;
+- your confirmation that you accept the privacy policy.
 
-Place of processing: Ireland – [Privacy Policy](https://policies.google.com/privacy). Privacy Shield participant.
+<mark>To be completed before launch: the service that will deliver the forms has not been chosen. Once it is, this section will name the provider, and say where the data is sent, what BiomimX uses it for and on what legal basis, how long it is kept, and whether the service sets cookies or uses a spam filter.</mark>
 
-#### Google Optimize 360 (Google Ireland Limited)
+## Privacy policy and your rights
 
-Google Optimize 360 is an A/B testing service provided by Google Ireland Limited (“Google”).
+The [privacy policy](https://www.iubenda.com/privacy-policy/70646402) explains how BiomimX handles personal data. You can ask BiomimX at any time which personal data it holds about you, and ask to have it corrected or deleted, by writing to [privacy@biomimx.com](mailto:privacy@biomimx.com). You can also lodge a complaint with the Italian data protection authority, the [Garante per la protezione dei dati personali](https://www.garanteprivacy.it/).
 
-This service allows the Owner to target groups of Users on the base of their past use of this Website. Users that [opt-out](https://tools.google.com/dlpage/gaoptout?hl) of tracking by Google Analytics will not be included in experiments created in Google Optimize 360.
+<mark>To be completed before launch: the linked privacy policy was written for the current BiomimX website (biomimx.com). It lists services that this website does not use (Google Fonts, Font Awesome, Google Tag Manager, a YouTube player, social network buttons). It must be updated to match this website.</mark>
 
-Google may use Personal Data to contextualize and personalize the ads of its own advertising network.
+## Cookies in your browser
 
-Personal Data processed: Cookies and Usage Data.
+This website sets no cookies, but you can see, delete or block the cookies of any website in your browser's settings:
 
-Place of processing: Ireland – [Privacy Policy](https://policies.google.com/privacy). Privacy Shield participant.
+- [Google Chrome](https://support.google.com/chrome/answer/95647)
+- [Mozilla Firefox](https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox)
+- [Apple Safari](https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac)
+- [Microsoft Edge](https://support.microsoft.com/en-us/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use)
 
-## How to manage preferences and provide or withdraw consent
+## Who is responsible for this website
 
-There are various ways to manage Tracker related preferences and to provide and withdraw consent, where relevant:
+BiomimX S.r.l.\
+Registered office: Viale Decumano 41, 20157 Milano (MI), Italy\
+VAT number: IT09910070961
 
-Users can manage preferences related to Trackers from directly within their own device settings, for example, by preventing the use or storage of Trackers.
-
-Additionally, whenever the use of Trackers is based on consent, Users can provide or withdraw such consent by setting their preferences within the cookie notice or by updating such preferences accordingly via the relevant consent-preferences widget, if available.
-
-It is also possible, via relevant browser or device features, to delete previously stored Trackers, including those used to remember the User’s initial consent.
-
-Other Trackers in the browser’s local memory may be cleared by deleting the browsing history.
-
-With regard to any third-party Trackers, Users can manage their preferences and withdraw their consent via the related opt-out link (where provided), by using the means indicated in the third party’s privacy policy, or by contacting the third party.
-
-### Locating Tracker Settings
-
-Users can, for example, find information about how to manage Cookies in the most commonly used browsers at the following addresses:
-
--   [Google Chrome](https://support.google.com/chrome/answer/95647?hl=en&p=cpn_cookies)
-
--   [Mozilla Firefox](https://support.mozilla.org/en-US/kb/enable-and-disable-cookies-website-preferences)
-
--   [Apple Safari](https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/)
-
--   [Microsoft Internet Explorer](http://windows.microsoft.com/en-us/windows-vista/block-or-allow-cookies)
-
--   [Microsoft Edge](https://support.microsoft.com/en-us/help/4027947)
-
--   [Brave](https://support.brave.com/hc/en-us/articles/360022806212-How-do-I-use-Shields-while-browsing)
-
--   [Opera](https://help.opera.com/en/latest/web-preferences/#cookies)
-
-Users may also manage certain categories of Trackers used on mobile apps by opting out through relevant device settings, such as the device advertising settings for mobile devices, or ads settings in general (Users may open the device settings, view and look for the relevant setting).
-
-### Advertising industry specific opt-outs
-
-Notwithstanding the above, Users may follow the instructions provided by [YourOnlineChoices](http://www.youronlinechoices.eu/) (EU), the [Network Advertising Initiative](https://www.networkadvertising.org/understanding-digital-advertising) (US) and the [Digital Advertising Alliance](https://www.aboutads.info/consumers/) (US), [DAAC](https://youradchoices.ca/understanding-online-advertising/) (Canada), [DDAI](http://www.ddai.info/optout) (Japan) or other similar services. Such initiatives allow Users to select their tracking preferences for most of the advertising tools. The Owner thus recommends that Users make use of these resources in addition to the information provided in this document.
-
-The Digital Advertising Alliance offers an application called [AppChoices](https://youradchoices.com/appchoices) that helps Users to control interest-based advertising on mobile apps.
-
-## Owner and Data Controller
-
-BiomimX S.r.l. – Via Giovanni Durando 38/A – 20158 Milano
-
-**Owner contact email:** info@biomimx.com
-
-Since the use of third-party Trackers through this Website cannot be fully controlled by the Owner, any specific references to third-party Trackers are to be considered indicative. In order to obtain complete information, Users are kindly requested to consult the privacy policies of the respective third-party services listed in this document.
-
-Given the objective complexity surrounding tracking technologies, Users are encouraged to contact the Owner should they wish to receive any further information on the use of such technologies by this Website.
-
-### Personal Data (or Data)
-
-Any information that directly, indirectly, or in connection with other information — including a personal identification number — allows for the identification or identifiability of a natural person.
-
-### Usage Data
-
-Information collected automatically through this Website (or third-party services employed in this Website), which can include: the IP addresses or domain names of the computers utilized by the Users who use this Website, the URI addresses (Uniform Resource Identifier), the time of the request, the method utilized to submit the request to the server, the size of the file received in response, the numerical code indicating the status of the server’s answer (successful outcome, error, etc.), the country of origin, the features of the browser and the operating system utilized by the User, the various time details per visit (e.g., the time spent on each page within the Application) and the details about the path followed within the Application with special reference to the sequence of pages visited, and other parameters about the device operating system and/or the User’s IT environment.
-
-### User
-
-The individual using this Website who, unless otherwise specified, coincides with the Data Subject.
-
-### Data Subject
-
-The natural person to whom the Personal Data refers.
-
-### Data Processor (or Data Supervisor)
-
-The natural or legal person, public authority, agency or other body which processes Personal Data on behalf of the Controller, as described in this privacy policy.
-
-### Data Controller (or Owner)
-
-The natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of Personal Data, including the security measures concerning the operation and use of this Website. The Data Controller, unless otherwise specified, is the Owner of this Website.
-
-### This Website (or this Application)
-
-The means by which the Personal Data of the User is collected and processed.
-
-### Service
-
-The service provided by this Website as described in the relative terms (if available) and on this site/application.
-
-### European Union (or EU)
-
-Unless otherwise specified, all references made within this document to the European Union include all current member states to the European Union and the European Economic Area.
-
-### Cookie
-
-Cookies are Trackers consisting of small sets of data stored in the User’s browser.
-
-### Tracker
-
-Tracker indicates any technology – e.g Cookies, unique identifiers, web beacons, embedded scripts, e-tags and fingerprinting – that enables the tracking of Users, for example by accessing or storing information on the User’s device.
-
-* * *
-
-### Legal information
-
-This privacy statement has been prepared based on provisions of multiple legislations, including Art. 13/14 of Regulation (EU) 2016/679 (General Data Protection Regulation).
-
-This privacy policy relates solely to this Website, if not stated otherwise within this document.
-
-*Latest update: July 01, 2020*
-
-*[iubenda](https://www.iubenda.com/ "iubenda - Privacy Policy generator") hosts this content and only collects [the Personal Data strictly necessary](https://www.iubenda.com/privacy-policy/65675001) for it to be provided.*
+Privacy requests: [privacy@biomimx.com](mailto:privacy@biomimx.com)\
+General enquiries: [info@biomimx.com](mailto:info@biomimx.com)
