@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site } from '../lib/site';
 import { breadcrumbLd } from '../lib/seo';
 
 const entry = await getEntry('legal', 'cookie-policy');
@@ -23,10 +22,6 @@ const { Content } = await render(entry);
       <div class="prose">
         <Content />
       </div>
-      <p class="privacy">
-        The privacy policy is hosted by iubenda:{' '}
-        <a class="text-link ext" href={site.privacyUrl} rel="noopener">Privacy Policy</a>
-      </p>
     </div>
   </section>
 </Base>
@@ -47,7 +42,14 @@ const { Content } = await render(entry);
     overflow-wrap: anywhere;
   }
 
-  .privacy {
-    margin: 2.5rem 0 0;
+  /* Passages of the policy that are still to be completed, written as <mark> in the Markdown file. */
+  .prose :global(mark) {
+    display: block;
+    margin: 1.25rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #c98a00;
+    border-radius: var(--radius-sm);
+    background: #fff6dc;
+    color: inherit;
   }
 </style>

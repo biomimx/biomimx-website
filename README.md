@@ -20,7 +20,7 @@ Tutte le pagine pubbliche del sito attuale sono state portate qui, con i testi e
 | Company | `/company/`, `/company/team/`, `/company/partners/`, `/company/funding/`, `/company/awards/` | Storia, team, partner e clienti, progetti finanziati, premi |
 | News | `/news/` | 111 notizie dal 2016 al 2026, ognuna con la sua pagina |
 | Contatti | `/contact/` | Modulo "Talk to a scientist" per i servizi |
-| Note legali | `/cookie-policy/` | Cookie policy del sito attuale, da rivedere (vedi sotto) |
+| Note legali | `/cookie-policy/` | Cookie policy riscritta su ciò che questo sito fa davvero; bozza da far approvare (vedi sotto) |
 
 I due moduli (`/contact/` e `/request-a-quote/`) **non sono collegati**: non inviano nulla e lo dicono a chi li compila.
 
@@ -180,13 +180,14 @@ Testi, immagini, video e PDF sono stati copiati dal sito attuale il 24 dicembre 
 - **Link esterni non più attivi:** tolto il link al sito di EUROTOX 2024 e la frase con l'indirizzo `cpm.qmul.ac.uk/facilities/biomimx/` nella notizia Queen Mary.
 - **Poster:** il P014 non esiste sul sito attuale. Evento e anno sono ricavati dal nome del file PDF.
 - **Pipeline:** l'avanzamento dei modelli è letto dal grafico della pagina attuale.
-- **Cookie policy:** è il testo del sito attuale, del 2020. Parla di Google Analytics e Google Optimize, che questo sito non usa, e riporta il vecchio indirizzo della sede. Va riscritta prima del lancio; la pagina lo segnala con un avviso.
+- **Cookie policy:** non è più il testo del 2020. È scritta a partire da un controllo di tutte le pagine del sito (nessun cookie, nessuna risorsa caricata da altri servizi, moduli non collegati). È una **bozza**: va approvata dall'azienda o dal suo consulente privacy prima del lancio, e la pagina lo dice. I dati societari vengono dal piè di pagina e dalla privacy policy del sito attuale.
 - **Testi in italiano:** le note di Design Momentum e Brevetti+ nella pagina Funding sono in italiano come sul sito attuale.
 - **Errori di battitura:** corretti quelli evidenti; lasciati come sono "3rd price" e "Contratulations" nei testi di premi e notizie.
 
 ## Cosa manca rispetto al sito definitivo
 
 - I **moduli** non sono collegati a nessun servizio di invio.
-- Nessuno **strumento di analisi del traffico** e nessun **banner cookie** (il sito non usa cookie né servizi esterni).
+- Nessuno **strumento di analisi del traffico** e nessun **banner cookie**: il sito non usa cookie né servizi esterni, quindi oggi il banner non serve. Servirà se si aggiunge qualcosa che salva o legge dati sul dispositivo di chi visita senza essere indispensabile: statistiche con cookie, video di YouTube incorporati, mappe incorporate, pulsanti dei social.
+- La **cookie policy** (`src/content/legal/cookie-policy.md`) ha quattro passaggi evidenziati in giallo, da completare quando si scelgono l'hosting definitivo, lo strumento di statistiche e il servizio dei moduli, e quando la privacy policy ospitata da iubenda viene aggiornata a questo sito. Ogni passaggio è un elemento `<mark>` nel file: si sostituisce con il testo definitivo senza toccare il resto. Chi aggiunge al sito un servizio esterno deve aggiornare quella pagina nella stessa modifica.
 - Il **pannello di modifica** è configurato ma va attivato da chi possiede il repository (vedi [Pannello di modifica](#pannello-di-modifica)). Non ha un passaggio di approvazione: ogni salvataggio sul ramo `main` viene pubblicato.
 - I vecchi indirizzi portano alla pagina nuova con una pagina di passaggio. Sul sito definitivo conviene sostituirle con reindirizzamenti 301 del server, a partire da `src/data/redirects.json`. L'indirizzo `/?page_id=3657` non si può reindirizzare su un sito statico.
