@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../lib/dates';
+import { modelLabels } from '../lib/labels';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+  headingLevel?: 'h3' | 'h4';
+  compact?: boolean;
+}
+
+const { entry, headingLevel: Heading = 'h3', compact = false } = Astro.props;
+const { data } = entry;
+---
+
+<article class:list={['pub', { compact }]} data-models={data.models.join(' ')}>
+  <p class="meta">
+    <span class="journal">{data.journal}</span>
+    <span>{formatMonth(data.date)}</span>
+    {data.type === 'review' && <span class="tag tag--grey">Review</span>}
+    {data.models.map((m) => <span class="tag">{modelLabels[m]}</span>)}
+  </p>
+  <Heading>
+    <a href={`https://doi.org/${data.doi}`} rel="noopener">{data.title}</a>
+  </Heading>
+  {!compact && <p class="authors">{data.authors}</p>}
+  {!compact && <p class="doi">doi: {data.doi}</p>}
+</article>
+
+<style>
+  .pub {
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pub.compact {
+    padding: 1.35rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  h3,
+  h4 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin: 0 0 0.45rem;
+    text-wrap: pretty;
+  }
+
+  .pub a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .pub a:hover {
+    color: var(--red);
+    text-decoration: underline;
+  }
+
+  .journal {
+    font-weight: 700;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .authors,
+  .doi {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--grey);
+  }
+
+  .doi {
+    color: var(--grey-light);
+    overflow-wrap: anywhere;
+  }
+</style>

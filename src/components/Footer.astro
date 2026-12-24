@@ -1,0 +1,137 @@
+---
+import { site, footerNav } from '../lib/site';
+import { href, isExternal } from '../lib/paths';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap top">
+    <div class="company">
+      <p class="name">{site.legalName}</p>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      </p>
+      <p>{site.operatingOffice}</p>
+      <ul class="social">
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {
+      footerNav.map((group) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.links.map((link) => (
+              <li>
+                <a href={href(link.url)} class:list={{ ext: isExternal(link.url) }}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="wrap bottom">
+    <p>
+      © {year}
+      {site.legalName} · VAT {site.vat} · Registered office: {site.registeredOffice}
+    </p>
+    <p>
+      <a href={site.privacyUrl}>Privacy Policy</a> · <a href={site.cookieUrl}>Cookie Policy</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-dark);
+    color: #d9d9dc;
+    font-size: 0.95rem;
+    padding-block: 3.5rem 2rem;
+  }
+
+  .footer a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.6fr) repeat(4, minmax(130px, 1fr));
+    gap: 2rem;
+  }
+
+  .name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  h2 {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b9b9be;
+    margin-bottom: 0.9rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav li a,
+  .social a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1rem;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #4a4a4f;
+    font-size: 0.85rem;
+    color: #b9b9be;
+  }
+
+  .bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .top {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .company {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

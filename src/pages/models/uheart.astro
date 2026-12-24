@@ -1,0 +1,480 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { LIVE } from '../../lib/site';
+import cover from '../../assets/models/uheart-cover.jpg';
+import symbol from '../../assets/models/uheart-symbol.png';
+import posterSrc from '../../assets/home/uheart-video-poster.jpg';
+import figMarkers from '../../assets/uheart/fig-markers.png';
+import figCardiotox from '../../assets/uheart/fig-cardiotox.png';
+import figContractility from '../../assets/uheart/fig-contractility.png';
+import figCalcium from '../../assets/uheart/fig-calcium.png';
+import figGenetic from '../../assets/uheart/fig-genetic.png';
+
+const poster = await getImage({ src: posterSrc, width: 960, format: 'webp' });
+
+const publications = (await getCollection('publications'))
+  .filter((p) => p.data.models.includes('uheart'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
+
+const validation = [
+  { value: '83.3%', label: 'sensitivity' },
+  { value: '100%', label: 'specificity' },
+  { value: '91.6%', label: 'accuracy' },
+];
+
+const readouts = ['Beating rate', 'Electrical activity', 'Contractility', 'Calcium handling', 'Structural toxicity'];
+
+const advantages = [
+  'Human based model',
+  'Contains different relevant cell populations',
+  'Returns real-time physiologically relevant cardiac electrophysiological and contractile functions',
+  'Generates clinically relevant pharmacological responses in the Cmax range',
+];
+---
+
+<Base
+  title="uHeart: beating human heart-on-chip for cardiotoxicity screening"
+  description="uHeart is a beating 3D human cardiac tissue on chip. Benchmarked on 12 CiPA reference drugs: 83.3% sensitivity, 100% specificity, 91.6% accuracy in detecting cardiotoxicity."
+>
+  <header class="page-head hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="crumb"><a href={href('/models/')}>← All models</a></p>
+        <div class="name">
+          <Image src={symbol} alt="" width={64} height={64} densities={[1, 2]} loading="eager" />
+          <span class="eyebrow">Heart-on-chip · uBeat® Stretch</span>
+        </div>
+        <h1>uHeart: a beating human heart-on-chip to screen drug cardiotoxicity</h1>
+        <p class="lead">
+          A miniaturized model of a functional and beating human heart on a chip, qualified against 12 CiPA reference
+          drugs for detecting QT alterations and arrhythmia risk.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={href('/contact/') + '?interest=study'}>Discuss a cardiac safety study</a>
+          <a class="btn btn--ghost" href="#validation">See the validation data</a>
+        </div>
+      </div>
+      <Image
+        class="hero-img"
+        src={cover}
+        alt="Fluorescence image of a 3D human cardiac microtissue between rows of pillars"
+        widths={[400, 800]}
+        sizes="(min-width: 860px) 400px, 80vw"
+        loading="eager"
+      />
+    </div>
+  </header>
+
+  <section class="band" aria-label="Validation results">
+    <div class="wrap band-grid">
+      <dl>
+        {
+          validation.map((v) => (
+            <div>
+              <dt>{v.value}</dt>
+              <dd>{v.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p>
+        in detecting cardiotoxicity effects, benchmarked against 12 CiPA reference drugs in collaboration with
+        Accelera S.r.l.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>
+          uHeart is a miniaturized model of a functional and beating human heart on a chip developed within uBeat®
+          Stretch Platforms.
+        </p>
+        <p>
+          Thanks to uBeat®, a mechanical training phase resembling the heartbeat is applied to human relevant cardiac
+          cell populations (human induced-pluripotent stem cell derived cardiomyocytes, and fibroblasts) cultured in
+          3D. Within few days, the generation of a functional human cardiac tissue, spontaneously and synchronously
+          beating, is achieved.
+        </p>
+        <p>
+          uHeart responds to drugs in a dose-dependent fashion, as close as the human heart would do, making it the
+          ideal platform to screen drug cardiotoxicity.
+        </p>
+      </div>
+      <aside class="panel">
+        <h3>What uHeart measures</h3>
+        <ul class="checks">
+          {readouts.map((r) => <li>{r}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Model characterization</span>
+        <h2>A 3D cardiac tissue that matures under beating-like stimulation</h2>
+      </div>
+      <div class="grid grid--2 figures">
+        <figure class="card">
+          <Image src={figMarkers} alt="Troponin I staining showing sarcomere striation, and a bar chart of ion channel-related gene expression (CACNA1C, SCN5A, KCNH2, KCNQ1) at day 0 and day 7" widths={[560, 1120]} sizes="(min-width: 760px) 560px, 100vw" />
+          <figcaption class="card-body">
+            <h3>Cardiac markers</h3>
+            <p>
+              uHeart develops as 3D microtissues, with cells elongating and connecting after 7 days in culture
+              subjected to a “beating-like” mechanical stimulation. The typical striation of the sarcomere is
+              maintained (Troponin I staining) and the ion-channel related gene profile showed an enhancement of
+              sodium, calcium and potassium gene expression (i.e. h-ERG and fast current related genes).
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <video controls muted loop playsinline preload="none" poster={poster.src} width="960" height="540">
+            <source src={href('/media/uheart-beating.mp4')} type="video/mp4" />
+          </video>
+          <figcaption class="card-body">
+            <h3>Functionality</h3>
+            <p>
+              uHeart develops as synchronously beating and functional cardiac tissue in vitro, characterized by
+              defined electrophysiological signals and contraction patterns.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="validation">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Drug responses</span>
+        <h2>Validation for cardiotoxicity</h2>
+      </div>
+
+      <div class="rows">
+        <article class="row">
+          <div>
+            <h3>QT prolongation and arrhythmia detection</h3>
+            <p>
+              uHeart has been qualified for detecting drug-induced QT alterations and TdP risk by benchmarking against
+              12 CiPA reference drugs in collaboration with Accelera S.r.l. Key electrophysiological parameters were
+              investigated: beating period (BP), field potential duration (FPD), spike amplitude (SA) and onset of
+              arrhythmic events.
+            </p>
+            <p>
+              <strong>uHeart demonstrated 83.3% sensitivity, 100% specificity and 91.6% accuracy in detecting
+              cardiotoxicity effects.</strong>
+            </p>
+          </div>
+          <Image src={figCardiotox} alt="Field potential traces at increasing Dofetilide concentrations, and a bar chart of corrected field potential duration change against concentration with Cmax marked" widths={[560, 1120]} sizes="(min-width: 860px) 560px, 100vw" />
+        </article>
+
+        <article class="row">
+          <div>
+            <h3>Contraction</h3>
+            <p>
+              uHeart has been qualified for detecting drug-induced contractility changes by benchmarking against drugs
+              with different modes of action. Key functional parameters were investigated: beating period (BP),
+              contraction time (CT), relaxation time (RT), contraction duration (CD) and contraction amplitude.
+            </p>
+            <p>
+              uHeart proved suitable to assess chronotropic, inotropic and lusitropic effects and showed the highest
+              sensitivity in predicting the outcome of drugs affecting the contractile apparatus.
+            </p>
+            <p><a class="text-link ext" href={`${LIVE}/posters/`}>Check out our poster</a></p>
+          </div>
+          <Image class="tall" src={figContractility} alt="Bar charts of beating period and relaxation time, as percentage change to baseline, at three Istaroxime concentrations" widths={[320, 640]} sizes="320px" />
+        </article>
+
+        <article class="row">
+          <div>
+            <h3>Calcium handling</h3>
+            <p>
+              uHeart has been used to detect drug-induced calcium transient changes. Key functional parameters were
+              investigated: beating frequency (BF), peak amplitude (PA) and time-to-peak (TTP). uHeart proved suitable
+              to assess chronotropic and inotropic effects of compounds based on the analysis of calcium dynamics.
+            </p>
+          </div>
+          <Image src={figCalcium} alt="Calcium intensity traces before and after Verapamil treatment at two concentrations" widths={[560, 1120]} sizes="(min-width: 860px) 560px, 100vw" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <article class="row">
+        <div>
+          <span class="eyebrow">Disease modelling</span>
+          <h2>Cardiac models of genetic diseases</h2>
+          <p>
+            uHeart is currently being applied to model rare cardiac genetic diseases in collaboration with
+            internationally recognized opinion leaders in the cardiovascular field: FNUSA-ICRC in the context of the EU
+            project <a href="https://www.sinergia2020.polimi.it/">SINERGIA</a>, and Humanitas Hospital in the context
+            of the EU project PHOENIX.
+          </p>
+          <p>
+            uHeart proved to be a superior tool to elucidate phenotypic characteristics of genetic disorders like
+            dilated cardiomyopathies and laminopathies, with a specific focus on the identification of mechanically
+            regulated pathways correlating with fibrotic events and on the replication of clinically observed
+            arrhythmic events.
+          </p>
+        </div>
+        <Image class="tall" src={figGenetic} alt="Fluorescence images of cardiac microtissues stained for cardiac troponin I and for MLC2, with nuclei in blue" widths={[320, 640]} sizes="320px" />
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Key advantages</span>
+        <h2>Why teams choose uHeart</h2>
+        <ul class="checks big">
+          {advantages.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="pubs-title">Publications on uHeart</h2>
+        <div class="pubs">
+          {publications.map((p) => <PublicationItem entry={p} headingLevel="h3" compact />)}
+        </div>
+        <p class="more"><a class="text-link" href={href('/publications/')}>All publications</a></p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand interest="study" />
+</Base>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: center;
+    gap: clamp(2rem, 1rem + 4vw, 4rem);
+  }
+
+  .crumb {
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+  }
+
+  .crumb a {
+    text-decoration: none;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .name img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .name .eyebrow {
+    margin: 0;
+  }
+
+  .hero .lead {
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    justify-self: center;
+    box-shadow: var(--shadow);
+  }
+
+  .band {
+    background: var(--bg-dark);
+    color: #fff;
+    padding-block: 2.25rem;
+  }
+
+  .band-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 3.5rem;
+  }
+
+  .band dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+    margin: 0;
+  }
+
+  .band dt {
+    font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .band dd {
+    margin: 0.35rem 0 0;
+    color: #ffb3b6;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  .band p {
+    flex: 1 1 260px;
+    margin: 0;
+    color: #d6d6d9;
+    max-width: 26rem;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .prose h2 {
+    margin-top: 0;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+  }
+
+  .panel {
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .checks li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 1.9rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  .checks li:last-child {
+    border-bottom: 0;
+  }
+
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.95rem;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-left: 3px solid var(--red);
+    border-bottom: 3px solid var(--red);
+    transform: rotate(-45deg);
+  }
+
+  .checks.big li {
+    padding-block: 0.85rem;
+    font-size: 1.1rem;
+  }
+
+  .checks.big li::before {
+    top: 1.35rem;
+  }
+
+  .figures figure {
+    margin: 0;
+  }
+
+  .figures img,
+  .figures video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .figures video {
+    background: #1d1d1f;
+    object-fit: cover;
+  }
+
+  .rows {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 3.5rem;
+    align-items: center;
+  }
+
+  .row img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 0.75rem;
+  }
+
+  .row img.tall {
+    max-width: 320px;
+    justify-self: center;
+  }
+
+  .row p {
+    color: var(--grey);
+  }
+
+  .row p strong {
+    color: var(--ink);
+  }
+
+  .pubs-title {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pubs {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .more {
+    margin: 1.5rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .split,
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-img {
+      max-width: 260px;
+    }
+  }
+</style>

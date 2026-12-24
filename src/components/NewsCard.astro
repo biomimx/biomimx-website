@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { href } from '../lib/paths';
+import { formatNewsDate, isoDate } from '../lib/dates';
+import { categoryLabels } from '../lib/labels';
+
+interface Props {
+  entry: CollectionEntry<'news'>;
+  headingLevel?: 'h2' | 'h3';
+  showImage?: boolean;
+}
+
+const { entry, headingLevel: Heading = 'h3', showImage = true } = Astro.props;
+const { data } = entry;
+---
+
+<article class="card" data-category={data.category}>
+  {
+    showImage && data.cover && (
+      <Image class="card-media" src={data.cover} alt="" widths={[360, 720]} sizes="(min-width: 900px) 360px, 100vw" />
+    )
+  }
+  <div class="card-body">
+    <p class="meta">
+      <span class="tag">{categoryLabels[data.category]}</span>
+      <time datetime={isoDate(data.date)}>{formatNewsDate(data)}</time>
+    </p>
+    <Heading>
+      <a class="card-link" href={href(`/news/${entry.id}/`)}>{data.title}</a>
+    </Heading>
+    <p>{data.summary}</p>
+  </div>
+</article>

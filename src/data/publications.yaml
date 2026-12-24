@@ -1,0 +1,102 @@
+# One entry per publication. The list, the homepage and the model pages are all built from this file.
+# date: YYYY-MM · models: uheart, uknee, ugut, uscar, livheart · featured: shown on the homepage
+
+- id: joint-on-chip-osteoarthritis-2025
+  title: "A Compartmentalized Joint-on-chip (JoC) Model to Unravel the Contribution of Cartilage and Synovium to Osteoarthritis Pathogenesis"
+  authors: "Cecilia Palma, Shima Salehi, Michela Anna Polidoro, Matteo Moretti, Marco Rasponi, Silvia Lopa, Paola Occhetta"
+  journal: "Advanced Science"
+  date: "2025-09"
+  doi: "10.1002/advs.202500374"
+  models: [uknee]
+
+- id: gut-on-chip-immunotherapy-2025
+  title: "A gut-on-chip incorporating human faecal samples and peristalsis predicts responses to immune checkpoint inhibitors for melanoma"
+  authors: "Mattia Ballerini, Serena Galiè, Punit Tyagi, Carlotta Catozzi, Hariam Raji, Amir Nabinejad, Angeli D. G. Macandog, Alessandro Cordiale, Bianca Ionela Slivinschi, Karol K. Kugiejko, Martina Freisa, Paola Occhetta, Jennifer A. Wargo, Pier F. Ferrucci, Emilia Cocorocchio, Nicola Segata, Andrea Vignati, Andrey Morgun, Michela Deleidi, Teresa Manzo, Marco Rasponi, Luigi Nezi"
+  journal: "Nature Biomedical Engineering"
+  date: "2025-02"
+  doi: "10.1038/s41551-024-01318-z"
+  models: [ugut]
+  featured: true
+
+- id: osteoarthritis-on-chip-syn321-2024
+  title: "An Advanced Mechanically Active Osteoarthritis-on-Chip Model to Test Injectable Therapeutic Formulations: The SYN321 Case Study"
+  authors: "Cecilia Palma, Stefano Piazza, Roberta Visone, Rune Ringom, Ulf Bjorklund, Antonio Bermejo Gòmez, Marco Rasponi, Paola Occhetta"
+  journal: "Advanced Healthcare Materials"
+  date: "2024-09"
+  doi: "10.1002/adhm.202401187"
+  models: [uknee]
+  featured: true
+
+- id: cardiac-fibrosis-beating-chip-2023
+  title: "In Vitro Mechanical Stimulation to Reproduce the Pathological Hallmarks of Human Cardiac Fibrosis on a Beating Chip and Predict the Efficacy of Drugs and Advanced Therapies"
+  authors: "Roberta Visone, Camilla Paoletti, Alessandro Cordiale, Letizia Nicoletti, Carla Divieto, Marco Rasponi, Valeria Chiono, Paola Occhetta"
+  journal: "Advanced Healthcare Materials"
+  date: "2023-11"
+  doi: "10.1002/adhm.202301481"
+  models: [uscar]
+
+- id: livheart-multi-organ-2023
+  title: "LivHeart: A Multi Organ-on-Chip Platform to Study Off-Target Cardiotoxicity of Drugs Upon Liver Metabolism"
+  authors: "Erika Ferrari, Roberta Visone, Elisa Monti, Enrica Torretta, Matteo Moretti, Paola Occhetta, Marco Rasponi"
+  journal: "Advanced Materials Technologies"
+  date: "2023-01"
+  doi: "10.1002/admt.202201435"
+  models: [livheart, uheart]
+
+- id: qt-alterations-heart-on-chip-2022
+  title: "Predicting human cardiac QT alterations and pro-arrhythmic effects of compounds with a 3D beating heart-on-chip platform"
+  authors: "Roberta Visone, Ferran Lozano-Juan, Simona Marzorati, Massimo Walter Rivolta, Enrico Pesenti, Alberto Redaelli, Roberto Sassi, Marco Rasponi, Paola Occhetta"
+  journal: "Toxicological Sciences"
+  date: "2022-10"
+  doi: "10.1093/toxsci/kfac108"
+  models: [uheart]
+  featured: true
+
+- id: mechanical-stimulation-cardiac-microtissues-2021
+  title: "Current strategies of mechanical stimulation for maturation of cardiac microtissues"
+  authors: "Carlos-Oliveira M., Lozano-Juan F., Occhetta P., Visone R., Rasponi M."
+  journal: "Biophysical Reviews"
+  date: "2021-09"
+  doi: "10.1007/s12551-021-00841-6"
+  type: review
+  models: [uheart]
+
+- id: micro-electrode-channel-guide-2021
+  title: "Micro-electrode channel guide (µECG) technology: an online method for continuous electrical recording in a human beating heart-on-chip"
+  authors: "Visone R., Ugolini G. S., Cruz-Moreira D., Marzorati S., Piazza S., Pesenti E., Redaelli A., Moretti M., Occhetta P., Rasponi M."
+  journal: "Biofabrication"
+  date: "2021-02"
+  doi: "10.1088/1758-5090/abe4c4"
+  models: [uheart]
+
+- id: cartilage-on-a-chip-osteoarthritis-2019
+  title: "Hyperphysiological compression of articular cartilage induces an osteoarthritic phenotype in a cartilage-on-a-chip model"
+  authors: "Occhetta P., Mainardi A., Votta E., Vallmajo-Martin Q., Ehrbar M., Martin I., Barbero A., Rasponi M."
+  journal: "Nature Biomedical Engineering"
+  date: "2019-07"
+  doi: "10.1038/s41551-019-0406-3"
+  models: [uknee]
+
+- id: electro-mechanical-stimulation-cardiac-microtissues-2018
+  title: "A microscale biomimetic platform for generation and electro-mechanical stimulation of 3D cardiac microtissues"
+  authors: "Visone R., Talò G., Occhetta P., Cruz-Moreira D., Lopa S., Pappalardo O. A., Redaelli A., Moretti M., Rasponi M."
+  journal: "APL Bioengineering"
+  date: "2018-10"
+  doi: "10.1063/1.5037968"
+  models: [uheart]
+
+- id: cardiac-scar-formation-2018
+  title: "A three-dimensional in vitro dynamic micro-tissue model of cardiac scar formation"
+  authors: "Occhetta P., Isu G., Lemme M., Conficconi C., Oertle P., Räz C., Visone R., Cerino G., Plodinec M., Rasponi M., Marsano A."
+  journal: "Integrative Biology"
+  date: "2018-03"
+  doi: "10.1039/c7ib00199a"
+  models: [uscar]
+
+- id: beating-heart-on-a-chip-2016
+  title: "Beating heart on a chip: a novel microfluidic platform to generate functional 3D cardiac microtissues"
+  authors: "Marsano A., Conficconi C., Lemme M., Occhetta P., Gaudiello E., Votta E., Cerino G., Redaelli A., Rasponi M."
+  journal: "Lab on a Chip"
+  date: "2016-02"
+  doi: "10.1039/C5LC01356A"
+  models: [uheart]

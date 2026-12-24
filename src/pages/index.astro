@@ -1,0 +1,530 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { models } from '../data/models';
+import { clients } from '../data/clients';
+import { site, LIVE } from '../lib/site';
+import { href, isExternal } from '../lib/paths';
+import posterSrc from '../assets/home/uheart-video-poster.jpg';
+import labImage from '../assets/home/lab-services.jpg';
+import productsImage from '../assets/home/products.jpg';
+import iconSafety from '../assets/home/icon-safety.jpg';
+import iconEfficacy from '../assets/home/icon-efficacy.jpg';
+import iconAdvanced from '../assets/home/icon-advanced.jpg';
+import iconMicrobiome from '../assets/home/icon-microbiome.jpg';
+
+const poster = await getImage({ src: posterSrc, width: 960, format: 'webp' });
+
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Greetings, team days and job posts stay in the archive but do not take a homepage slot.
+const latestNews = news.filter((n) => n.data.category !== 'company').slice(0, 3);
+const regulatoryNews = news.filter((n) => n.data.category === 'regulatory').slice(0, 3);
+
+const publications = (await getCollection('publications')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const featuredPublications = publications.filter((p) => p.data.featured).slice(0, 3);
+
+const applications = [
+  {
+    title: 'Safety and toxicology',
+    text: 'Predict safety and toxicity of therapeutic candidates in human models.',
+    url: `${LIVE}/safety-toxicology/`,
+    icon: iconSafety,
+  },
+  {
+    title: 'Efficacy in diseases',
+    text: 'Predict therapeutic candidates’ efficacy in human models of diseases.',
+    url: `${LIVE}/efficacy-in-diseases/`,
+    icon: iconEfficacy,
+  },
+  {
+    title: 'Advanced therapies',
+    text: 'Predict the toxicity and efficacy of gene, antibody and cell therapeutics in human models.',
+    url: `${LIVE}/advanced-therapies/`,
+    icon: iconAdvanced,
+  },
+  {
+    title: 'Microbiome interaction',
+    text: 'Elucidate gastrointestinal microbiome interaction at patient-specific level.',
+    url: `${LIVE}/microbiome/`,
+    icon: iconMicrobiome,
+  },
+];
+
+const stats = [
+  {
+    value: '91.6%',
+    label: 'accuracy in detecting cardiotoxicity with uHeart on 12 CiPA reference drugs, with 83.3% sensitivity and 100% specificity',
+  },
+  { value: '48', label: 'replicates in one run with the uBeat® Technology, for mid-throughput experiments' },
+  { value: '3', label: 'biologically independent 3D microtissues in a single uBeat® device' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.legalName,
+  url: LIVE,
+  description: site.description,
+  email: site.email,
+  telephone: site.phoneHref,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Viale Decumano 41',
+    postalCode: '20157',
+    addressLocality: 'Milano',
+    addressCountry: 'IT',
+  },
+  sameAs: site.social.map((s) => s.url),
+};
+---
+
+<Base title="BiomimX | Beating organs-on-chip for drug safety and efficacy testing" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">The beating organs-on-chip</span>
+        <h1>Beating organs-on-chip that predict how human tissues respond to your drug</h1>
+        <p class="lead">
+          BiomimX grows 3D human microtissues and trains them with the motion they experience in the body. Test your
+          compounds in our lab, or bring the uBeat® platform into yours.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={href('/contact/')}>Talk to a scientist</a>
+          <a class="btn btn--ghost" href={href('/models/uheart/')}>See uHeart validation data</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={poster.src}
+          width="960"
+          height="540"
+          aria-label="Microscope video of a human cardiac microtissue contracting on a chip"
+        >
+          <source src={href('/media/uheart-beating.mp4')} type="video/mp4" />
+        </video>
+        <figcaption>uHeart: a human cardiac microtissue beating on chip</figcaption>
+      </figure>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50 C 240 100 480 0 720 36 C 960 72 1200 96 1440 30 L1440 90 L0 90 Z" fill="#fff"></path>
+    </svg>
+  </section>
+
+  <section class="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 id="clients-title">Our clients include</h2>
+      <ul>
+        {
+          clients.map((c) => (
+            <li>
+              <Image src={c.logo} alt={c.name} height={44} densities={[1, 2]} />
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        uKnee and uGut are published in <em>Nature Biomedical Engineering</em>.
+        <a class="text-link" href={href('/publications/')}>See all publications</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="work-with-us">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Two ways to work with us</span>
+        <h2>Test your compounds with us, or run the models in your own lab</h2>
+      </div>
+      <div class="grid grid--2">
+        <article class="card path">
+          <Image class="card-media" src={labImage} alt="A BiomimX scientist pipetting under a cell culture hood" widths={[560, 1120]} sizes="(min-width: 760px) 560px, 100vw" />
+          <div class="card-body">
+            <span class="eyebrow">Services</span>
+            <h3>Run a study with us</h3>
+            <p>
+              Send us your candidates and get human-relevant data from uBeat®-powered models: cardiac safety with
+              uHeart, osteoarthritis drug efficacy with uKnee, gut toxicity and microbiome interaction with uGut,
+              anti-fibrotic efficacy with uScar.
+            </p>
+            <div class="btn-row">
+              <a class="btn" href={href('/contact/') + '?interest=study'}>Discuss your study</a>
+              <a class="btn btn--ghost ext" href={`${LIVE}/profile/`}>Our services</a>
+            </div>
+          </div>
+        </article>
+        <article class="card path">
+          <Image class="card-media" src={productsImage} alt="uBeat Platform kit and the uBoX Pro actuator" widths={[560, 1120]} sizes="(min-width: 760px) 560px, 100vw" />
+          <div class="card-body">
+            <span class="eyebrow">Products</span>
+            <h3>Bring uBeat® to your lab</h3>
+            <p>
+              The uBeat® Platform and the uBoX Pro actuator let you culture 3D microtissues under controlled
+              mechanical stimulation, with up to 48 replicates in one run.
+            </p>
+            <div class="btn-row">
+              <a class="btn" href={href('/contact/') + '?interest=platform'}>Request a quote</a>
+              <a class="btn btn--ghost ext" href={`${LIVE}/products/`}>Our products</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why beating matters</span>
+        <h2>Every tissue in the body is subjected to motion. Ours are too.</h2>
+        <p>
+          Our Beating Organs-on-Chip bring this motion into the 3D native microenvironment, offering clinically
+          relevant human in vitro setups. The patented uBeat® Technology applies a controlled mechanical stimulation
+          that drives the tissue to mature like its native counterpart.
+        </p>
+      </div>
+      <dl class="stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="more"><a class="text-link ext" href={`${LIVE}/technology/`}>How the uBeat® Technology works</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Models</span>
+        <h2>Human tissue models, each backed by published data</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          models.map((m) => (
+            <article class="card">
+              <Image class="card-media" src={m.cover} alt={m.coverAlt} widths={[300, 600]} sizes="(min-width: 1000px) 280px, (min-width: 560px) 50vw, 100vw" />
+              <div class="card-body">
+                <p class="meta">{m.organ}</p>
+                <h3>
+                  <a class:list={['card-link', { ext: isExternal(m.url) }]} href={href(m.url)}>
+                    {m.name}
+                  </a>
+                </h3>
+                <p>{m.description}</p>
+                <p class="proof">{m.proof}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="more"><a class="text-link" href={href('/models/')}>All models and pipeline</a></p>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="applications">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Applications</span>
+        <h2>Where beating organs-on-chip fit in your pipeline</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          applications.map((a) => (
+            <article class="card">
+              <div class="card-body app">
+                <Image class="app-icon" src={a.icon} alt="" width={72} height={74} densities={[1, 2]} />
+                <h3>
+                  <a class="card-link ext" href={a.url}>
+                    {a.title}
+                  </a>
+                </h3>
+                <p>{a.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Evidence</span>
+        <h2>From our publications in peer-reviewed journals</h2>
+      </div>
+      <div class="grid grid--3">
+        {featuredPublications.map((p) => <PublicationItem entry={p} compact />)}
+      </div>
+      <p class="more">
+        <a class="text-link" href={href('/publications/')}>View all {publications.length} publications</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap reg">
+      <div>
+        <span class="eyebrow">Regulatory momentum</span>
+        <h2>Regulators are moving towards human-relevant methods</h2>
+        <p class="lead">
+          In April 2025 the FDA announced a plan to phase out the animal testing requirement for monoclonal antibodies
+          and other drugs. BiomimX is among the founders of IAMPS, the industry alliance for microphysiological
+          systems launched in February 2026.
+        </p>
+      </div>
+      <ul class="reg-list">
+        {
+          regulatoryNews.map((n) => (
+            <li>
+              <a href={href(`/news/${n.id}/`)}>
+                <span>{n.data.title}</span>
+                <small>{n.data.dateLabel ?? n.data.date.getUTCFullYear()}</small>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">News and events</span>
+        <h2>Latest from BiomimX</h2>
+      </div>
+      <div class="grid grid--3">
+        {latestNews.map((n) => <NewsCard entry={n} showImage={false} />)}
+      </div>
+      <p class="more"><a class="text-link" href={href('/news/')}>All news</a></p>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Have a compound or a research question in mind?"
+    text="Tell us what you want to learn about your candidate. A BiomimX scientist will get back to you."
+  />
+</Base>
+
+<script>
+  // Autoplay is decorative: respect the reduced-motion setting.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector<HTMLVideoElement>('.hero-media video')?.pause();
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, #f1efed 0%, #f8f7f5 100%);
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(5rem, 4rem + 4vw, 8rem);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+  }
+
+  .hero h1 {
+    margin-bottom: 0.5em;
+  }
+
+  .hero .lead {
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-media {
+    margin: 0;
+  }
+
+  .hero-media video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: #1d1d1f;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-media figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--grey);
+  }
+
+  .wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(40px, 6vw, 90px);
+  }
+
+  .clients {
+    padding-block: 1rem 3rem;
+    text-align: center;
+  }
+
+  .clients h2 {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .clients ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem 2.75rem;
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+  }
+
+  .clients img {
+    height: 44px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+  }
+
+  .clients p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--grey);
+  }
+
+  .path .card-media {
+    aspect-ratio: 16 / 8;
+  }
+
+  .path .card-body {
+    padding: 1.75rem;
+  }
+
+  .path h3 {
+    font-size: 1.6rem;
+  }
+
+  .path .btn-row {
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 2rem 3rem;
+    margin: 0;
+  }
+
+  .stats dt {
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+
+  .stats dd {
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--red);
+    color: #d6d6d9;
+    font-size: 1rem;
+  }
+
+  .more {
+    margin: 2rem 0 0;
+  }
+
+  .section--dark .more a {
+    color: #fff;
+  }
+
+  .app {
+    gap: 0.25rem;
+  }
+
+  .app-icon {
+    width: 72px;
+    height: 74px;
+    border-radius: 14px;
+    margin-bottom: 0.9rem;
+  }
+
+  .reg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 4rem;
+    align-items: start;
+  }
+
+  .reg-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .reg-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .reg-list a:hover {
+    color: var(--red);
+  }
+
+  .reg-list small {
+    color: var(--grey-light);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .reg {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .clients ul {
+      gap: 1.25rem 2rem;
+    }
+
+    .clients img {
+      height: 32px;
+      max-width: 130px;
+    }
+  }
+</style>

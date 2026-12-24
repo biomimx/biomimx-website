@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { categoryLabels } from '../../lib/labels';
+import { LIVE } from '../../lib/site';
+
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const years = [...new Set(news.map((n) => n.data.date.getUTCFullYear()))];
+const categories = Object.keys(categoryLabels).filter((c) => news.some((n) => n.data.category === c));
+---
+
+<Base
+  title="News and events"
+  description="Press releases, publications, events and regulatory news from BiomimX, the beating organs-on-chip company."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">News and events</span>
+      <h1>Latest from BiomimX</h1>
+      <p class="lead">Press releases, new publications, congresses and regulatory news.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter news by type">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        {
+          categories.map((c) => (
+            <button class="filter" type="button" data-filter={c} aria-pressed="false">
+              {categoryLabels[c]}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        years.map((year) => (
+          <section class="year" aria-labelledby={`y${year}`}>
+            <h2 class="year-heading" id={`y${year}`}>
+              {year}
+            </h2>
+            <div class="grid grid--3">
+              {news
+                .filter((n) => n.data.date.getUTCFullYear() === year)
+                .map((n) => (
+                  <NewsCard entry={n} />
+                ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <p class="archive">
+        This trial includes the news from 2024 onwards. Older items are on the
+        <a class="ext" href={`${LIVE}/news/`}>current news page</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+  const years = document.querySelectorAll<HTMLElement>('.year');
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      cards.forEach((card) => (card.hidden = filter !== 'all' && card.dataset.category !== filter));
+      years.forEach((year) => (year.hidden = !year.querySelector('[data-category]:not([hidden])')));
+    }),
+  );
+</script>
+
+<style>
+  .year + .year {
+    margin-top: 2.75rem;
+  }
+
+  .archive {
+    margin: 3rem 0 0;
+    color: var(--grey);
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { models } from '../../data/models';
+import { href, isExternal } from '../../lib/paths';
+import { LIVE } from '../../lib/site';
+---
+
+<Base
+  title="Organ-on-chip models: uHeart, uKnee, uGut, uScar"
+  description="BiomimX beating organ-on-chip models of human heart, cartilage, gut and cardiac fibrosis, built on the uBeat mechanical stimulation technology."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Models</span>
+      <h1>Human organ and disease models that move like the real tissue</h1>
+      <p class="lead">
+        BiomimX develops clinically relevant in vitro models of human organs and pathologies, all building on
+        modulation of the mechanical microenvironment.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--2">
+        {
+          models.map((m) => (
+            <article class="card model">
+              <Image class="card-media" src={m.cover} alt={m.coverAlt} widths={[560, 1120]} sizes="(min-width: 760px) 560px, 100vw" />
+              <div class="card-body">
+                <div class="title">
+                  <Image src={m.symbol} alt="" width={56} height={56} densities={[1, 2]} />
+                  <div>
+                    <p class="meta">
+                      {m.organ} · {m.platform}
+                    </p>
+                    <h2>
+                      <a class:list={['card-link', { ext: isExternal(m.url) }]} href={href(m.url)}>
+                        {m.name}
+                      </a>
+                    </h2>
+                  </div>
+                </div>
+                <p>{m.description}</p>
+                <p class="proof">{m.proof}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="pipeline">
+        <h2>In development</h2>
+        <p>
+          The pipeline also includes a heart and liver multi-organ model, uLung and uBite, together with pathological
+          models such as osteoarthritis.
+          <a class="text-link ext" href={`${LIVE}/our-pipeline/`}>See the pipeline</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Need a model that is not listed here?"
+    text="We develop custom models on the uBeat® platform. Tell us about the tissue or disease you want to study."
+    interest="study"
+  />
+</Base>
+
+<style>
+  .model .card-media {
+    aspect-ratio: 16 / 8;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .title img {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .title .meta {
+    margin-bottom: 0.15rem;
+  }
+
+  .title h2 {
+    font-size: 1.6rem;
+    margin: 0;
+  }
+
+  .pipeline {
+    margin-top: 3rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .pipeline h2 {
+    font-size: 1.35rem;
+  }
+
+  .pipeline p {
+    margin: 0;
+    max-width: 48rem;
+    color: var(--grey);
+  }
+</style>

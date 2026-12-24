@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { modelLabels } from '../lib/labels';
+import { LIVE } from '../lib/site';
+
+const publications = (await getCollection('publications')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const years = [...new Set(publications.map((p) => p.data.date.slice(0, 4)))];
+const usedModels = Object.keys(modelLabels).filter((m) => publications.some((p) => p.data.models.includes(m as never)));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: publications.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'ScholarlyArticle',
+      headline: p.data.title,
+      datePublished: p.data.date,
+      isPartOf: { '@type': 'Periodical', name: p.data.journal },
+      sameAs: `https://doi.org/${p.data.doi}`,
+    },
+  })),
+};
+---
+
+<Base
+  title="Publications"
+  description={`${publications.length} peer-reviewed papers and reviews on BiomimX beating organs-on-chip: uHeart, uKnee, uGut, uScar and the uBeat technology.`}
+  jsonLd={jsonLd}
+>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Resources</span>
+      <h1>Publications</h1>
+      <p class="lead">
+        {publications.length} peer-reviewed papers and reviews on our models and on the uBeat® Technology.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="filters" role="group" aria-label="Filter publications by model">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        {
+          usedModels.map((m) => (
+            <button class="filter" type="button" data-filter={m} aria-pressed="false">
+              {modelLabels[m]}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        years.map((year) => (
+          <section class="year" aria-labelledby={`y${year}`}>
+            <h2 class="year-heading" id={`y${year}`}>
+              {year}
+            </h2>
+            {publications
+              .filter((p) => p.data.date.startsWith(year))
+              .map((p) => (
+                <PublicationItem entry={p} />
+              ))}
+          </section>
+        ))
+      }
+
+      <p class="more">
+        Looking for conference posters? They are on the
+        <a class="ext" href={`${LIVE}/posters/`}>posters page</a>.
+      </p>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const items = document.querySelectorAll<HTMLElement>('[data-models]');
+  const years = document.querySelectorAll<HTMLElement>('.year');
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach((item) => (item.hidden = filter !== 'all' && !item.dataset.models?.split(' ').includes(filter)));
+      years.forEach((year) => (year.hidden = !year.querySelector('[data-models]:not([hidden])')));
+    }),
+  );
+</script>
+
+<style>
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .year + .year {
+    margin-top: 2.25rem;
+  }
+
+  .year-heading {
+    margin-bottom: 0;
+  }
+
+  .more {
+    margin: 2.5rem 0 0;
+    color: var(--grey);
+  }
+</style>

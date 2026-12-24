@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { nav } from '../lib/site';
+import { href, isExternal } from '../lib/paths';
+
+const current = Astro.url.pathname;
+const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(url));
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="logo" href={href('/')} aria-label="BiomimX home">
+      <Image src={logo} alt="BiomimX, the beating organs-on-chip" width={204} height={40} densities={[1, 2, 3]} loading="eager" />
+    </a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Menu</span>
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={href(item.url)}
+                class:list={{ ext: isExternal(item.url) }}
+                aria-current={isCurrent(item.url) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn cta" href={href('/contact/')}>Talk to a scientist</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+  const nav = document.querySelector<HTMLElement>('#site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 72px;
+  }
+
+  .logo {
+    display: inline-flex;
+    padding-block: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    height: 40px;
+    width: auto;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav li a:hover,
+  .nav li a[aria-current='page'] {
+    color: var(--red);
+  }
+
+  .cta {
+    min-height: 44px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  @media (max-width: 1000px) {
+    .toggle {
+      display: inline-flex;
+    }
+
+    .nav {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 1rem 1.25rem 1.5rem;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .nav.is-open {
+      display: flex;
+    }
+
+    .nav ul {
+      flex-direction: column;
+    }
+
+    .nav li a {
+      display: flex;
+      min-height: 48px;
+      font-size: 1.05rem;
+    }
+  }
+</style>

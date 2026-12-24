@@ -1,0 +1,200 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href, isExternal } from '../../lib/paths';
+import { formatNewsDate, isoDate } from '../../lib/dates';
+import { categoryLabels } from '../../lib/labels';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return news.map((entry, i) => ({
+    params: { id: entry.id },
+    props: { entry, newer: news[i - 1], older: news[i + 1] },
+  }));
+}
+
+const { entry, newer, older } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const images = [data.cover, ...data.gallery].filter((image) => image !== undefined);
+const [first, ...rest] = images;
+const fullSize = await Promise.all(rest.map((src) => getImage({ src, width: Math.min(src.width, 1400) })));
+const social = first ? await getImage({ src: first, width: 1200, format: 'jpg' }) : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: data.title,
+  datePublished: isoDate(data.date),
+  description: data.summary,
+  publisher: { '@type': 'Organization', name: site.legalName },
+  ...(social ? { image: new URL(social.src, Astro.site).href } : {}),
+};
+---
+
+<Base title={data.title} description={data.summary} type="article" image={social?.src} jsonLd={jsonLd}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="crumb"><a href={href('/news/')}>← All news</a></p>
+        <p class="meta">
+          <span class="tag">{categoryLabels[data.category]}</span>
+          <time datetime={isoDate(data.date)}>{formatNewsDate(data)}</time>
+        </p>
+        <h1>{data.title}</h1>
+      </div>
+    </header>
+
+    <div class="wrap body">
+      {
+        first && (
+          <Image
+            class="cover"
+            src={first}
+            alt=""
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 800px) 704px, 100vw"
+            loading="eager"
+          />
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        data.links.length > 0 && (
+          <div class="btn-row links">
+            {data.links.map((link) => (
+              <a class:list={['btn', 'btn--ghost', { ext: isExternal(link.url) }]} href={href(link.url)}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        rest.length > 0 && (
+          <ul class="gallery" aria-label="Photos">
+            {rest.map((src, i) => (
+              <li>
+                <a href={fullSize[i].src} aria-label={`Open photo ${i + 2} at full size`}>
+                  <Image src={src} alt="" widths={[340, 680]} sizes="(min-width: 800px) 340px, 50vw" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <nav class="pager" aria-label="More news">
+        {
+          older && (
+            <a class="prev" href={href(`/news/${older.id}/`)}>
+              <small>← Older</small>
+              <span>{older.data.title}</span>
+            </a>
+          )
+        }
+        {
+          newer && (
+            <a class="next" href={href(`/news/${newer.id}/`)}>
+              <small>Newer →</small>
+              <span>{newer.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .crumb {
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+  }
+
+  .crumb a {
+    text-decoration: none;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.6rem);
+    margin: 0;
+  }
+
+  .body {
+    max-width: 46rem;
+    padding-block: 2.5rem 4rem;
+  }
+
+  .cover {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+  }
+
+  .links {
+    margin-top: 1.75rem;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 0.75rem;
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+  }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .pager a:hover span {
+    color: var(--red);
+  }
+
+  .pager small {
+    color: var(--grey-light);
+    font-weight: 700;
+  }
+
+  .pager .next {
+    grid-column: 2;
+    text-align: right;
+  }
+</style>
