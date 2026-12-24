@@ -1,10 +1,12 @@
 ---
 // Old biomimx.com addresses that moved. A static host cannot send HTTP redirects,
 // so each old address gets a small page that forwards to the new one.
+// On the Apache hosting (WEB_SERVER=apache) .htaccess sends real 301 redirects instead, and these pages are not built.
 import redirects from '../data/redirects.json';
 import { href } from '../lib/paths';
 
 export function getStaticPaths() {
+  if (process.env.WEB_SERVER === 'apache') return [];
   return Object.entries(redirects).map(([from, to]) => ({
     params: { redirect: from.replace(/^\/|\/$/g, '') },
     props: { to },

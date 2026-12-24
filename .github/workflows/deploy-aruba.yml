@@ -1,0 +1,126 @@
+name: Publish to Aruba (manual)
+
+# Copies the site to the web space on Aruba over SSH. Full instructions: docs/pubblicazione-aruba.md
+#
+# It never starts by itself: only from the "Run workflow" button, and only on the main branch.
+# Until the environment "aruba" holds the secrets and variables listed in the guide, it stops at the
+# first step and publishes nothing. The default mode is a dry run, which writes nothing on the server.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run lists what would change and writes nothing; publish copies the site'
+        type: choice
+        options: [dry-run, publish]
+        default: dry-run
+      full:
+        description: 'Upload every file again, not only the changed ones'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One publication at a time; a second one waits for the first to finish.
+concurrency:
+  group: deploy-aruba
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: aruba
+    env:
+      ARUBA_SITE_URL: ${{ vars.ARUBA_SITE_URL }}
+      ARUBA_TARGET_PATH: ${{ vars.ARUBA_TARGET_PATH }}
+    steps:
+      - name: Check that publication is configured
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.ARUBA_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.ARUBA_SSH_KNOWN_HOSTS }}
+          SSH_HOST: ${{ secrets.ARUBA_SSH_HOST }}
+          SSH_USER: ${{ secrets.ARUBA_SSH_USER }}
+        run: |
+          missing=()
+          [ -n "$SSH_PRIVATE_KEY" ] || missing+=("secret ARUBA_SSH_PRIVATE_KEY")
+          [ -n "$SSH_KNOWN_HOSTS" ] || missing+=("secret ARUBA_SSH_KNOWN_HOSTS")
+          [ -n "$SSH_HOST" ] || missing+=("secret ARUBA_SSH_HOST")
+          [ -n "$SSH_USER" ] || missing+=("secret ARUBA_SSH_USER")
+          [ -n "$ARUBA_TARGET_PATH" ] || missing+=("variable ARUBA_TARGET_PATH")
+          [ -n "$ARUBA_SITE_URL" ] || missing+=("variable ARUBA_SITE_URL")
+          if [ "${#missing[@]}" -gt 0 ]; then
+            {
+              echo "### Not configured: nothing was published"
+              echo
+              echo "Missing in the environment \`aruba\`:"
+              printf -- '- %s\n' "${missing[@]}"
+              echo
+              echo "Non configurato: non è stato pubblicato nulla. I passi sono in \`docs/pubblicazione-aruba.md\`."
+            } >>"$GITHUB_STEP_SUMMARY"
+            echo "::error::Publication to Aruba is not configured (${missing[*]}). Nothing was published."
+            exit 1
+          fi
+          # The public address of the folder, for example https://www.biomimx.com/nuovo-sito/
+          if ! [[ "$ARUBA_SITE_URL" =~ ^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._-]+)*/$ ]]; then
+            echo "::error::ARUBA_SITE_URL must look like https://www.example.com/ or https://www.example.com/folder/ (with the final slash)."
+            exit 1
+          fi
+          origin="$(printf '%s' "$ARUBA_SITE_URL" | sed -E 's|^(https://[^/]+)/.*$|\1|')"
+          base="${ARUBA_SITE_URL#"$origin"}"
+          {
+            echo "SITE_URL=$origin"
+            echo "BASE_PATH=$base"
+          } >>"$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:forms
+
+      - name: Build the site for Aruba
+        run: npm run build
+        env:
+          FORMS_BACKEND: php
+          WEB_SERVER: apache
+          # Search engines stay blocked unless this variable is exactly "true": it is set only at launch.
+          ALLOW_INDEXING: ${{ vars.ARUBA_ALLOW_INDEXING }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_ANALYTICS_TOKEN }}
+
+      - name: Prepare the SSH key and the server's public key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.ARUBA_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.ARUBA_SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/aruba"
+          printf '%s\n' "$SSH_PRIVATE_KEY" >"$RUNNER_TEMP/aruba/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" >"$RUNNER_TEMP/aruba/known_hosts"
+
+      - name: ${{ inputs.mode == 'publish' && 'Publish' || 'Dry run (nothing is written)' }}
+        env:
+          DEPLOY_HOST: ${{ secrets.ARUBA_SSH_HOST }}
+          DEPLOY_USER: ${{ secrets.ARUBA_SSH_USER }}
+          DEPLOY_PORT: ${{ secrets.ARUBA_SSH_PORT || '22' }}
+          DEPLOY_PATH: ${{ vars.ARUBA_TARGET_PATH }}
+          DEPLOY_SOURCE: dist
+          DEPLOY_DRY_RUN: ${{ inputs.mode == 'publish' && 'false' || 'true' }}
+          DEPLOY_FULL: ${{ inputs.full && 'true' || 'false' }}
+          DEPLOY_TRANSFER: ${{ vars.ARUBA_TRANSFER || 'auto' }}
+        run: |
+          export DEPLOY_KEY_FILE="$RUNNER_TEMP/aruba/key" DEPLOY_KNOWN_HOSTS_FILE="$RUNNER_TEMP/aruba/known_hosts"
+          bash scripts/deploy-ssh.sh
+
+      - name: Check the published site
+        if: inputs.mode == 'publish'
+        run: node scripts/check-site.mjs "$ARUBA_SITE_URL" ${{ vars.ARUBA_ALLOW_INDEXING == 'true' && '--launched' || '' }}
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/aruba"

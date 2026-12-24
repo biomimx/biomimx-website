@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:cms": "node scripts/check-cms.mjs",
-    "test:forms": "node scripts/test-forms.mjs"
+    "test:forms": "node scripts/test-forms.mjs",
+    "test:deploy": "bash scripts/test-deploy.sh",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",

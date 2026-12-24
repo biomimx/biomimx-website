@@ -20,7 +20,10 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site) : undefined;
 // The trial must stay out of search engines; set ALLOW_INDEXING=true when the site goes live.
-const noindex = Astro.props.noindex === true || process.env.ALLOW_INDEXING !== 'true';
+const launched = process.env.ALLOW_INDEXING === 'true';
+const noindex = Astro.props.noindex === true || !launched;
+// Cloudflare Web Analytics: the snippet is added only when the build is given a token.
+const analyticsToken = process.env.CLOUDFLARE_ANALYTICS_TOKEN?.trim();
 ---
 
 <!doctype html>
@@ -46,14 +49,28 @@ const noindex = Astro.props.noindex === true || process.env.ALLOW_INDEXING !== '
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <p class="trial">
-      <strong>Trial version</strong> of the new BiomimX website. Links marked with ↗ open other websites.
-    </p>
+    {
+      !launched && (
+        <p class="trial">
+          <strong>Trial version</strong> of the new BiomimX website. Links marked with ↗ open other websites.
+        </p>
+      )
+    }
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    {
+      analyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
   </body>
 </html>
 
