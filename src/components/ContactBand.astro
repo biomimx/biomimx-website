@@ -4,15 +4,19 @@ import { href } from '../lib/paths';
 interface Props {
   title?: string;
   text?: string;
-  interest?: 'study' | 'platform';
+  /** "services" leads to the scientist form, "products" to the quote form, "both" shows the two paths. */
+  path?: 'services' | 'products' | 'both';
+  /** Pre-selects the model or area in the scientist form. */
+  topic?: string;
 }
 
 const {
   title = 'Contact us for an expert-level scientific discussion',
   text = 'Tell us about your compound or your research question. A BiomimX scientist will get back to you.',
-  interest,
+  path = 'services',
+  topic,
 } = Astro.props;
-const contactUrl = href('/contact/') + (interest ? `?interest=${interest}` : '');
+const contactUrl = href('/contact/') + (topic ? `?topic=${topic}` : '');
 ---
 
 <section class="band">
@@ -22,7 +26,12 @@ const contactUrl = href('/contact/') + (interest ? `?interest=${interest}` : '')
       <p>{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--light" href={contactUrl}>Talk to a scientist</a>
+      {path !== 'products' && <a class="btn btn--light" href={contactUrl}>Talk to a scientist</a>}
+      {path !== 'services' && (
+        <a class:list={['btn', path === 'both' ? 'btn--outline' : 'btn--light']} href={href('/request-a-quote/')}>
+          Request a quote
+        </a>
+      )}
     </div>
   </div>
 </section>
@@ -52,5 +61,16 @@ const contactUrl = href('/contact/') + (interest ? `?interest=${interest}` : '')
     margin: 0;
     max-width: 36rem;
     color: #ffe9ea;
+  }
+
+  .btn--outline {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+  }
+
+  .btn--outline:hover {
+    background: #fff;
+    color: var(--red-dark);
   }
 </style>

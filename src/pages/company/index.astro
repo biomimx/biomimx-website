@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { href } from '../../lib/paths';
+import { site } from '../../lib/site';
+import { breadcrumbLd } from '../../lib/seo';
+import founders from '../../assets/company/founders.jpg';
+
+const team = await getCollection('team', (t) => t.data.group === 'team');
+const awards = await getCollection('awards');
+const funding = await getCollection('funding', (f) => f.data.status === 'active');
+const partners = await getCollection('partners');
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+
+const sections = [
+  { title: 'Team', url: '/company/team/', text: `The ${team.length} people of BiomimX, with our advisors and collaborators.` },
+  { title: 'Partners and clients', url: '/company/partners/', text: `${partners.length} scientific partners, commercial partners, clients and affiliations.` },
+  { title: 'Funding', url: '/company/funding/', text: `${funding.length} active research projects, and the projects that supported us so far.` },
+  { title: 'Awards', url: '/company/awards/', text: `${awards.length} awards and recognitions since 2016.` },
+];
+
+const jsonLd = [
+  breadcrumbLd(Astro.site, [], { label: 'Company', url: '/company/' }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About BiomimX',
+    mainEntity: {
+      '@type': 'Organization',
+      name: site.legalName,
+      foundingDate: '2017',
+      email: site.email,
+      address: { '@type': 'PostalAddress', streetAddress: 'Viale Decumano 41', postalCode: '20157', addressLocality: 'Milano', addressCountry: 'IT' },
+      sameAs: site.social.map((s) => s.url),
+    },
+  },
+];
+---
+
+<Base
+  title="Company: the history of BiomimX"
+  description="BiomimX is a spin-off of Politecnico di Milano founded in 2017 by bioengineers, to discover the therapies of tomorrow by capturing human relevant data today."
+  jsonLd={jsonLd}
+>
+  <PageHead eyebrow="Company" title="Our history" />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose">
+        <p>
+          BiomimX Srl emerged from the pioneering work at <strong>Politecnico di Milano</strong>, Italy’s leading
+          technical university, when a group of <strong>visionary bioengineers</strong> came together in{' '}
+          <strong>2017</strong>. Driven by a profound passion for applying microtechnologies to the study of human
+          biology, our founders set out with a clear mission: to revolutionize the way we discover the therapies of
+          tomorrow by capturing human relevant data today.
+        </p>
+        <p>
+          BiomimX aims to <strong>push the boundaries of preclinical research</strong> by developing advanced{' '}
+          <em>in vitro</em> models that mirror the complexity of human biology, ensuring that future treatments are
+          tailored to individual patients.
+        </p>
+        <p>
+          Our team combines academic excellence, entrepreneurial spirit, and cutting-edge technological innovation,
+          supported by an extensive global network, to <strong>make this vision a reality</strong>.
+        </p>
+      </div>
+      <Image class="photo" src={founders} alt="The founders of BiomimX" widths={[520, 1040]} sizes="(min-width: 860px) 520px, 100vw" />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="grid grid--4">
+        {
+          sections.map((s) => (
+            <article class="card">
+              <div class="card-body">
+                <h2>
+                  <a class="card-link" href={href(s.url)}>
+                    {s.title}
+                  </a>
+                </h2>
+                <p>{s.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">News</span>
+        <h2>Latest from BiomimX</h2>
+      </div>
+      <div class="grid grid--3">
+        {news.map((entry) => <NewsCard entry={entry} />)}
+      </div>
+      <p class="more"><a class="text-link" href={href('/news/')}>All news</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: center;
+  }
+
+  .photo {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .more {
+    margin: 1.75rem 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

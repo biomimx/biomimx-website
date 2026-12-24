@@ -1,6 +1,6 @@
 ---
 import { site, footerNav } from '../lib/site';
-import { href, isExternal } from '../lib/paths';
+import { href } from '../lib/paths';
 
 const year = new Date().getFullYear();
 ---
@@ -33,9 +33,7 @@ const year = new Date().getFullYear();
           <ul>
             {group.links.map((link) => (
               <li>
-                <a href={href(link.url)} class:list={{ ext: isExternal(link.url) }}>
-                  {link.label}
-                </a>
+                <a href={href(link.url)}>{link.label}</a>
               </li>
             ))}
           </ul>
@@ -45,11 +43,10 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap bottom">
     <p>
-      © {year}
-      {site.legalName} · VAT {site.vat} · Registered office: {site.registeredOffice}
+      © {year} {site.legalName} · VAT {site.vat} · Registered office: {site.registeredOffice}
     </p>
     <p>
-      <a href={site.privacyUrl}>Privacy Policy</a> · <a href={site.cookieUrl}>Cookie Policy</a>
+      <a href={site.privacyUrl}>Privacy Policy</a> · <a href={href('/cookie-policy/')}>Cookie Policy</a>
     </p>
   </div>
 </footer>

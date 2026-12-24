@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { href } from '../lib/paths';
+import { posterModelLabels } from '../lib/labels';
+import { breadcrumbLd } from '../lib/seo';
+import { posterModels } from '../content.config';
+
+const crumbs = [{ label: 'Resources', url: '/resources/' }];
+const posters = (await getCollection('posters')).sort((a, b) => a.data.code.localeCompare(b.data.code));
+const used = posterModels.filter((m) => posters.some((p) => p.data.model === m));
+const count = (model: string) => posters.filter((p) => p.data.model === model).length;
+---
+
+<Base
+  title="Posters presented at conferences"
+  description="Scientific posters presented by BiomimX at international conferences on the uKnee, uHeart, uGut, uLung and uHeart+Liver organ-on-chip models, as PDF."
+  jsonLd={breadcrumbLd(Astro.site, crumbs, { label: 'Posters', url: '/posters/' })}
+>
+  <PageHead
+    crumbs={crumbs}
+    eyebrow="Resources"
+    title="Our posters"
+    lead={`${posters.length} posters presented at international conferences, to download as PDF.`}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter posters by model">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All ({posters.length})</button>
+        {
+          used.map((m) => (
+            <button class="filter" type="button" data-filter={m} aria-pressed="false">
+              {posterModelLabels[m]} ({count(m)})
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="posters">
+        {
+          posters.map(({ data: p }) => (
+            <li data-model={p.model}>
+              <a href={href(p.pdf)} aria-label={`${p.code}: ${p.title} (PDF)`}>
+                <Image src={p.thumbnail} alt="" width={300} height={300} densities={[1, 2]} />
+                <p class="meta">
+                  <span class="tag">{posterModelLabels[p.model]}</span>
+                  <span>{[p.code, p.event, p.year].filter(Boolean).join(' · ')}</span>
+                </p>
+                <h2>{p.title}</h2>
+                <span class="pdf">Download PDF</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="empty" hidden>No posters for this model yet.</p>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+  const items = [...document.querySelectorAll<HTMLElement>('.posters li')];
+  const empty = document.querySelector<HTMLElement>('.empty');
+
+  function apply(filter: string) {
+    let shown = 0;
+    for (const item of items) {
+      const visible = filter === 'all' || item.dataset.model === filter;
+      item.hidden = !visible;
+      if (visible) shown++;
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const filter = b.dataset.filter ?? 'all';
+      apply(filter);
+      const url = new URL(location.href);
+      if (filter === 'all') url.searchParams.delete('model');
+      else url.searchParams.set('model', filter);
+      history.replaceState(null, '', url);
+    });
+  }
+
+  // Lets model pages link to their own posters, for example /posters/?model=uknee
+  const wanted = new URLSearchParams(location.search).get('model');
+  if (wanted) apply(buttons.some((b) => b.dataset.filter === wanted) ? wanted : 'all');
+</script>
+
+<style>
+  .posters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+  }
+
+  .posters li[hidden] {
+    display: none;
+  }
+
+  .posters a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .posters a:hover {
+    border-color: var(--red);
+    box-shadow: var(--shadow);
+  }
+
+  .posters img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+  }
+
+  .meta {
+    margin: 0.9rem 0 0.5rem;
+  }
+
+  .posters h2 {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .pdf {
+    margin-top: auto;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .empty {
+    margin: 2rem 0 0;
+    color: var(--grey);
+  }
+</style>

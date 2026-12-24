@@ -1,120 +1,114 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import RequestForm, { type Field } from '../components/RequestForm.astro';
+import { href } from '../lib/paths';
 import { site } from '../lib/site';
+import { breadcrumbLd } from '../lib/seo';
 
-const interests = [
-  { value: 'study', label: 'Running a study with BiomimX (services)' },
-  { value: 'platform', label: 'Bringing the uBeat® platform to my lab (products)' },
-  { value: 'partnership', label: 'A collaboration or partnership' },
-  { value: 'other', label: 'Something else' },
+const fields: Field[] = [
+  {
+    name: 'interest',
+    label: 'I am interested in',
+    type: 'select',
+    required: true,
+    options: [
+      { value: 'study', label: 'Running a study with BiomimX (services)' },
+      { value: 'partnership', label: 'A collaboration or partnership' },
+      { value: 'other', label: 'Something else' },
+    ],
+  },
+  {
+    name: 'topic',
+    label: 'Model or application',
+    type: 'select',
+    options: [
+      { value: 'unsure', label: 'Not sure yet' },
+      { value: 'uheart', label: 'uHeart (cardiac safety)' },
+      { value: 'uknee', label: 'uKnee (osteoarthritis)' },
+      { value: 'ugut', label: 'uGut (gut, microbiome)' },
+      { value: 'uscar', label: 'uScar (cardiac fibrosis)' },
+      { value: 'safety-toxicology', label: 'Safety and toxicology' },
+      { value: 'efficacy-in-diseases', label: 'Efficacy in diseases' },
+      { value: 'advanced-therapies', label: 'Advanced therapies' },
+      { value: 'microbiome', label: 'Microbiome' },
+      { value: 'custom', label: 'A custom model' },
+    ],
+  },
+  { name: 'name', label: 'Full name', autocomplete: 'name', required: true, half: true },
+  { name: 'affiliation', label: 'Company or institution', autocomplete: 'organization', required: true, half: true },
+  { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email', required: true },
+  { name: 'message', label: 'Your message', type: 'textarea', required: true },
 ];
 
-const topics = ['uHeart (cardiac safety)', 'uKnee (osteoarthritis)', 'uGut (gut, microbiome)', 'uScar (cardiac fibrosis)', 'A custom model', 'Not sure yet'];
+const jsonLd = [
+  breadcrumbLd(Astro.site, [], { label: 'Talk to a scientist', url: '/contact/' }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Talk to a scientist',
+    mainEntity: {
+      '@type': 'Organization',
+      name: site.legalName,
+      email: site.email,
+      telephone: site.phoneHref,
+      address: { '@type': 'PostalAddress', streetAddress: 'Viale Decumano 41', postalCode: '20157', addressLocality: 'Milano', addressCountry: 'IT' },
+    },
+  },
+];
 ---
 
 <Base
   title="Talk to a scientist"
-  description="Contact BiomimX to discuss a study on beating organ-on-chip models or to request a quote for the uBeat platform."
+  description="Contact BiomimX to discuss a study on beating organ-on-chip models, a custom model or a partnership. For the uBeat platform, request a quote."
+  jsonLd={jsonLd}
 >
-  <header class="page-head">
-    <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h1>Talk to a scientist</h1>
-      <p class="lead">
-        Tell us about your compound, your research question or the setup you need. We’ll be happy to reply as soon as
-        possible.
-      </p>
-    </div>
-  </header>
+  <PageHead
+    eyebrow="Services · Contact"
+    title="Talk to a scientist"
+    lead="Tell us about your compound or your research question. We’ll be happy to reply as soon as possible."
+  />
 
   <section class="section">
     <div class="wrap layout">
-      <form id="contact-form" novalidate>
-        <div class="field">
-          <label for="interest">I am interested in</label>
-          <select id="interest" name="interest" required>
-            {interests.map((i) => <option value={i.value}>{i.label}</option>)}
-          </select>
-        </div>
-        <div class="field">
-          <label for="topic">Model or area</label>
-          <select id="topic" name="topic">
-            {topics.map((t) => <option>{t}</option>)}
-          </select>
-        </div>
-        <div class="two">
-          <div class="field">
-            <label for="name">Full name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="affiliation">Company or institution</label>
-            <input id="affiliation" name="affiliation" type="text" autocomplete="organization" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="email">Work email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <label for="message">Your message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-        </div>
-        <label class="consent">
-          <input type="checkbox" name="consent" required />
-          <span>
-            I agree to the treatment of my personal data according to the
-            <a href={site.privacyUrl}>Privacy Policy</a>
-          </span>
-        </label>
-        <button class="btn" type="submit">Send message</button>
-        <p class="status" role="status" aria-live="polite" hidden></p>
-      </form>
+      <div>
+        <RequestForm id="contact-form" fields={fields} submitLabel="Send message" />
+      </div>
 
-      <aside class="direct">
-        <h2>Contact us directly</h2>
-        <dl>
-          <dt>Email</dt>
-          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-          <dt>Phone</dt>
-          <dd><a href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
-          <dt>Operating office</dt>
-          <dd>{site.operatingOffice}</dd>
-        </dl>
-        <p>
-          <a
-            class="text-link ext"
-            href="https://www.google.com/maps/search/?api=1&query=MIND+Milano+Innovation+District+Viale+Decumano+41+Milano"
-          >
-            Open in Google Maps
-          </a>
-        </p>
+      <aside>
+        <div class="other">
+          <h2>Looking for the uBeat® Platform?</h2>
+          <p>Kits and the uBoX controller for your own lab have their own form.</p>
+          <a class="btn btn--ghost" href={href('/request-a-quote/')}>Request a quote</a>
+        </div>
+        <div class="direct">
+          <h2>Contact us directly</h2>
+          <dl>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            <dt>Phone</dt>
+            <dd><a href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
+            <dt>Operating office</dt>
+            <dd>{site.operatingOffice}</dd>
+            <dt>Registered office</dt>
+            <dd>{site.registeredOffice}</dd>
+            <dt>VAT</dt>
+            <dd>{site.vat}</dd>
+          </dl>
+          <p>
+            <a
+              class="text-link ext"
+              href="https://www.google.com/maps/search/?api=1&query=MIND+Milano+Innovation+District+Viale+Decumano+41+Milano"
+              rel="noopener"
+            >
+              Open in Google Maps
+            </a>
+          </p>
+        </div>
       </aside>
     </div>
   </section>
 </Base>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>('#contact-form');
-  const status = form?.querySelector<HTMLElement>('.status');
-  const interest = new URLSearchParams(location.search).get('interest');
-  const select = form?.querySelector<HTMLSelectElement>('#interest');
-  if (select && interest && [...select.options].some((o) => o.value === interest)) select.value = interest;
-
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!status) return;
-    status.hidden = false;
-    if (!form.checkValidity()) {
-      status.textContent = 'Please fill in all the fields and accept the privacy policy.';
-      form.querySelector<HTMLElement>(':invalid')?.focus();
-      return;
-    }
-    // Trial only: no form service is connected yet, so say so instead of pretending to send.
-    status.textContent =
-      'This is a trial version: the form is not connected yet and nothing was sent. To reach BiomimX, write to info@biomimx.com.';
-  });
-</script>
 
 <style>
   .layout {
@@ -124,93 +118,35 @@ const topics = ['uHeart (cardiac safety)', 'uKnee (osteoarthritis)', 'uGut (gut,
     align-items: start;
   }
 
-  form {
+  aside {
     display: grid;
-    gap: 1.15rem;
+    gap: 1.5rem;
   }
 
-  .two {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-    gap: 1.15rem;
-  }
-
-  .field {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  label {
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-
-  input[type='text'],
-  input[type='email'],
-  select,
-  textarea {
-    width: 100%;
-    min-height: 48px;
-    padding: 0.65rem 0.85rem;
-    border: 1.5px solid #bdbbb8;
-    border-radius: var(--radius-sm);
-    background: #fff;
-    color: var(--ink);
-    font: inherit;
-  }
-
-  textarea {
-    resize: vertical;
-  }
-
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline-offset: 1px;
-    border-color: var(--red);
-  }
-
-  .consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    font-weight: 500;
-  }
-
-  .consent input {
-    width: 1.3rem;
-    height: 1.3rem;
-    margin-top: 0.2rem;
-    accent-color: var(--red);
-    flex-shrink: 0;
-  }
-
-  form .btn {
-    justify-self: start;
-  }
-
-  .status {
-    margin: 0;
-    padding: 0.9rem 1.1rem;
-    border-radius: var(--radius-sm);
-    background: var(--red-soft);
-    color: var(--red-dark);
-    font-weight: 600;
-  }
-
+  .other,
   .direct {
     padding: 1.75rem;
     border-radius: var(--radius);
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
   }
 
-  .direct h2 {
-    font-size: 1.35rem;
+  .other {
+    border: 2px solid var(--line);
+  }
+
+  .direct {
+    background: var(--bg-soft);
+  }
+
+  aside h2 {
+    font-size: 1.25rem;
+  }
+
+  .other p {
+    color: var(--grey);
   }
 
   dl {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem;
   }
 
   dt {

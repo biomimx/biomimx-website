@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { href } from '../../lib/paths';
+import { breadcrumbLd } from '../../lib/seo';
+
+const applications = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
+const models = (await getCollection('models')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Applications of beating organs-on-chip"
+  description="How BiomimX beating organ-on-chip models are applied: safety and toxicology, efficacy in disease models, advanced therapies and microbiome interaction."
+  jsonLd={breadcrumbLd(Astro.site, [], { label: 'Applications', url: '/applications/' })}
+>
+  <PageHead
+    eyebrow="Applications"
+    title="Human-relevant answers for safety, efficacy and advanced therapies"
+    lead="Take inspiration from some of our applications: each one pairs a question from drug discovery and development with the uBeat®-powered models that answer it."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid--2">
+        {
+          applications.map(({ id, data }) => (
+            <article class="card app">
+              <Image class="icon" src={data.icon} alt="" width={120} height={120} densities={[1, 2]} />
+              <div class="card-body">
+                <h2>
+                  <a class="card-link" href={href(`/applications/${id}/`)}>
+                    {data.title}
+                  </a>
+                </h2>
+                <p>{data.summary}</p>
+                <ul class="cases">
+                  {data.cases.map((c) => (
+                    <li>{c.title}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Models</span>
+        <h2>Get inspired by our uBeat®-powered models</h2>
+      </div>
+      <div class="grid grid--4">
+        {
+          models.map(({ id, data: m }) => (
+            <article class="card">
+              <Image class="card-media" src={m.cover} alt={m.coverAlt} widths={[300, 600]} sizes="(min-width: 760px) 280px, 100vw" />
+              <div class="card-body">
+                <h3>
+                  <a class="card-link" href={href(`/models/${id}/`)}>
+                    {m.name}
+                  </a>
+                </h3>
+                <p>{m.summary}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .app {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.4rem 0 0 1.4rem;
+  }
+
+  .icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .app h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .app .card-body {
+    padding-top: 0.4rem;
+  }
+
+  .cases {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--grey);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 520px) {
+    .app {
+      flex-direction: column;
+    }
+  }
+</style>

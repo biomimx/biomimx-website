@@ -2,10 +2,13 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import { nav } from '../lib/site';
-import { href, isExternal } from '../lib/paths';
+import { href } from '../lib/paths';
 
 const current = Astro.url.pathname;
-const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(url));
+const isCurrent = (url: string) => current.startsWith(href(url));
+// News lives under Company in the menu.
+const isActive = (item: (typeof nav)[number]) =>
+  isCurrent(item.url) || (item.children ?? []).some((child) => child.url !== '/' && isCurrent(child.url.split('#')[0]));
 ---
 
 <header class="header">
@@ -20,17 +23,30 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
       </svg>
     </button>
     <nav id="site-nav" class="nav" aria-label="Main">
-      <ul>
+      <ul class="top">
         {
-          nav.map((item) => (
-            <li>
-              <a
-                href={href(item.url)}
-                class:list={{ ext: isExternal(item.url) }}
-                aria-current={isCurrent(item.url) ? 'page' : undefined}
-              >
+          nav.map((item, i) => (
+            <li class:list={{ 'has-sub': item.children }}>
+              <a href={href(item.url)} aria-current={isActive(item) ? 'page' : undefined}>
                 {item.label}
               </a>
+              {item.children && (
+                <>
+                  <button class="sub-toggle" type="button" aria-expanded="false" aria-controls={`sub-${i}`}>
+                    <span class="visually-hidden">{item.label} submenu</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <ul class="sub" id={`sub-${i}`}>
+                    {item.children.map((child) => (
+                      <li>
+                        <a href={href(child.url)}>{child.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </li>
           ))
         }
@@ -48,6 +64,28 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
     toggle.setAttribute('aria-expanded', String(!open));
     nav?.classList.toggle('is-open', !open);
   });
+
+  const subToggles = [...document.querySelectorAll<HTMLButtonElement>('.sub-toggle')];
+  const close = (button: HTMLButtonElement) => {
+    button.setAttribute('aria-expanded', 'false');
+    button.parentElement?.classList.remove('is-open');
+  };
+  for (const button of subToggles) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      subToggles.forEach(close);
+      if (!open) {
+        button.setAttribute('aria-expanded', 'true');
+        button.parentElement?.classList.add('is-open');
+      }
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') subToggles.forEach(close);
+  });
+  document.addEventListener('click', (event) => {
+    if (!(event.target as HTMLElement).closest('.has-sub')) subToggles.forEach(close);
+  });
 </script>
 
 <style>
@@ -64,7 +102,7 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1rem;
     min-height: 72px;
   }
 
@@ -82,25 +120,34 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .nav ul {
-    display: flex;
-    gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .top {
+    display: flex;
+    gap: 0.1rem;
+  }
+
+  .top > li {
+    position: relative;
+    display: flex;
+    align-items: center;
   }
 
   .nav li a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.4rem 0.7rem;
+    padding: 0.4rem 0.55rem;
     border-radius: 8px;
     color: var(--ink);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
     font-weight: 600;
     text-decoration: none;
   }
@@ -110,10 +157,74 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
     color: var(--red);
   }
 
+  .sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 44px;
+    margin-left: -0.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--grey);
+    cursor: pointer;
+  }
+
+  .sub-toggle svg {
+    transition: transform 0.15s;
+  }
+
+  .is-open > .sub-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 15.5rem;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+  }
+
+  .top > li:last-child .sub,
+  .top > li:nth-last-child(2) .sub {
+    left: auto;
+    right: 0;
+  }
+
+  .sub li a {
+    display: flex;
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+    font-weight: 500;
+  }
+
+  .sub li a:hover {
+    background: var(--bg-soft);
+  }
+
+  .is-open > .sub {
+    display: block;
+  }
+
+  @media (hover: hover) and (min-width: 1181px) {
+    .has-sub:hover > .sub,
+    .has-sub:focus-within > .sub {
+      display: block;
+    }
+  }
+
   .cta {
     min-height: 44px;
-    padding: 0.5rem 1.2rem;
-    font-size: 0.95rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.93rem;
     white-space: nowrap;
   }
 
@@ -130,7 +241,7 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
     cursor: pointer;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1180px) {
     .toggle {
       display: inline-flex;
     }
@@ -141,10 +252,13 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
       left: 0;
       right: 0;
       top: 100%;
+      max-height: calc(100vh - 72px);
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
       flex-direction: column;
       align-items: stretch;
       gap: 1rem;
-      padding: 1rem 1.25rem 1.5rem;
+      padding: 0.75rem 1.25rem 1.5rem;
       background: #fff;
       border-bottom: 1px solid var(--line);
       box-shadow: var(--shadow);
@@ -154,14 +268,44 @@ const isCurrent = (url: string) => !isExternal(url) && current.startsWith(href(u
       display: flex;
     }
 
-    .nav ul {
+    .top {
       flex-direction: column;
+      gap: 0;
+    }
+
+    .top > li {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
 
     .nav li a {
       display: flex;
+      flex: 1;
       min-height: 48px;
       font-size: 1.05rem;
+    }
+
+    .sub-toggle {
+      width: 48px;
+      height: 48px;
+      margin: 0;
+    }
+
+    .sub,
+    .top > li:last-child .sub,
+    .top > li:nth-last-child(2) .sub {
+      position: static;
+      flex-basis: 100%;
+      min-width: 0;
+      padding: 0 0 0.6rem 0.75rem;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .sub li a {
+      min-height: 44px;
+      font-size: 1rem;
     }
   }
 </style>

@@ -1,0 +1,61 @@
+# Development stage of each model, as shown on the pipeline of the current site.
+# progress: 0 = Ideation, 30 = Proof of concept, 65 = Experimental validation, 100 = Ready.
+- id: uknee
+  name: uKnee
+  group: organ
+  progress: 100
+  symbol: uknee-symbol
+  page: /models/uknee/
+- id: uheart
+  name: uHeart
+  group: organ
+  progress: 100
+  symbol: uheart-symbol
+  page: /models/uheart/
+- id: ugut
+  name: uGut
+  group: organ
+  progress: 80
+  symbol: ugut-symbol
+  page: /models/ugut/
+- id: uheart-liver
+  name: uHeart + Liver
+  group: organ
+  progress: 60
+  symbol: uheart-liver-symbol
+- id: ulung
+  name: uLung
+  group: organ
+  progress: 30
+  symbol: ulung-symbol
+- id: ubite
+  name: uBite
+  group: organ
+  progress: 20
+  symbol: ubite-symbol
+- id: osteoarthritis
+  name: Osteoarthritis
+  group: cartilage
+  progress: 100
+  page: /models/uknee/
+- id: rheumatoid-arthritis
+  name: Rheumatoid Arthritis
+  group: cartilage
+  progress: 20
+- id: cardiac-fibrosis
+  name: Cardiac Fibrosis
+  group: cardiac
+  progress: 100
+  page: /models/uscar/
+- id: cardiac-dystrophies
+  name: Cardiac Dystrophies
+  group: cardiac
+  progress: 30
+- id: lmna-cardiomyopathies
+  name: LMNA Cardiomyopathies
+  group: cardiac
+  progress: 10
+- id: cardiac-arrhythmias
+  name: Cardiac Arrhythmias
+  group: cardiac
+  progress: 10

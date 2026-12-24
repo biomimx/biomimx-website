@@ -5,7 +5,6 @@ import Base from '../../layouts/Base.astro';
 import PublicationItem from '../../components/PublicationItem.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { href } from '../../lib/paths';
-import { LIVE } from '../../lib/site';
 import cover from '../../assets/models/uheart-cover.jpg';
 import symbol from '../../assets/models/uheart-symbol.png';
 import posterSrc from '../../assets/home/uheart-video-poster.jpg';
@@ -38,8 +37,8 @@ const advantages = [
 ---
 
 <Base
-  title="uHeart: beating human heart-on-chip for cardiotoxicity screening"
-  description="uHeart is a beating 3D human cardiac tissue on chip. Benchmarked on 12 CiPA reference drugs: 83.3% sensitivity, 100% specificity, 91.6% accuracy in detecting cardiotoxicity."
+  title="uHeart: beating heart-on-chip for cardiotoxicity screening"
+  description="uHeart is a beating 3D human cardiac tissue on chip. On 12 CiPA reference drugs: 83.3% sensitivity, 100% specificity, 91.6% accuracy in detecting cardiotoxicity."
 >
   <header class="page-head hero">
     <div class="wrap hero-grid">
@@ -55,7 +54,7 @@ const advantages = [
           drugs for detecting QT alterations and arrhythmia risk.
         </p>
         <div class="btn-row">
-          <a class="btn" href={href('/contact/') + '?interest=study'}>Discuss a cardiac safety study</a>
+          <a class="btn" href={href('/contact/') + '?topic=uheart'}>Discuss a cardiac safety study</a>
           <a class="btn btn--ghost" href="#validation">See the validation data</a>
         </div>
       </div>
@@ -189,7 +188,7 @@ const advantages = [
               uHeart proved suitable to assess chronotropic, inotropic and lusitropic effects and showed the highest
               sensitivity in predicting the outcome of drugs affecting the contractile apparatus.
             </p>
-            <p><a class="text-link ext" href={`${LIVE}/posters/`}>Check out our poster</a></p>
+            <p><a class="text-link" href={href('/posters/') + '?model=uheart'}>Check out our posters</a></p>
           </div>
           <Image class="tall" src={figContractility} alt="Bar charts of beating period and relaxation time, as percentage change to baseline, at three Istaroxime concentrations" widths={[320, 640]} sizes="320px" />
         </article>
@@ -252,7 +251,7 @@ const advantages = [
     </div>
   </section>
 
-  <ContactBand interest="study" />
+  <ContactBand topic="uheart" />
 </Base>
 
 <style>
