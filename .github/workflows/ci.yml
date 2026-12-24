@@ -19,3 +19,9 @@ jobs:
       - run: npm run check
       - run: npm run check:cms
       - run: npm run build
+      # The form handler, against a local stand-in for Microsoft: nothing leaves the runner.
+      - run: npm run test:forms
+      - name: Build with the forms connected
+        run: npm run build -- --outDir /tmp/dist-forms
+        env:
+          FORMS_BACKEND: php

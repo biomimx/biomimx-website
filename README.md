@@ -22,7 +22,7 @@ Tutte le pagine pubbliche del sito attuale sono state portate qui, con i testi e
 | Contatti | `/contact/` | Modulo "Talk to a scientist" per i servizi |
 | Note legali | `/cookie-policy/` | Cookie policy riscritta su ciò che questo sito fa davvero; bozza da far approvare (vedi sotto) |
 
-I due moduli (`/contact/` e `/request-a-quote/`) **non sono collegati**: non inviano nulla e lo dicono a chi li compila.
+I due moduli (`/contact/` e `/request-a-quote/`) sul sito di prova **non sono collegati**: non inviano nulla e lo dicono a chi li compila. Il programma per spedirli è descritto in [Moduli di contatto](#moduli-di-contatto).
 
 I vecchi indirizzi (per esempio `/uknee/`, `/profile/`, `/team/`) portano alla pagina nuova: l'elenco è in `src/data/redirects.json`. Non sono state portate l'area di login e registrazione, la pagina di reimpostazione della password e il vecchio questionario.
 
@@ -132,6 +132,7 @@ src/content/legal/          cookie policy
 src/data/publications.yaml  pubblicazioni
 src/data/pipeline.yaml      pipeline dei modelli
 src/data/redirects.json     vecchi indirizzi e pagina nuova a cui portano
+src/data/forms.json         campi dei due moduli di contatto
 src/content.config.ts       schema dei contenuti: campi ammessi e obbligatori
 src/lib/site.ts             dati aziendali, menu, piè di pagina
 src/pages/                  le pagine
@@ -139,9 +140,13 @@ src/components/             intestazione, piè di pagina, schede, moduli
 src/styles/global.css       colori, caratteri, stili comuni
 src/assets/                 immagini (ottimizzate in automatico alla pubblicazione)
 public/                     file serviti così come sono (video, PDF)
+server/api/form.php         programma che spedisce i moduli (solo nella versione per hosting con PHP)
+server/biomimx-private/     cartella chiusa al web: modello del file di configurazione dei moduli
 .pages.yml                  moduli del pannello di modifica
 scripts/check-cms.mjs       controllo che moduli e contenuti siano allineati
+scripts/test-forms.mjs      prove del programma che spedisce i moduli
 docs/guida-editor.md        guida per chi aggiorna il sito dal pannello
+docs/moduli-microsoft-365.md  come collegare i moduli alla posta e rinnovare il segreto
 ```
 
 ## Lavorare in locale
@@ -155,7 +160,21 @@ npm run check     # controllo dei tipi e dei contenuti
 npm run check:cms # controllo che i moduli del pannello e i contenuti siano allineati
 npm run build     # genera il sito in dist/
 npm run preview   # anteprima del sito generato
+npm run test:forms # prove del programma dei moduli; serve PHP con cURL
 ```
+
+## Moduli di contatto
+
+I due moduli ("Talk to a scientist" e "Request a quote") hanno due comportamenti, scelti quando si costruisce il sito:
+
+- **Sito di prova (GitHub Pages), comportamento normale:** il modulo non spedisce nulla e lo dice a chi lo compila. Nel sito non c'è nessun file PHP.
+- **Con `FORMS_BACKEND=php`**, per un hosting con PHP: il modulo viene spedito a `api/form.php`, che manda un'email da webmaster@biomimx.com a info@biomimx.com tramite Microsoft 365, con risposta indirizzata a chi ha scritto. Chi scrive vede una pagina di conferma (`/contact/sent/` o `/request-a-quote/sent/`) oppure, se l'invio non riesce, l'invito a scrivere a info@biomimx.com.
+
+I dati per accedere a Microsoft 365 stanno in un file, `form-config.php`, che **non è nel repository**: si carica a mano sullo spazio web, nella cartella `biomimx-private`, chiusa al web. I passi sono in [docs/moduli-microsoft-365.md](docs/moduli-microsoft-365.md), insieme ai controlli antispam e al rinnovo del segreto.
+
+L'invio reale non è ancora stato provato: richiede il permesso in Microsoft 365 e il file di configurazione. Le prove automatiche (`npm run test:forms`) usano un finto server Microsoft.
+
+Per aggiungere o cambiare un campo si modifica `src/data/forms.json`: lo leggono sia la pagina sia il programma che controlla e spedisce.
 
 ## Pubblicazione su GitHub Pages
 
@@ -186,7 +205,7 @@ Testi, immagini, video e PDF sono stati copiati dal sito attuale il 24 dicembre 
 
 ## Cosa manca rispetto al sito definitivo
 
-- I **moduli** non sono collegati a nessun servizio di invio.
+- I **moduli** sul sito di prova non spediscono nulla. Il programma per spedirli tramite Microsoft 365 è pronto ma non ancora provato dal vero: vedi [Moduli di contatto](#moduli-di-contatto).
 - Nessuno **strumento di analisi del traffico** e nessun **banner cookie**: il sito non usa cookie né servizi esterni, quindi oggi il banner non serve. Servirà se si aggiunge qualcosa che salva o legge dati sul dispositivo di chi visita senza essere indispensabile: statistiche con cookie, video di YouTube incorporati, mappe incorporate, pulsanti dei social.
 - La **cookie policy** (`src/content/legal/cookie-policy.md`) ha quattro passaggi evidenziati in giallo, da completare quando si scelgono l'hosting definitivo, lo strumento di statistiche e il servizio dei moduli, e quando la privacy policy ospitata da iubenda viene aggiornata a questo sito. Ogni passaggio è un elemento `<mark>` nel file: si sostituisce con il testo definitivo senza toccare il resto. Chi aggiunge al sito un servizio esterno deve aggiornare quella pagina nella stessa modifica.
 - Il **pannello di modifica** è configurato ma va attivato da chi possiede il repository (vedi [Pannello di modifica](#pannello-di-modifica)). Non ha un passaggio di approvazione: ogni salvataggio sul ramo `main` viene pubblicato.
