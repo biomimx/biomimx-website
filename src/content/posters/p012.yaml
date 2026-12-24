@@ -1,7 +1,9 @@
-code: "P012"
-title: "Qualification of a 3D Beating Heart-on-Chip platform as a preclinical tool to predict human cardiac QT alterations and pro-arrhythmic effects of compounds"
+code: P012
+title: >-
+  Qualification of a 3D Beating Heart-on-Chip platform as a preclinical tool to
+  predict human cardiac QT alterations and pro-arrhythmic effects of compounds
 model: uheart
-pdf: "/files/posters/P012_SOT2024_Pernici.pdf"
-thumbnail: ../../assets/posters/p012.png
-event: "SOT"
+event: SOT
 year: 2024
+pdf: /files/posters/P012_SOT2024_Pernici.pdf
+thumbnail: ../../assets/posters/p012.png

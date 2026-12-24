@@ -1,7 +1,9 @@
-code: "P005"
-title: "Development of advanced setups with integrated readouts for evaluation of cardiotoxicity in a Heart-on-Chip device"
+code: P005
+title: >-
+  Development of advanced setups with integrated readouts for evaluation of
+  cardiotoxicity in a Heart-on-Chip device
 model: uheart
-pdf: "/files/posters/P005_Sinergia2023_Cretti.pdf"
-thumbnail: ../../assets/posters/p005.png
-event: "Sinergia"
+event: Sinergia
 year: 2023
+pdf: /files/posters/P005_Sinergia2023_Cretti.pdf
+thumbnail: ../../assets/posters/p005.png

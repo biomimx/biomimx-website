@@ -1,13 +1,16 @@
 ---
+source: https://www.biomimx.com/news/
 title: "TERMIS Americas Annual Meeting 2023: poster on uHeart"
 date: 2023-04-13
 category: event
-summary: "Next week our R&D Engineer Ferran Lozano is taking part in Termis Americas Annual Meeting, happening in Boston, US. Don’t miss his poster to discover our uHeart model and its application in drug…"
+summary: >-
+  Next week our R&D Engineer Ferran Lozano is taking part in Termis Americas
+  Annual Meeting, happening in Boston, US. Don’t miss his poster to discover our
+  uHeart model and its application in drug…
 gallery:
   - ../../assets/news/termis-americas-2023-1.png
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 📢 Next week our R&D Engineer Ferran Lozano is taking part in Termis Americas Annual Meeting, happening in Boston, US.
 
 Don’t miss his poster to discover our #uHeart model and its application in drug screening tests.

@@ -1,12 +1,18 @@
 ---
-title: "Our CEO has joined the Editorial Board for Frontiers’ Special Issue on NAMs for cardiotoxicity"
+source: https://www.biomimx.com/news/
+title: >-
+  Our CEO has joined the Editorial Board for Frontiers’ Special Issue on NAMs
+  for cardiotoxicity
 date: 2025-08-01
-dateLabel: "August 2025"
+dateLabel: August 2025
 category: company
-summary: "We’re proud to share that our CEO, Paola Occhetta, has joined the Editorial Board for Frontiers’ Special Issue: “New Approach Methodologies for the Assessment of…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  We’re proud to share that our CEO, Paola Occhetta, has joined the Editorial
+  Board for Frontiers’ Special Issue: “New Approach Methodologies for the
+  Assessment of…
+gallery: []
+links: []
 ---
-
 We’re proud to share that our CEO, Paola Occhetta, has joined the Editorial Board for Frontiers’ Special Issue: “New Approach Methodologies for the Assessment of Cardiovascular Diseases and Drug-Induced Cardiotoxicity”.
 
 Paola brings deep expertise in human-relevant in vitro models, particularly her work with dynamic, beating heart-on-a-chip systems, to this collection. She’ll be working alongside an impressive team of co-editors, including Victoria Hutter, Matthew Stevenson and Fiona Chapman, to curate research on cutting-edge NAMs that advance our understanding of cardiac disease mechanisms and improve cardiotoxicity prediction.

@@ -1,11 +1,15 @@
 ---
-title: "News from the FDA & NIH Workshop on Reducing Animal Testing"
+source: https://www.biomimx.com/news/
+title: News from the FDA & NIH Workshop on Reducing Animal Testing
 date: 2025-07-07
 category: regulatory
-summary: "At this week’s FDA & NIH Workshop on Reducing Animal Testing, the The National Institutes of Health made it official: moving forward, any new NIH grant must include…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  At this week’s FDA & NIH Workshop on Reducing Animal Testing, the The National
+  Institutes of Health made it official: moving forward, any new NIH grant must
+  include…
+gallery: []
+links: []
 ---
-
 At this week’s FDA & NIH Workshop on Reducing Animal Testing, the The National Institutes of Health made it official: moving forward, any new NIH grant must include New Approach Methodologies (NAMs), from AI-driven models and organoids to organ‑on‑chip systems, rather than relying solely on animal studies. This announcement builds on the FDA’s plan to phase out animal testing requirements for monoclonal antibodies and other drugs.
 
 Why it matters:

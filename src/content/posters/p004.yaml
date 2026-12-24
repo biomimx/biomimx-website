@@ -1,7 +1,9 @@
-code: "P004"
-title: "Efficacy assessment of the novel combined anti-OA treatment SYN321 in an advanced mechanically active osteoarthritis-on-chip model"
+code: P004
+title: >-
+  Efficacy assessment of the novel combined anti-OA treatment SYN321 in an
+  advanced mechanically active osteoarthritis-on-chip model
 model: uknee
-pdf: "/files/posters/P004_OARSI2023_Palma_Piazza.pdf"
-thumbnail: ../../assets/posters/p004.png
-event: "OARSI"
+event: OARSI
 year: 2023
+pdf: /files/posters/P004_OARSI2023_Palma_Piazza.pdf
+thumbnail: ../../assets/posters/p004.png

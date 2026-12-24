@@ -1,13 +1,12 @@
 ---
-title: "Brevetti+ 2019"
+title: Brevetti+ 2019
 status: past
 order: 12
-agency: "Invitalia"
-scheme: "Brevetti+ 2019"
+agency: Invitalia
+scheme: Brevetti+ 2019
 logos:
   - ../../assets/funding/invitalia.png
 ---
-
 1.  Denominazione del soggetto ricevente: BIOMIMX SRL
 2.  Denominazione del soggetto erogante: INVITALIA
 3.  Somma incassata complessiva: € 82.590,72

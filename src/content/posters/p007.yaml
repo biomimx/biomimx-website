@@ -1,7 +1,10 @@
-code: "P007"
-title: "Modelling the Joint-on-a-chip: a mechanically active microfluidic system to engineer 3D multi-layer osteochondral tissues and investigate osteoarthritis processes to a single cell level"
+code: P007
+title: >-
+  Modelling the Joint-on-a-chip: a mechanically active microfluidic system to
+  engineer 3D multi-layer osteochondral tissues and investigate osteoarthritis
+  processes to a single cell level
 model: uknee
-pdf: "/files/posters/P007_MPS2023_Mainardi.pdf"
-thumbnail: ../../assets/posters/p007.png
-event: "MPS"
+event: MPS
 year: 2023
+pdf: /files/posters/P007_MPS2023_Mainardi.pdf
+thumbnail: ../../assets/posters/p007.png

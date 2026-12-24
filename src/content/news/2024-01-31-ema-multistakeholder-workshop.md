@@ -1,16 +1,19 @@
 ---
-title: "EMA multistakeholder kick-off workshop"
+source: https://www.biomimx.com/news/
+title: EMA multistakeholder kick-off workshop
 date: 2024-01-31
-dateLabel: "January 2024"
+dateLabel: January 2024
 category: regulatory
-summary: "Yesterday, our CEO Paola Occhetta participated in the Multistakeholder Kick-off Workshop organized by Sonja Beken of the European Medicines Agency 3Rs Working…"
+summary: >-
+  Yesterday, our CEO Paola Occhetta participated in the Multistakeholder
+  Kick-off Workshop organized by Sonja Beken of the European Medicines Agency
+  3Rs Working…
 cover: ../../assets/news/ema-multistakeholder-workshop-1.jpg
 gallery:
   - ../../assets/news/ema-multistakeholder-workshop-2.jpg
   - ../../assets/news/ema-multistakeholder-workshop-3.jpg
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 Yesterday, our CEO [Paola Occhetta](https://www.linkedin.com/in/ACoAAAn_DDQBeSXbnFkddZFYGdvHGFQpqXs4XLE) participated in the Multistakeholder Kick-off Workshop organized by [Sonja Beken](https://www.linkedin.com/in/ACoAAAKCHPMBeq4kXR6SEwhRo2acW0av5iAhUYg) of the [European Medicines Agency](https://www.linkedin.com/company/european-medicines-agency/) 3Rs Working Party.
 
 Scientific and regulatory discussions were conducted regarding the qualification of MicroPhysiological Systems (MPS), including Organ-on-Chip (OoC) models, for specific contexts of use in the pharmaceutical area.

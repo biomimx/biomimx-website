@@ -1,13 +1,17 @@
 ---
-title: "Merry Christmas and Happy New Year!"
+source: https://www.biomimx.com/news/
+title: Merry Christmas and Happy New Year!
 date: 2025-12-20
-dateLabel: "December 2025"
+dateLabel: December 2025
 category: company
-summary: "As the year comes to a close, we’d like to take a moment to say thank you 2025 has been a year of growth, learning, and meaningful progress for BiomimX. We advanced…"
+summary: >-
+  As the year comes to a close, we’d like to take a moment to say thank you 2025
+  has been a year of growth, learning, and meaningful progress for BiomimX. We
+  advanced…
 cover: ../../assets/news/season-greetings-2025-1.jpg
-source: "https://www.biomimx.com/news/"
+gallery: []
+links: []
 ---
-
 As the year comes to a close, we’d like to take a moment to say thank you
 
 2025 has been a year of growth, learning, and meaningful progress for BiomimX. We advanced new Organ-on-Chip models, launched and expanded collaborative projects and saw a growing number of publications using our uBeat® technology. Our platforms were showcased in multiple peer-reviewed studies, conferences, and workshops worldwide, strengthening partnerships with pharma, biotech and academia.

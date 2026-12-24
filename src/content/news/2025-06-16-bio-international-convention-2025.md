@@ -1,18 +1,21 @@
 ---
-title: "BIO International Convention 2025"
+source: https://www.biomimx.com/news/
+title: BIO International Convention 2025
 date: 2025-06-16
 endDate: 2025-06-19
 category: event
-summary: "What a week at BIO International Convention 2025 in Boston! It was fantastic to showcase our uBeat® Beating Organs-on-Chip at the Italian Pavilion and dive into…"
+summary: >-
+  What a week at BIO International Convention 2025 in Boston! It was fantastic
+  to showcase our uBeat® Beating Organs-on-Chip at the Italian Pavilion and dive
+  into…
 cover: ../../assets/news/bio-international-convention-2025-1.jpg
 gallery:
   - ../../assets/news/bio-international-convention-2025-2.jpg
   - ../../assets/news/bio-international-convention-2025-3.jpg
   - ../../assets/news/bio-international-convention-2025-4.jpg
   - ../../assets/news/bio-international-convention-2025-5.jpg
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 What a week at BIO International Convention 2025 in Boston!
 
 It was fantastic to showcase our uBeat® Beating Organs-on-Chip at the Italian Pavilion and dive into conversations that could continue to shape the future of preclinical research. The event was alive with ideas and opportunities from strategic partnerships to discovering cutting-edge innovations.

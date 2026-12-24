@@ -1,7 +1,9 @@
-code: "P013"
-title: "A mechanically active Nucleus-Pulposus-on-Chip model to reveal the interplay between mechanical loading and disc degeneration"
+code: P013
+title: >-
+  A mechanically active Nucleus-Pulposus-on-Chip model to reveal the interplay
+  between mechanical loading and disc degeneration
 model: uknee
-pdf: "/files/posters/P013_ISSLS2024_Mainardi.pdf"
-thumbnail: ../../assets/posters/p013.png
-event: "ISSLS"
+event: ISSLS
 year: 2024
+pdf: /files/posters/P013_ISSLS2024_Mainardi.pdf
+thumbnail: ../../assets/posters/p013.png

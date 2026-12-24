@@ -1,14 +1,13 @@
 ---
-title: "Brevetti+ 2022"
+title: Brevetti+ 2022
 status: past
 order: 8
-agency: "Invitalia"
-scheme: "Brevetti+ 2022"
+agency: Invitalia
+scheme: Brevetti+ 2022
 logos:
   - ../../assets/funding/invitalia.png
   - ../../assets/funding/funded-by-eu-nextgenerationeu.png
 ---
-
 Progetto finanziato con la misura Brevetti + con fondi dell’Unione europea  – NextGenerationEU”
 
 1.  Denominazione del soggetto ricevente: BIOMIMX SRL

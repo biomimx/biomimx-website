@@ -1,9 +1,13 @@
 ---
-title: "MPS World Summit 2025"
+source: https://www.biomimx.com/news/
+title: MPS World Summit 2025
 date: 2025-06-09
 endDate: 2025-06-13
 category: event
-summary: "Back from International MPS Society (iMPSS) 2025 and energized by fresh insights! Brussels was a hub of MPS innovation, and BiomimX® Srl was proud to showcase our…"
+summary: >-
+  Back from International MPS Society (iMPSS) 2025 and energized by fresh
+  insights! Brussels was a hub of MPS innovation, and BiomimX® Srl was proud to
+  showcase our…
 cover: ../../assets/news/mps-world-summit-2025-1.jpg
 gallery:
   - ../../assets/news/mps-world-summit-2025-2.jpg
@@ -11,9 +15,8 @@ gallery:
   - ../../assets/news/mps-world-summit-2025-4.jpg
   - ../../assets/news/mps-world-summit-2025-5.jpg
   - ../../assets/news/mps-world-summit-2025-6.jpg
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 Back from International MPS Society (iMPSS) 2025 and energized by fresh insights!
 
 Brussels was a hub of MPS innovation, and BiomimX® Srl was proud to showcase our Beating Organs-on-Chip through:

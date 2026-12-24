@@ -1,16 +1,21 @@
 ---
-title: "Our mechanically active gut-on-chip model is out in Nature Biomedical Engineering"
+source: https://www.biomimx.com/news/
+title: >-
+  Our mechanically active gut-on-chip model is out in Nature Biomedical
+  Engineering
 date: 2025-02-01
-dateLabel: "February 2025"
+dateLabel: February 2025
 category: publication
-summary: "uGut is the first gut-on-chip in literature to replicate human intestinal architecture and functionality with both faecal microbiome and peristaltic-like movements."
+summary: >-
+  uGut is the first gut-on-chip in literature to replicate human intestinal
+  architecture and functionality with both faecal microbiome and
+  peristaltic-like movements.
 cover: ../../assets/news/gut-nature.jpg
+gallery: []
 links:
-  - label: "Read the paper"
-    url: "https://www.nature.com/articles/s41551-024-01318-z"
-source: "https://www.biomimx.com/news/"
+  - label: Read the paper
+    url: https://www.nature.com/articles/s41551-024-01318-z
 ---
-
 🎉 Our Mechanically Active Gut-on-Chip Model is finally out on Nature Biomedical Engineering!
 
 This work definitely represents a milestone in BiomimX® Srl scientific and technological achievements and we believe that it provides the joining link between in vitro models and personalized therapies. This opens a new era in the Organs on Chip field and in drug discovery and development enabling groundbreaking insights into microbiome interactions and absorption studies.

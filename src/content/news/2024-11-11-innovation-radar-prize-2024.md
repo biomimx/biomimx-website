@@ -1,15 +1,18 @@
 ---
-title: "Innovation Radar Prize"
+source: https://www.biomimx.com/news/
+title: Innovation Radar Prize
 date: 2024-11-11
 category: company
-summary: "Exciting News: BiomimX is a Finalist for the Innovation Radar Prize 2024! BiomimX has been selected as a finalist in the Health Tech category of the prestigious…"
+summary: >-
+  Exciting News: BiomimX is a Finalist for the Innovation Radar Prize 2024!
+  BiomimX has been selected as a finalist in the Health Tech category of the
+  prestigious…
 cover: ../../assets/news/innovation-radar-prize-2024-1.jpg
 gallery:
   - ../../assets/news/innovation-radar-prize-2024-2.jpg
   - ../../assets/news/innovation-radar-prize-2024-3.jpg
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 🎉 **Exciting News: BiomimX is a Finalist for the Innovation Radar Prize 2024!** 🎉
 
 **BiomimX** has been selected as a finalist in the **Health Tech category** of the prestigious Innovation Radar Prize 2024!
