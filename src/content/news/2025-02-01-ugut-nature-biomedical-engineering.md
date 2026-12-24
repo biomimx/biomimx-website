@@ -4,7 +4,7 @@ date: 2025-02-01
 dateLabel: "February 2025"
 category: publication
 summary: "uGut is the first gut-on-chip in literature to replicate human intestinal architecture and functionality with both faecal microbiome and peristaltic-like movements."
-cover: ../../assets/publications/gut-nature.jpg
+cover: ../../assets/news/gut-nature.jpg
 links:
   - label: "Read the paper"
     url: "https://www.nature.com/articles/s41551-024-01318-z"
