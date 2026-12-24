@@ -1,16 +1,15 @@
 ---
-title: "MIRACLE"
-subtitle: "Multilevel inflammatory regulation in cardiometabolic disease"
+title: MIRACLE
+subtitle: Multilevel inflammatory regulation in cardiometabolic disease
 status: active
 order: 4
-agency: "European Commission"
-scheme: "Horizon Europe, HORIZON-MSCA-2022-DN-01-01"
-url: "https://www.miracle-dn.eu/"
+agency: European Commission
+scheme: Horizon Europe, HORIZON-MSCA-2022-DN-01-01
+url: https://www.miracle-dn.eu/
 logos:
   - ../../assets/funding/funded-by-eu.png
   - ../../assets/funding/miracle.png
 ---
-
 “Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union. Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement: 101119370.”
 
 MIRACLE mission is to build and foster an innovative doctoral program designed to equip a team of young scientists with the critical scientific and technical expertise in single-cell and artificial intelligence technologies. This will enable them to uncover the intricate layers of inflammatory regulation in cardiometabolic disease..

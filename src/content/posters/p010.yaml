@@ -1,7 +1,9 @@
-code: "P010"
-title: "Predicting human cardiac QT alterations and pro-arrhythmic effects of compounds with a 3D Beating Heart-on-Chip platform"
+code: P010
+title: >-
+  Predicting human cardiac QT alterations and pro-arrhythmic effects of
+  compounds with a 3D Beating Heart-on-Chip platform
 model: uheart
-pdf: "/files/posters/P10_SPS2023_Pernici.pdf"
-thumbnail: ../../assets/posters/p010.png
-event: "SPS"
+event: SPS
 year: 2023
+pdf: /files/posters/P10_SPS2023_Pernici.pdf
+thumbnail: ../../assets/posters/p010.png

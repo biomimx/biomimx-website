@@ -1,9 +1,13 @@
 ---
-title: "MPS World Summit 2023"
+source: https://www.biomimx.com/news/
+title: MPS World Summit 2023
 date: 2023-06-25
 endDate: 2023-06-30
 category: event
-summary: "Such a great time! One intense and fruitful week in Berlin at MPS World Summit and EUROoCS, meeting old friends and creating new synergies for BiomimX! This event gave us the opportunity to connect…"
+summary: >-
+  Such a great time! One intense and fruitful week in Berlin at MPS World Summit
+  and EUROoCS, meeting old friends and creating new synergies for BiomimX! This
+  event gave us the opportunity to connect…
 cover: ../../assets/news/mps-world-summit-2023-1.jpg
 gallery:
   - ../../assets/news/mps-world-summit-2023-2.jpg
@@ -11,9 +15,8 @@ gallery:
   - ../../assets/news/mps-world-summit-2023-4.jpg
   - ../../assets/news/mps-world-summit-2023-5.jpg
   - ../../assets/news/mps-world-summit-2023-6.jpg
-source: "https://www.biomimx.com/news/"
+links: []
 ---
-
 Such a great time!
 
 One intense and fruitful week in Berlin at MPS World Summit and EUROoCS, meeting old friends and creating new synergies for BiomimX!

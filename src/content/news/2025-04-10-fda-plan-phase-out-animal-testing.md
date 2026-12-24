@@ -1,11 +1,17 @@
 ---
-title: "FDA announces plan to phase out animal testing requirement for monoclonal antibodies and other drugs"
+source: https://www.biomimx.com/news/
+title: >-
+  FDA announces plan to phase out animal testing requirement for monoclonal
+  antibodies and other drugs
 date: 2025-04-10
 category: regulatory
-summary: "The FDA released a Roadmap to Reducing Animal Testing in Preclinical Safety Studies, formally stating that animal studies should become the exception rather than…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  The FDA released a Roadmap to Reducing Animal Testing in Preclinical Safety
+  Studies, formally stating that animal studies should become the exception
+  rather than…
+gallery: []
+links: []
 ---
-
 The FDA released a Roadmap to Reducing Animal Testing in Preclinical Safety Studies, formally stating that animal studies should become the exception rather than the rule, while prioritizing New Approach Methodologies (NAMs) data.
 
 We’re thrilled to see this transformative step toward replacing animal testing with human-relevant methods that promise to enhance drug safety, reduce development timelines, and lower R&D costs.

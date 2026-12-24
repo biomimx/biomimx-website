@@ -1,7 +1,9 @@
-code: "P009"
-title: "Investigating in vitro off-target cardiotoxicity of liver-metabolized anticancer drugs through a Multiorgan-on Chip platform"
+code: P009
+title: >-
+  Investigating in vitro off-target cardiotoxicity of liver-metabolized
+  anticancer drugs through a Multiorgan-on Chip platform
 model: uheart-liver
-pdf: "/files/posters/P009_SPS2023_Ferrari.pdf"
-thumbnail: ../../assets/posters/p009.png
-event: "SPS"
+event: SPS
 year: 2023
+pdf: /files/posters/P009_SPS2023_Ferrari.pdf
+thumbnail: ../../assets/posters/p009.png

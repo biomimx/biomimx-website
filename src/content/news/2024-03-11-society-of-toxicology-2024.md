@@ -1,13 +1,17 @@
 ---
-title: "Society of Toxicology 2024"
+source: https://www.biomimx.com/news/
+title: Society of Toxicology 2024
 date: 2024-03-11
 endDate: 2024-03-13
 category: event
-summary: "In 2 weeks BiomimX® Srl will be attending the Society of Toxicology (SOT) 2024! Want to know more about our Beating Organs on Chip and their application in…"
+summary: >-
+  In 2 weeks BiomimX® Srl will be attending the Society of Toxicology (SOT)
+  2024! Want to know more about our Beating Organs on Chip and their application
+  in…
 cover: ../../assets/news/society-of-toxicology-2024-1.jpg
-source: "https://www.biomimx.com/news/"
+gallery: []
+links: []
 ---
-
 In 2 weeks [BiomimX® Srl](https://www.linkedin.com/company/biomimx/) will be attending the [Society of Toxicology (SOT)](https://www.linkedin.com/company/society-of-toxicology-sot-/) 2024!
 
 Want to know more about our Beating Organs on Chip and their application in toxicology?  

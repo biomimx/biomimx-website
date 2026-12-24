@@ -28,7 +28,10 @@ I vecchi indirizzi (per esempio `/uknee/`, `/profile/`, `/team/`) portano alla p
 
 ## Come si aggiorna il contenuto
 
-Il contenuto che cambia spesso è separato dalla grafica. Si modifica anche dal sito di GitHub, senza installare nulla: aprire il file, premere la matita, salvare ("Commit changes"). Dopo circa un minuto il sito si aggiorna da solo.
+Il contenuto che cambia spesso è separato dalla grafica. Si modifica in due modi, e in entrambi il sito si aggiorna da solo dopo circa un minuto:
+
+- **dal pannello di modifica**, con moduli da compilare: è il modo pensato per chi non usa GitHub. Vedere [Pannello di modifica](#pannello-di-modifica) e la [guida per chi aggiorna il sito](docs/guida-editor.md);
+- **dai file**, anche dal sito di GitHub senza installare nulla: aprire il file, premere la matita, salvare ("Commit changes"). Il resto di questa sezione descrive i file.
 
 ### Aggiungere una notizia
 
@@ -84,11 +87,35 @@ Le immagini vanno nella cartella con lo stesso nome dentro `src/assets/` (per es
 
 - `src/content/models/`: un file per modello. uKnee, uGut e uScar sono composti per intero dai campi del file (`overview`, `advantages`, `sections`); uHeart ha una pagina scritta a mano in `src/pages/models/uheart.astro` e dal file prende solo nome, riassunto e immagini.
 - `src/content/applications/`: un file per applicazione (`challenge`, `solution`, `cases`, `advantages`).
-- `src/data/pipeline.yaml`: i modelli in sviluppo e il loro avanzamento da 0 a 100.
+- `src/data/pipeline.yaml`: i modelli in sviluppo e il loro avanzamento da 0 a 100 (`0` Ideation, `30` Proof of concept, `65` Experimental validation, `100` Ready).
 
 Nei campi di testo si può usare il Markdown. I link interni si scrivono a partire da `/`, per esempio `[uHeart](/models/uheart/)`.
 
 Se un campo obbligatorio manca o è scritto male, la pubblicazione del sito si ferma con un messaggio che indica il file e il campo, e resta online la versione precedente.
+
+## Pannello di modifica
+
+Il pannello è [Pages CMS](https://pagescms.org) nella versione ospitata su [app.pagescms.org](https://app.pagescms.org), piano gratuito. Non aggiunge nulla al sito pubblicato: legge e scrive gli stessi file descritti sopra, e ogni salvataggio è un commit nel repository. Chi scrive i contenuti entra con il proprio indirizzo email, senza account GitHub. Tutte le persone invitate hanno lo stesso accesso.
+
+Da fare una volta sola, da chi possiede il repository:
+
+1. Entrare in [app.pagescms.org](https://app.pagescms.org) con **"Sign in with GitHub"**.
+2. Installare l'app GitHub di Pages CMS scegliendo **solo** il repository `biomimx-website`.
+3. Aprire il sito nel pannello e invitare le persone da **"Collaborators"**.
+
+Il file `.pages.yml` descrive i moduli: quali sezioni compaiono, quali campi, quali sono obbligatori, in quale cartella vanno le immagini. Il pannello mostra solo contenuti: news, pubblicazioni, poster, team, partner, finanziamenti, premi, pipeline, testi dei modelli e delle applicazioni. Pagine, grafica, menu e cookie policy non sono modificabili da lì.
+
+Regole per chi modifica `.pages.yml` o lo schema dei contenuti in `src/content.config.ts`:
+
+- **I due file vanno tenuti allineati.** Un campo aggiunto allo schema va aggiunto anche al modulo, con gli stessi obblighi e gli stessi valori ammessi. Così il pannello rifiuta un valore sbagliato prima di salvarlo, invece di far fallire la pubblicazione.
+- **Un campo che non è nel modulo può andare perso.** Il pannello riscrive il file intero a ogni salvataggio. L'opzione `settings.content.merge` conserva i campi non mostrati, ma non dentro gli elenchi e non nei file che sono un elenco (`publications.yaml`, `pipeline.yaml`). Per la stessa ragione i commenti scritti nei file di contenuto non sopravvivono a un salvataggio dal pannello.
+- **Ogni raccolta ha la sua cartella di immagini** (`src/assets/news/`, `src/assets/team/` e così via). Un campo immagine accetta solo file della sua cartella: una voce che usa un'immagine di un'altra cartella non si può salvare dal pannello.
+- **Un campo svuotato dal pannello viene salvato come testo vuoto** (`linkedin: ""`). Lo schema tratta testo vuoto e `null` come "campo assente": è la funzione `dropEmpty` in `src/content.config.ts`, da non togliere.
+- `npm run check:cms` controlla queste regole su tutti i file di contenuto ed è eseguito a ogni pull request. Si ferma se un campo andrebbe perso, se un'immagine è fuori dalla sua cartella o se un valore esistente verrebbe rifiutato dal modulo.
+
+I file di contenuto sono scritti nel formato che il pannello produce (ordine dei campi, virgolette, righe lunghe spezzate), così un salvataggio dal pannello mostra nella cronologia solo ciò che è cambiato. Chi modifica un file a mano può scriverlo come preferisce: il primo salvataggio dal pannello lo riporta a quel formato.
+
+Per provare una modifica ai moduli senza toccare il sito, lavorare su un ramo: il pannello legge il `.pages.yml` del ramo scelto, e solo `main` viene pubblicato.
 
 ## Dove sta cosa
 
@@ -105,12 +132,16 @@ src/content/legal/          cookie policy
 src/data/publications.yaml  pubblicazioni
 src/data/pipeline.yaml      pipeline dei modelli
 src/data/redirects.json     vecchi indirizzi e pagina nuova a cui portano
+src/content.config.ts       schema dei contenuti: campi ammessi e obbligatori
 src/lib/site.ts             dati aziendali, menu, piè di pagina
 src/pages/                  le pagine
 src/components/             intestazione, piè di pagina, schede, moduli
 src/styles/global.css       colori, caratteri, stili comuni
 src/assets/                 immagini (ottimizzate in automatico alla pubblicazione)
 public/                     file serviti così come sono (video, PDF)
+.pages.yml                  moduli del pannello di modifica
+scripts/check-cms.mjs       controllo che moduli e contenuti siano allineati
+docs/guida-editor.md        guida per chi aggiorna il sito dal pannello
 ```
 
 ## Lavorare in locale
@@ -121,6 +152,7 @@ Serve Node.js 22.
 npm install
 npm run dev       # sito di sviluppo su http://localhost:4321
 npm run check     # controllo dei tipi e dei contenuti
+npm run check:cms # controllo che i moduli del pannello e i contenuti siano allineati
 npm run build     # genera il sito in dist/
 npm run preview   # anteprima del sito generato
 ```
@@ -156,5 +188,5 @@ Testi, immagini, video e PDF sono stati copiati dal sito attuale il 24 dicembre 
 
 - I **moduli** non sono collegati a nessun servizio di invio.
 - Nessuno **strumento di analisi del traffico** e nessun **banner cookie** (il sito non usa cookie né servizi esterni).
-- Nessun **pannello di modifica** per chi non usa GitHub: è il passo successivo.
+- Il **pannello di modifica** è configurato ma va attivato da chi possiede il repository (vedi [Pannello di modifica](#pannello-di-modifica)). Non ha un passaggio di approvazione: ogni salvataggio sul ramo `main` viene pubblicato.
 - I vecchi indirizzi portano alla pagina nuova con una pagina di passaggio. Sul sito definitivo conviene sostituirle con reindirizzamenti 301 del server, a partire da `src/data/redirects.json`. L'indirizzo `/?page_id=3657` non si può reindirizzare su un sito statico.

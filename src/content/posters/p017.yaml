@@ -1,7 +1,9 @@
-code: "P017"
-title: "Development of a 3D human in vitro model of idiopathic pulmonary fibrosis in a Lung-on-a-Chip device"
+code: P017
+title: >-
+  Development of a 3D human in vitro model of idiopathic pulmonary fibrosis in a
+  Lung-on-a-Chip device
 model: ulung
-pdf: "/files/posters/P017_EUROoCS2024_Lucifora.pdf"
-thumbnail: ../../assets/posters/p017.png
-event: "EUROoCS"
+event: EUROoCS
 year: 2024
+pdf: /files/posters/P017_EUROoCS2024_Lucifora.pdf
+thumbnail: ../../assets/posters/p017.png

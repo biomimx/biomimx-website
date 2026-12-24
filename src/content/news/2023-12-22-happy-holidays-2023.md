@@ -1,13 +1,17 @@
 ---
-title: "Happy Holidays from BiomimX Team!"
+source: https://www.biomimx.com/news/
+title: Happy Holidays from BiomimX Team!
 date: 2023-12-22
-dateLabel: "December 2023"
+dateLabel: December 2023
 category: company
-summary: "We are almost at the end of 2023 and time has come to disconnect from the routine, relax and take a look at this past year, that brought us both new challenges and very happy moments. This wouldn’t…"
+summary: >-
+  We are almost at the end of 2023 and time has come to disconnect from the
+  routine, relax and take a look at this past year, that brought us both new
+  challenges and very happy moments. This wouldn’t…
 cover: ../../assets/news/happy-holidays-2023-1.jpg
-source: "https://www.biomimx.com/news/"
+gallery: []
+links: []
 ---
-
 We are almost at the end of 2023 and time has come to disconnect from the routine, relax and take a look at this past year, that brought us both new #challenges and very happy moments.  
 This wouldn’t have been possible without the effort and the contribution of each member of our fantastic #Team!  
   

@@ -1,0 +1,834 @@
+# Pannello di modifica dei contenuti (Pages CMS, https://pagescms.org).
+# Questo file descrive SOLO i moduli del pannello: non cambia le pagine del sito né la pubblicazione.
+# Riferimento del formato: https://pagescms.org/docs/reference/
+# Guida per chi scrive i contenuti: docs/guida-editor.md
+#
+# Regole da rispettare quando si modifica questo file:
+# - Ogni campo rispecchia lo schema in src/content.config.ts (stessi nomi, stessi obblighi, stessi valori ammessi),
+#   così un salvataggio dal pannello non può far fallire la pubblicazione.
+# - "settings.content.merge" conserva i campi che il modulo non mostra, ma NON vale dentro gli elenchi
+#   né per i file che sono un elenco (pubblicazioni, pipeline): lì ogni campo deve comparire nel modulo.
+#   "npm run check:cms" controlla che sia così.
+# - Ogni raccolta ha la sua cartella di immagini: un campo immagine accetta solo file della cartella indicata.
+
+media:
+  - name: news
+    label: Immagini · News
+    icon: Image01
+    input: src/assets/news
+    output: ../../assets/news
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: news-files
+    label: Documenti PDF · News
+    icon: Pdf01
+    input: public/files/news
+    output: /files/news
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB
+  - name: posters
+    label: Anteprime · Poster
+    icon: Image01
+    input: src/assets/posters
+    output: ../../assets/posters
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: poster-files
+    label: Documenti PDF · Poster
+    icon: Pdf01
+    input: public/files/posters
+    output: /files/posters
+    extensions: [pdf]
+    rename: safe
+    maxsize: 20MB
+  - name: team
+    label: Foto · Team
+    icon: Image01
+    input: src/assets/team
+    output: ../../assets/team
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: partners
+    label: Loghi · Partner
+    icon: Image01
+    input: src/assets/partners
+    output: ../../assets/partners
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: funding
+    label: Loghi · Finanziamenti
+    icon: Image01
+    input: src/assets/funding
+    output: ../../assets/funding
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: awards
+    label: Immagini · Premi
+    icon: Image01
+    input: src/assets/awards
+    output: ../../assets/awards
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: models
+    label: Figure · Modelli
+    icon: Image01
+    input: src/assets/models
+    output: ../../assets/models
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+  - name: applications
+    label: Figure · Applicazioni
+    icon: Image01
+    input: src/assets/applications
+    output: ../../assets/applications
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: news
+    label: News
+    icon: News01
+    type: collection
+    path: src/content/news
+    # Il nome del file inizia con la data della notizia; l'indirizzo della pagina usa solo il resto.
+    filename: '{date}-{primary}.md'
+    create:
+      label: Nuova notizia
+    operations:
+      rename: false
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      search: [title, summary]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+        description: "Dal titolo nasce anche l'indirizzo della pagina, che poi non cambia più."
+      - name: date
+        label: Data
+        type: date
+        required: true
+        description: "Giorno della notizia, oppure primo giorno dell'evento."
+      - name: endDate
+        label: Ultimo giorno (solo eventi di più giorni)
+        type: date
+        default: ""
+        description: "Lasciare vuoto se la notizia riguarda un solo giorno."
+      - name: dateLabel
+        label: Data scritta a mano
+        type: string
+        description: "Facoltativo. Se compilato, sul sito compare questo testo **al posto** della data: serve quando il giorno esatto non è noto (per esempio `May 2017` oppure `2024`). In inglese, come il resto del sito."
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - { value: press, label: "Comunicato o rassegna stampa (Press release)" }
+            - { value: publication, label: "Pubblicazione scientifica (Publication)" }
+            - { value: event, label: "Evento o congresso (Event)" }
+            - { value: regulatory, label: "Normativa (Regulatory)" }
+            - { value: company, label: "Vita aziendale (Company)" }
+      - name: summary
+        label: Riassunto
+        type: text
+        required: true
+        description: "Una o due frasi, al massimo 220 caratteri. Compare negli elenchi delle notizie e nei motori di ricerca."
+        options:
+          maxlength: 220
+      - name: cover
+        label: Immagine principale
+        type: image
+        description: "Facoltativa. Compare in testa alla notizia e negli elenchi."
+        options:
+          media: news
+      - name: gallery
+        label: Altre immagini
+        type: image
+        description: "Facoltative. Compaiono in fondo alla notizia, nell'ordine scelto qui."
+        options:
+          media: news
+          multiple: true
+      - name: links
+        label: Pulsanti con link
+        type: object
+        description: "Facoltativi. Ogni voce diventa un pulsante sotto il testo."
+        list:
+          collapsible:
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Testo del pulsante
+            type: string
+            required: true
+          - name: url
+            label: Indirizzo
+            type: string
+            required: true
+            description: "Indirizzo completo, per esempio `https://www.nature.com/…`. Per un PDF caricato in «Documenti PDF · News» scrivere `/files/news/` seguito dal nome esatto del file."
+            pattern:
+              regex: "^(https?://|/)\\S+$"
+              message: "Deve iniziare con https:// (oppure con / per una pagina o un file di questo sito) e non contenere spazi."
+      - name: body
+        label: Testo
+        type: rich-text
+        required: true
+        options:
+          media: false
+
+  - name: publications
+    label: Pubblicazioni
+    icon: Book02
+    type: file
+    path: src/data/publications.yaml
+    operations: false
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - name: id
+        label: Codice interno
+        type: string
+        required: true
+        description: "Un nome breve e unico per questa pubblicazione, solo lettere minuscole, numeri e trattini: per esempio `gut-on-chip-immunotherapy-2025`. Non deve essere uguale a quello di un'altra pubblicazione e non va cambiato dopo."
+        pattern:
+          regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          message: "Solo lettere minuscole, numeri e trattini, senza spazi (esempio: gut-on-chip-2025)."
+      - name: title
+        label: Titolo dell'articolo
+        type: text
+        required: true
+      - name: authors
+        label: Autori
+        type: text
+        required: true
+        description: "Tutti gli autori, separati da virgola, come sull'articolo."
+      - name: journal
+        label: Rivista
+        type: string
+        required: true
+      - name: date
+        label: Mese di pubblicazione
+        type: string
+        required: true
+        description: "Anno e mese nel formato `AAAA-MM`, per esempio `2025-09`. L'elenco sul sito è ordinato secondo questo valore."
+        pattern:
+          regex: "^\\d{4}-(0[1-9]|1[0-2])$"
+          message: "Usare il formato AAAA-MM, per esempio 2025-09."
+      - name: doi
+        label: DOI
+        type: string
+        required: true
+        description: "Solo il codice, senza `https://doi.org/` davanti: per esempio `10.1002/advs.202500374`."
+        pattern:
+          regex: "^10\\.\\S+$"
+          message: "Scrivere solo il codice DOI: inizia con 10. e non contiene spazi."
+      - name: type
+        label: Tipo
+        type: select
+        description: "Se lasciato vuoto vale «Articolo»."
+        options:
+          values:
+            - { value: article, label: "Articolo" }
+            - { value: review, label: "Review" }
+      - name: models
+        label: Modelli trattati
+        type: select
+        description: "La pubblicazione compare anche nelle pagine dei modelli scelti."
+        options:
+          multiple: true
+          values:
+            - { value: uheart, label: uHeart }
+            - { value: uknee, label: uKnee }
+            - { value: ugut, label: uGut }
+            - { value: uscar, label: uScar }
+            - { value: livheart, label: LivHeart }
+      - name: featured
+        label: In evidenza nella pagina iniziale
+        type: boolean
+
+  - name: posters
+    label: Poster
+    icon: Presentation01
+    type: collection
+    path: src/content/posters
+    filename: '{code}.yaml'
+    create:
+      label: Nuovo poster
+    operations:
+      rename: false
+    view:
+      fields: [code, title, model, year]
+      primary: title
+      sort: [code, year, title]
+      search: [code, title, event]
+      default:
+        sort: code
+        order: desc
+    fields:
+      - name: code
+        label: Codice
+        type: string
+        required: true
+        description: "La lettera P seguita da tre cifre, per esempio `P024`. Usare il primo numero libero."
+        pattern:
+          regex: "^P\\d{3}$"
+          message: "Scrivere P maiuscola seguita da tre cifre, per esempio P024."
+      - name: title
+        label: Titolo del poster
+        type: text
+        required: true
+      - name: model
+        label: Modello
+        type: select
+        required: true
+        options:
+          values:
+            - { value: uknee, label: uKnee }
+            - { value: uheart, label: uHeart }
+            - { value: ugut, label: uGut }
+            - { value: ulung, label: uLung }
+            - { value: uheart-liver, label: "uHeart+Liver" }
+      - name: event
+        label: Congresso
+        type: string
+        description: "Nome breve del congresso, per esempio `EUROoCS`."
+      - name: year
+        label: Anno
+        type: number
+        options:
+          min: 2000
+          max: 2100
+      - name: pdf
+        label: File PDF del poster
+        type: file
+        required: true
+        options:
+          media: poster-files
+          extensions: [pdf]
+      - name: thumbnail
+        label: Anteprima (immagine della prima pagina)
+        type: image
+        required: true
+        description: "Un'immagine PNG o JPG del poster: il sito la mostra nell'elenco."
+        options:
+          media: posters
+
+  - name: team
+    label: Team
+    icon: UserGroup
+    type: collection
+    path: src/content/team
+    filename: '{primary}.md'
+    create:
+      label: Nuova persona
+    operations:
+      rename: false
+    view:
+      fields: [name, role, group, order]
+      primary: name
+      sort: [name, group, order]
+      search: [name, role]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Nome e cognome
+        type: string
+        required: true
+      - name: role
+        label: Ruolo
+        type: string
+        description: "Per esempio `R&D Product Engineer`. In inglese, come il resto del sito."
+      - name: group
+        label: Sezione della pagina Team
+        type: select
+        required: true
+        options:
+          values:
+            - { value: team, label: "Team" }
+            - { value: advisors, label: "Advisor" }
+            - { value: collaborators, label: "Collaboratori" }
+            - { value: alumni, label: "Alumni (ex membri)" }
+            - { value: interns, label: "Tirocinanti" }
+      - name: order
+        label: Posizione nell'elenco
+        type: number
+        required: true
+        description: "Un numero: le persone sono mostrate dal più piccolo al più grande. Due persone possono avere numeri non consecutivi."
+        options:
+          min: 0
+      - name: photo
+        label: Foto
+        type: image
+        required: true
+        description: "Meglio quadrata e con il volto al centro."
+        options:
+          media: team
+      - name: linkedin
+        label: Profilo LinkedIn
+        type: string
+        description: "Facoltativo. Indirizzo completo, per esempio `https://www.linkedin.com/in/nome-cognome/`."
+        pattern:
+          regex: "^https?://\\S+$"
+          message: "Deve essere un indirizzo completo che inizia con https:// e senza spazi."
+      - name: blurb
+        label: Presentazione breve
+        type: text
+        description: "Facoltativa. Una o due frasi mostrate sotto il nome."
+      - name: body
+        label: Biografia estesa
+        type: rich-text
+        description: "Facoltativa. Se compilata, sul sito compare il pulsante per leggerla."
+        options:
+          media: false
+
+  - name: partners
+    label: Partner e clienti
+    icon: Agreement01
+    type: collection
+    path: src/content/partners
+    filename: '{primary}.yaml'
+    create:
+      label: Nuovo partner
+    operations:
+      rename: false
+    view:
+      fields: [name, group, order]
+      primary: name
+      sort: [name, group, order]
+      search: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: group
+        label: Sezione della pagina Partner
+        type: select
+        required: true
+        options:
+          values:
+            - { value: scientific, label: "Partner scientifici" }
+            - { value: commercial, label: "Partner commerciali" }
+            - { value: clients, label: "Clienti" }
+            - { value: affiliations, label: "Affiliazioni" }
+      - name: order
+        label: Posizione nell'elenco
+        type: number
+        required: true
+        description: "Un numero: i loghi sono mostrati dal più piccolo al più grande."
+        options:
+          min: 0
+      - name: logo
+        label: Logo
+        type: image
+        required: true
+        options:
+          media: partners
+      - name: url
+        label: Sito web
+        type: string
+        description: "Facoltativo. Indirizzo completo, per esempio `https://www.polimi.it/`."
+        pattern:
+          regex: "^https?://\\S+$"
+          message: "Deve essere un indirizzo completo che inizia con https:// e senza spazi."
+
+  - name: funding
+    label: Finanziamenti
+    icon: Money03
+    type: collection
+    path: src/content/funding
+    filename: '{primary}.md'
+    create:
+      label: Nuovo progetto finanziato
+    operations:
+      rename: false
+    view:
+      fields: [title, status, order]
+      primary: title
+      sort: [title, status, order]
+      search: [title, subtitle]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Nome del progetto
+        type: string
+        required: true
+      - name: subtitle
+        label: Titolo esteso
+        type: text
+      - name: status
+        label: Stato
+        type: select
+        required: true
+        options:
+          values:
+            - { value: active, label: "In corso" }
+            - { value: past, label: "Concluso" }
+      - name: order
+        label: Posizione nell'elenco
+        type: number
+        required: true
+        description: "Un numero: i progetti sono mostrati dal più piccolo al più grande."
+        options:
+          min: 0
+      - name: agency
+        label: Ente finanziatore
+        type: string
+      - name: scheme
+        label: Programma
+        type: string
+        description: "Per esempio `Horizon Europe, EIC Pathfinder`."
+      - name: url
+        label: Sito del progetto
+        type: string
+        description: "Facoltativo. Indirizzo completo che inizia con `https://`."
+        pattern:
+          regex: "^https?://\\S+$"
+          message: "Deve essere un indirizzo completo che inizia con https:// e senza spazi."
+      - name: logos
+        label: Loghi
+        type: image
+        description: "Per esempio il logo del progetto e quello dell'ente finanziatore."
+        options:
+          media: funding
+          multiple: true
+      - name: body
+        label: Descrizione
+        type: rich-text
+        description: "Comprende la dicitura obbligatoria dell'ente finanziatore, se prevista."
+        options:
+          media: false
+
+  - name: awards
+    label: Premi
+    icon: Award01
+    type: collection
+    path: src/content/awards
+    filename: '{date}-{primary}.md'
+    create:
+      label: Nuovo premio
+    operations:
+      rename: false
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        description: "Serve per ordinare i premi. Se si conosce solo il mese, scegliere il primo giorno del mese."
+      - name: dateLabel
+        label: Data come compare sul sito
+        type: string
+        required: true
+        description: "Scritta a mano e in inglese, per esempio `Oct 16th, 2016` oppure `Nov 2023`."
+      - name: image
+        label: Immagine
+        type: image
+        options:
+          media: awards
+      - name: body
+        label: Descrizione
+        type: rich-text
+        options:
+          media: false
+
+  - name: pipeline
+    label: Pipeline dei modelli
+    icon: Analytics01
+    type: file
+    path: src/data/pipeline.yaml
+    operations: false
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name} · {progress}%"
+    fields:
+      - name: id
+        label: Codice interno
+        type: string
+        required: true
+        description: "Un nome breve e unico, solo lettere minuscole, numeri e trattini: per esempio `ulung`. Non va cambiato dopo."
+        pattern:
+          regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+          message: "Solo lettere minuscole, numeri e trattini, senza spazi (esempio: ulung)."
+      - name: name
+        label: Nome
+        type: string
+        required: true
+      - name: group
+        label: Gruppo
+        type: select
+        required: true
+        options:
+          values:
+            - { value: organ, label: "Modelli d'organo (Organ models)" }
+            - { value: cartilage, label: "Patologie della cartilagine (Cartilage pathologies)" }
+            - { value: cardiac, label: "Patologie cardiache (Cardiac pathologies)" }
+      - name: progress
+        label: Avanzamento
+        type: number
+        required: true
+        description: "Un numero da 0 a 100 che allunga la barra: `0` = Ideation, `30` = Proof of concept, `65` = Experimental validation, `100` = Ready. I valori intermedi indicano una fase in corso."
+        options:
+          min: 0
+          max: 100
+      - name: symbol
+        label: Simbolo
+        type: select
+        description: "Facoltativo. Il disegno mostrato accanto al nome."
+        options:
+          values:
+            - { value: uheart-symbol, label: uHeart }
+            - { value: uknee-symbol, label: uKnee }
+            - { value: ugut-symbol, label: uGut }
+            - { value: uscar-symbol, label: uScar }
+            - { value: uheart-liver-symbol, label: "uHeart + Liver" }
+            - { value: ulung-symbol, label: uLung }
+            - { value: ubite-symbol, label: uBite }
+      - name: page
+        label: Pagina del modello
+        type: select
+        description: "Facoltativa. Se scelta, il nome diventa un link a quella pagina."
+        options:
+          values:
+            - { value: /models/uheart/, label: "uHeart" }
+            - { value: /models/uknee/, label: "uKnee" }
+            - { value: /models/ugut/, label: "uGut" }
+            - { value: /models/uscar/, label: "uScar" }
+
+  - name: models
+    label: Testi dei modelli
+    icon: Microscope
+    type: collection
+    path: src/content/models
+    filename: '{primary}.md'
+    # Le pagine dei modelli hanno immagini e struttura decise nel codice: qui si modificano solo i testi.
+    operations: false
+    view:
+      fields: [name, organ, platform]
+      primary: name
+      sort: [name]
+      search: [name, organ]
+    fields:
+      - name: name
+        label: Nome del modello
+        type: string
+        required: true
+      - name: organ
+        label: Organo
+        type: string
+        required: true
+        description: "Per esempio `Cartilage-on-chip`."
+      - name: platform
+        label: Piattaforma
+        type: string
+        required: true
+        description: "Per esempio `uBeat® Compress`."
+      - name: summary
+        label: Riassunto
+        type: text
+        required: true
+        description: "Una frase. Compare negli elenchi dei modelli e nei motori di ricerca."
+      - name: proof
+        label: Dato o riconoscimento in evidenza
+        type: string
+        description: "Facoltativo. Per esempio `Published in Nature Biomedical Engineering, 2019`."
+      - name: coverAlt
+        label: Descrizione dell'immagine principale
+        type: string
+        required: true
+        description: "Una frase che descrive l'immagine per chi non può vederla."
+      - name: overview
+        label: Presentazione
+        type: rich-text
+        description: "Testo introduttivo della pagina del modello. uHeart ha una pagina costruita a parte: il suo testo esteso non si modifica da qui."
+        options:
+          media: false
+      - name: advantages
+        label: Vantaggi
+        type: string
+        description: "Un vantaggio per riga."
+        list: true
+      - name: sections
+        label: Sezioni della pagina
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Titolo della sezione
+            type: string
+            required: true
+          - name: text
+            label: Testo della sezione
+            type: rich-text
+            options:
+              media: false
+          - name: items
+            label: Risultati con figura
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - name: title
+                label: Titolo
+                type: string
+              - name: text
+                label: Testo
+                type: rich-text
+                options:
+                  media: false
+              - name: figure
+                label: Figura
+                type: image
+                options:
+                  media: models
+              - name: figureAlt
+                label: Descrizione della figura
+                type: string
+                description: "Una frase che descrive la figura per chi non può vederla."
+              - name: caption
+                label: Didascalia
+                type: string
+                description: "Facoltativa. Per esempio il test statistico usato."
+
+  - name: applications
+    label: Testi delle applicazioni
+    icon: TestTube01
+    type: collection
+    path: src/content/applications
+    filename: '{primary}.md'
+    # Come per i modelli: si modificano i testi, non si creano né si eliminano pagine.
+    operations: false
+    view:
+      fields: [title, summary]
+      primary: title
+      sort: [title]
+      search: [title, summary]
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: summary
+        label: Riassunto
+        type: text
+        required: true
+        description: "Una frase. Compare negli elenchi e nei motori di ricerca."
+      - name: tagline
+        label: Sottotitolo della pagina
+        type: string
+        required: true
+      - name: challenge
+        label: La sfida
+        type: object
+        fields:
+          - name: lead
+            label: Frase in evidenza
+            type: text
+            required: true
+          - name: text
+            label: Testo
+            type: rich-text
+            required: true
+            options:
+              media: false
+      - name: solution
+        label: La soluzione
+        type: object
+        fields:
+          - name: lead
+            label: Frase in evidenza
+            type: text
+            required: true
+          - name: text
+            label: Testo
+            type: rich-text
+            required: true
+            options:
+              media: false
+      - name: advantages
+        label: Vantaggi
+        type: string
+        description: "Un vantaggio per riga."
+        list: true
+      - name: cases
+        label: Casi d'uso
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - name: title
+            label: Titolo
+            type: string
+            required: true
+          - name: lead
+            label: Frase in evidenza
+            type: text
+          - name: text
+            label: Testo
+            type: rich-text
+            required: true
+            options:
+              media: false
+          - name: image
+            label: Figura
+            type: image
+            options:
+              media: applications
+          - name: imageAlt
+            label: Descrizione della figura
+            type: string
+            description: "Una frase che descrive la figura per chi non può vederla."
+          - name: video
+            label: Video
+            type: string
+            hidden: true
+
+settings:
+  content:
+    # Conserva nei file i campi che i moduli non mostrano (per esempio l'ordine e le immagini
+    # principali dei modelli, o la fonte delle notizie migrate).
+    merge: true

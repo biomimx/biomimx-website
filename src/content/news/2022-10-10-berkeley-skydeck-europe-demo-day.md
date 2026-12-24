@@ -1,13 +1,17 @@
 ---
-title: "Demo Day of Berkeley SkyDeck Europe, Milan"
+source: https://www.biomimx.com/news/
+title: Demo Day of Berkeley SkyDeck Europe, Milan
 date: 2022-10-10
 dateLabel: "2022"
 category: company
-summary: "Here we are! After six intense months of work and preparation, the Demo Day of Berkeley SkyDeck Europe, Milan, has arrived! We are extremely proud to announce that BiomimX is one of the nine startups…"
+summary: >-
+  Here we are! After six intense months of work and preparation, the Demo Day of
+  Berkeley SkyDeck Europe, Milan, has arrived! We are extremely proud to
+  announce that BiomimX is one of the nine startups…
 cover: ../../assets/news/berkeley-skydeck-europe-demo-day-1.jpg
-source: "https://www.biomimx.com/news/"
+gallery: []
+links: []
 ---
-
 Here we are! After six intense months of work and preparation, the Demo Day of Berkeley SkyDeck Europe, Milan, has arrived!
 
 We are extremely proud to announce that BiomimX is one of the nine startups selected for the first ever batch of Berkeley SkyDeck Europe, Milan.

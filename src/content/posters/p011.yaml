@@ -1,7 +1,10 @@
-code: "P011"
-title: "Advancing Drug Safety Assessment: A Compartmentalized Multiorgan-on-Chip Platform to Study Off Target Cardiotoxicity of Liver-Metabolized Anticancer Drugs"
+code: P011
+title: >-
+  Advancing Drug Safety Assessment: A Compartmentalized Multiorgan-on-Chip
+  Platform to Study Off Target Cardiotoxicity of Liver-Metabolized Anticancer
+  Drugs
 model: uheart-liver
-pdf: "/files/posters/P011_SOT2024_Ferrari.pdf"
-thumbnail: ../../assets/posters/p011.png
-event: "SOT"
+event: SOT
 year: 2024
+pdf: /files/posters/P011_SOT2024_Ferrari.pdf
+thumbnail: ../../assets/posters/p011.png

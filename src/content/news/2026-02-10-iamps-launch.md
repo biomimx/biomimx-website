@@ -1,11 +1,17 @@
 ---
-title: "Europe launches IAMPS: world’s first microphysiological systems industry alliance"
+source: https://www.biomimx.com/news/
+title: >-
+  Europe launches IAMPS: world’s first microphysiological systems industry
+  alliance
 date: 2026-02-10
 category: press
-summary: "Brussels, February 10, 2026 – European microphysiological systems (MPS) industry leaders, AlveoliX (Switzerland); BiomimX (Italy); chiron (Netherlands); Dynamic42…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  Brussels, February 10, 2026 – European microphysiological systems (MPS)
+  industry leaders, AlveoliX (Switzerland); BiomimX (Italy); chiron
+  (Netherlands); Dynamic42…
+gallery: []
+links: []
 ---
-
 **PRESS RELEASE**  
 **February 10, 2026**
 

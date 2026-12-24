@@ -1,12 +1,16 @@
 ---
-title: "SPS Annual Meeting 2023"
+source: https://www.biomimx.com/news/
+title: SPS Annual Meeting 2023
 date: 2023-09-18
 endDate: 2023-09-21
 category: event
-summary: "Few days left until the SPS Annual Meeting 2023! Want to know more about our platforms and their application in cardiotoxicity assessment, don’t miss: 1 Oral Communication by our R&D Product Engineer…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  Few days left until the SPS Annual Meeting 2023! Want to know more about our
+  platforms and their application in cardiotoxicity assessment, don’t miss: 1
+  Oral Communication by our R&D Product Engineer…
+gallery: []
+links: []
 ---
-
 🗓 Few days left until the SPS Annual Meeting 2023!
 
 Want to know more about our platforms and their application in cardiotoxicity assessment, don’t miss:

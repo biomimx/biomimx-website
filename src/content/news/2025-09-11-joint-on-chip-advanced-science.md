@@ -1,12 +1,18 @@
 ---
-title: "New publication: a compartmentalized joint-on-chip model to unravel osteoarthritis pathogenesis"
+source: https://www.biomimx.com/news/
+title: >-
+  New publication: a compartmentalized joint-on-chip model to unravel
+  osteoarthritis pathogenesis
 date: 2025-09-11
-dateLabel: "September 2025"
+dateLabel: September 2025
 category: publication
-summary: "We’re excited to see our uBeat® technology powering new science in osteoarthritis research, now featured in Advanced Science! In this Fondazione Cariplo funded…"
-source: "https://www.biomimx.com/news/"
+summary: >-
+  We’re excited to see our uBeat® technology powering new science in
+  osteoarthritis research, now featured in Advanced Science! In this Fondazione
+  Cariplo funded…
+gallery: []
+links: []
 ---
-
 We’re excited to see our uBeat® technology powering new science in osteoarthritis research, now featured in Advanced Science!
 
 In this Fondazione Cariplo funded study, researchers developed a compartmentalized joint-on-chip model to mimic the interaction between mechanically damaged cartilage (via BiomimX® Srl technology) and an inflamed synovial membrane. The platform revealed a two-way crosstalk: inflamed synovium induces early cartilage breakdown, while damaged cartilage drives macrophage activation and synovial inflammation, highlighting how this bidirectional relationship is central to OA pathogenesis.
