@@ -26,7 +26,7 @@ Nel resto del file "il proprietario" è chi possiede il repository e dà le istr
 3. **Nessun segreto nel repository**, nemmeno in un commit poi annullato: la cronologia è pubblica. Il file `form-config.php` non va mai creato dentro il repository.
 4. **Il segreto che l'applicazione Entra usa oggi non va eliminato** e nessuna istruzione deve suggerirlo prima dello spegnimento di WordPress: lo usa il sito attuale.
 5. **La pagina Team non va cambiata** senza una richiesta esplicita del proprietario: `src/pages/company/team.astro`, `src/content/team/`, `src/assets/team/` e la sezione "team" di `.pages.yml`.
-6. **Tutte le pagine restano fuori dai motori di ricerca fino al lancio.** Non impostare `ALLOW_INDEXING=true` in nessun flusso e non togliere il `noindex`.
+6. **Tutte le pagine restano fuori dai motori di ricerca fino al lancio.** Non impostare `ALLOW_INDEXING=true` in nessun flusso, non creare la variabile `ARUBA_ALLOW_INDEXING` nell'ambiente `aruba` (è quella da cui il flusso per Aruba legge il valore) e non togliere il `noindex`.
 7. **Sulla prova i moduli devono continuare a dire che non viene inviato nulla.**
 8. **Non inventare contenuti.** Testi, numeri, nomi e dati societari vengono dal sito attuale o dal proprietario. Ciò che manca si segnala, non si completa a intuito.
 
