@@ -68,10 +68,10 @@ Il comportamento della costruzione dipende da variabili d'ambiente:
 | Variabile | Effetto | Dove è impostata |
 | --- | --- | --- |
 | `SITE_URL`, `BASE_PATH` | Indirizzo e sottocartella del sito | Nei flussi di pubblicazione. Senza, il sito si costruisce per `http://localhost:4321/` |
-| `ALLOW_INDEXING=true` | Toglie `noindex` e la fascia "Trial version" | Da nessuna parte, fino al lancio |
+| `ALLOW_INDEXING=true` | Toglie `noindex` e la fascia "Trial version" | Oggi da nessuna parte. Il flusso per Aruba la legge dalla variabile `ARUBA_ALLOW_INDEXING` dell'ambiente `aruba`, che non esiste: la crea il proprietario, solo al lancio |
 | `FORMS_BACKEND=php` | Collega i moduli al programma PHP e crea le pagine di conferma | Solo nel flusso per Aruba |
 | `WEB_SERVER=apache` | Scrive `.htaccess` con i reindirizzamenti 301 | Solo nel flusso per Aruba |
-| `CLOUDFLARE_ANALYTICS_TOKEN` | Aggiunge la riga di Cloudflare Web Analytics | Da nessuna parte, fino al lancio |
+| `CLOUDFLARE_ANALYTICS_TOKEN` | Aggiunge la riga di Cloudflare Web Analytics | Oggi da nessuna parte. Il flusso per Aruba la legge dalla variabile con lo stesso nome dell'ambiente `aruba`: la crea il proprietario, solo al lancio |
 
 ## Comandi
 
