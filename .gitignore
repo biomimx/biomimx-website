@@ -26,3 +26,7 @@ pnpm-debug.log*
 # configuration of the forms (holds a secret) and what the form handler writes
 form-config.php
 server/biomimx-private/data/
+
+# private notes and settings of Claude Code: this repository is public
+CLAUDE.local.md
+.claude/settings.local.json
