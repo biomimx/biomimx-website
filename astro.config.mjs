@@ -8,8 +8,10 @@ import queryRedirects from './src/data/redirects-query.json' with { type: 'json'
 import { assetsHtaccess, buildHtaccess, buildRobots } from './scripts/lib/apache.mjs';
 import forms from './src/data/forms.json' with { type: 'json' };
 
-// On GitHub Pages the site lives under /<repository>/; on a real domain BASE_PATH stays "/".
-const site = process.env.SITE_URL || 'https://ringo977.github.io';
+// Every publication workflow sets SITE_URL and BASE_PATH: GitHub Pages gets them from GitHub (the site lives
+// under /<repository>/), the Aruba workflow from its own variables. Without them the build is a local one,
+// so no owner or domain name is written here.
+const site = process.env.SITE_URL || 'http://localhost:4321';
 const base = process.env.BASE_PATH || '/';
 const basePrefix = base.replace(/\/$/, '');
 
