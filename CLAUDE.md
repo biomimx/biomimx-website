@@ -12,9 +12,9 @@ Il nome del proprietario su GitHub compare solo in questa tabella e nella sezion
 
 | | |
 | --- | --- |
-| Proprietario su GitHub | `ringo977` |
-| Repository | https://github.com/ringo977/biomimx-website |
-| Prova online | https://ringo977.github.io/biomimx-website/ |
+| Proprietario su GitHub | `biomimx` (organizzazione) |
+| Repository | https://github.com/biomimx/biomimx-website |
+| Prova online | https://biomimx.github.io/biomimx-website/ |
 | Ramo pubblicato | `main` |
 
 Nel resto del file "il proprietario" è chi possiede il repository e dà le istruzioni, e "la prova" è il sito all'indirizzo qui sopra.

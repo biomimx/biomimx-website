@@ -190,7 +190,7 @@ Il file `.github/workflows/deploy.yml` pubblica il sito a ogni modifica del ramo
 
 Da fare una volta sola nel repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-L'indirizzo della prova è `https://ringo977.github.io/biomimx-website/`. Chi ha il link può vederla.
+L'indirizzo della prova è `https://biomimx.github.io/biomimx-website/`. Chi ha il link può vederla.
 
 ## Pubblicazione su Aruba
 
